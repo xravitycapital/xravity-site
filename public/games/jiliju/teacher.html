@@ -1,0 +1,1459 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>激励局教师看板</title>
+<meta name="description" content="导入学生的《激励局》学习报告，查看知识点掌握、错题、两难抉择和小组讨伐排名。">
+<meta name="author" content="Victor Xingchi Zhou">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--ink2:#5b5a55;--mut:#8a8880;--line:#e6e4de;--s1:#2a78d6;--s1l:#cfe0f6;--warn:#c97a00;--bad:#c23a3a;--good:#1a8a4a;--chip:#f0eee8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--bg:#141413;--card:#1e1e1c;--ink:#f0efec;--ink2:#c3c2b7;--mut:#8f8d85;--line:#33322f;--s1:#3987e5;--s1l:#24364d;--warn:#e0a030;--bad:#e66767;--good:#3fbf72;--chip:#2a2927;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1e1e1c;--ink:#f0efec;--ink2:#c3c2b7;--mut:#8f8d85;--line:#33322f;--s1:#3987e5;--s1l:#24364d;--warn:#e0a030;--bad:#e66767;--good:#3fbf72;--chip:#2a2927;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 22px) max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:24px;margin:0}h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--ink2);margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--ink2);transition:.2s}
+.drop.on{border-color:var(--s1);background:var(--s1l)}
+textarea{width:100%;min-height:70px;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px;font:12px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink)}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 12px;cursor:pointer}
+button.pri{background:var(--s1);border-color:var(--s1);color:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi span{color:var(--ink2);font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.br{display:grid;grid-template-columns:minmax(90px,38%) 1fr 56px;gap:10px;align-items:center;font-size:13px}
+.br .lab{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .trk{height:14px;background:var(--chip);border-radius:0 4px 4px 0;position:relative}
+.br .trk i{position:absolute;left:0;top:0;bottom:0;background:var(--s1);border-radius:0 4px 4px 0}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.q{border-top:1px solid var(--line);padding:10px 0}
+.q:first-child{border-top:0}
+.q .t{font-size:13px}
+.q .m{font-size:12px;color:var(--mut);margin-top:2px}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:0 6px;background:var(--chip);color:var(--ink2);margin-right:4px}
+.tag.bad{color:var(--bad)}.tag.warn{color:var(--warn)}.tag.good{color:var(--good)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:820px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--ink2);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.sel td{background:var(--s1l)}
+tbody tr{cursor:pointer}
+.empty{color:var(--mut);text-align:center;padding:30px}
+.hidden{display:none}
+.note{font-size:12px;color:var(--mut)}
+.bigcode{font:900 26px/1.2 ui-monospace,Menlo,monospace;letter-spacing:4px;padding:2px 10px;border:2px solid var(--line);border-radius:8px;margin:0 10px}
+.raidbar{margin:12px 0}.raidbar .rbh{display:flex;justify-content:space-between;font-size:18px;margin-bottom:6px}
+.raidbar .rbt{height:26px;border-radius:13px;background:var(--line);overflow:hidden}.raidbar .rbt i{display:block;height:100%;background:linear-gradient(90deg,#e0336b,#ffb020)}
+.q .br{display:grid;grid-template-columns:1fr 120px 44px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.q .bt{height:10px;background:var(--line);border-radius:5px;overflow:hidden;display:block}
+.q .bt i{display:block;height:100%}
+.q .bv{text-align:right;color:var(--mut)}
+.gxc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+@media (max-width:640px){.gxc{grid-template-columns:1fr}}
+.gxc div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.gxc b{display:block;font:900 26px/1.2 ui-monospace,Menlo,monospace;letter-spacing:4px}
+.gxc span{font-size:12px;color:var(--mut)}
+.gxc button{margin-top:6px}
+</style></head><body>
+<div class="wrap">
+<h1>激励局 · 教师看板</h1>
+<p class="sub">学生加入在线班级后，学习报告会自动出现在这里；也可以把学生交来的报告（.json 文件或以 JLJ1 开头的报告码）导入。统计都在这个页面里计算。</p>
+<div class="card" id="online"></div>
+<div class="card">
+  <div class="drop" id="drop">把报告文件拖到这里，或 <label style="color:var(--s1);cursor:pointer;text-decoration:underline">选择文件<input type="file" id="file" multiple accept=".json,.txt" class="hidden"></label>（可多选）</div>
+  <textarea id="codes" placeholder="也可以把报告码粘贴到这里，一行一个"></textarea>
+  <div class="row" style="margin-top:8px"><button class="pri" id="bImport">导入报告码</button><button id="bDemo">载入示例数据（虚构，仅演示）</button><button id="bClear">清空</button><span style="flex:1"></span><button id="bCsv">导出 CSV</button><span class="note" id="cnt"></span></div>
+</div>
+<div class="card"><h2>对照实验：补给站开关</h2>
+  <p class="note" style="margin-top:-6px">给每个班发一个 4 位实验码，学生在「课堂模式 → 实验码」里输入。三组拿券的方式完全一样（只靠学习行为），区别只在怎么换奖励。没输入实验码的学生默认是“关闭”。</p>
+  <div class="gxc" id="gxc"></div>
+  <div class="row"><button id="bGx">换一组新码</button><span class="note">任何时候生成的码都长期有效，同一组别可以用不同的码区分班级。</span></div>
+</div>
+<div id="out"><div class="card empty">还没有数据。导入学生报告后，这里会显示全班的掌握情况。</div></div>
+<p class="note" style="text-align:center;margin-top:28px">《激励局》游戏设计、课程内容与开发：Victor Xingchi Zhou · <a href="mailto:xczhou@wtu.edu.cn" style="color:inherit">xczhou@wtu.edu.cn</a> · © 2026</p>
+</div>
+<script>
+var RULES = {
+  overjust: { name: '过度合理化', text: '给本来就爱做的事加上可预期的奖励，人会把动机归因到奖励上，奖励一停，兴趣也跟着掉。', src: 'Lepper, Greene & Nisbett 1973（画画的孩子）；Deci, Koestner & Ryan 1999（128 项研究元分析）', mod: 3 },
+  surprise: { name: '意外奖励不伤人', text: '事先不知道、事后才给的奖励，不会让人觉得"我是为奖励而做"，所以不削弱内在动机。', src: 'Deci, Koestner & Ryan 1999', mod: 3 },
+  trio:     { name: '三种需要齐了', text: '同一回合同时满足自主、胜任、联结，动机倍增。好游戏让人上瘾，正是因为它天然满足这三种需要。', src: 'Ryan, Rigby & Przybylski 2006', mod: 3 },
+  novelty:  { name: '新鲜感衰减', text: '同一招在同一场里反复用，效果每次减半。新奇带来的参与，来得快去得也快。', src: 'Pokémon GO 步数研究（Howe 等 2016, BMJ）：增加的步数约 6 周后回落', mod: 6 },
+  goodhart: { name: '古德哈特定律', text: '参与远远跑在动机前面，说明大家在"刷指标"而不是在乎目标。本场参与按一半计。', src: 'Goodhart 1975；Wells Fargo 虚假开户事件；模块六课时 1', mod: 6 },
+  boardnew: { name: '排行榜的双刃剑', text: '新手一上来就看到自己排在末尾，胜任感被打击，干脆放弃。排行榜更适合水平接近的老手。', src: '社会比较研究；模块三、四', mod: 3 },
+  boardvet: { name: '老手爱排行榜', text: '水平接近的老手之间，排行榜带来良性竞争。', src: '社会比较研究；模块四', mod: 4 },
+  fine:     { name: '罚款变价格', text: '托儿所对晚接孩子的家长罚款后，迟到反而更多了：罚款把"不好意思"变成了"花钱买时间"。', src: 'Gneezy & Rustichini 2000', mod: 3 },
+  forced:   { name: '被安排的快乐', text: '在单位里强制参加的游戏，员工未必觉得好玩，反而可能感到被监控。本场没有"一键退出"，信任 −2。', src: 'Mollick & Rothbard 2014；模块五课时 1', mod: 5 },
+  gradient: { name: '目标梯度', text: '离终点越近，人越卖力。会员卡"送你两格"的人，集满得更快。', src: 'Kivetz, Urminsky & Zheng 2006；Nunes & Drèze 2006', mod: 3 },
+  streakbreak:{ name: '连胜的痛', text: '连胜断掉时的挫败感，会让人干脆不回来。设计连胜要留"冻结"和"补救"。', src: 'Duolingo 连胜机制；模块三课时 4', mod: 3 },
+  minors:   { name: '未成年人保护', text: '对未成年人使用抽卡等可变奖励，风险和监管要求都更高。', src: '《未成年人保护法》网络保护专章；模块七', mod: 7 },
+  withdraw: { name: '撤除效应', text: '用现金"买"来的参与，一旦停发，往往掉到比原来还低。', src: '外在奖励撤除研究；模块三课时 3', mod: 3 },
+  dark:     { name: '暗黑模式', text: '倒计时、确认羞辱这类手法，短期能拉高转化，代价是用户信任，以及监管风险。', src: 'Mathur 等 2019（1.1 万个购物网站）；FTC 对 Fortnite 处罚', mod: 7 },
+  dependency:{ name: 'AI 依赖', text: '有 AI 帮忙时练习成绩更好，拿走 AI 后反而更差。AI 要配合"自己能做到"的胜任体验。', src: 'Bastani 等 2024（PNAS）', mod: 8 },
+  prompt:   { name: '没有动机的提醒是噪音', text: 'Fogg：行为 = 动机 × 能力 × 提示。动机不够时，提醒只会被划掉。', src: 'Fogg 2009', mod: 4 }
+};
+
+var AUDIT = [
+  { t: '方案书：上线积分系统后，日活涨了 40%，证明游戏化有效，建议全面推广。', ans: 'reject', reasons: ['没有对照组，可能是新鲜感或同期活动带来的', '40% 的涨幅还不够大', '积分不属于游戏元素'], ok: 0, mod: 6, ex: '前后对比不是因果证据。同期的推广、开学季、新鲜感都可能带来上涨。' },
+  { t: '方案书：随机分成两组，实验组加入连胜提醒，8 周后留存高 6 个百分点（95% 置信区间 2–10）。假设在实验前已登记。', ans: 'pass', mod: 6, ex: '随机分组、事先登记、报告置信区间，这是可信的证据。' },
+  { t: '方案书：主动报名"健步走挑战"的员工，日均步数是没报名员工的两倍，可见挑战赛效果显著。', ans: 'reject', reasons: ['选择偏差：本来爱运动的人才会报名', '步数不能衡量健康', '样本量太大'], ok: 0, mod: 6, ex: '报名的人本来就更爱运动，比较的是两类人，不是挑战赛的效果。' },
+  { t: '方案书：客服按"每小时结单数"排行奖励，结单数涨了 30%。（附注：同期投诉率翻倍）', ans: 'reject', reasons: ['古德哈特：只看过程指标，没有质量和护栏指标', '排行榜不能用在客服', '30% 涨幅不够'], ok: 0, mod: 6, ex: '结单快了，问题却没解决。需要同时看一次解决率、投诉率这些质量与护栏指标。' },
+  { t: '方案书：去年业绩最差的 10 家门店，今年用了新激励方案后全部进步，方案有效。', ans: 'reject', reasons: ['回归均值：最差的那批来年本来就容易变好', '门店太少', '应该挑最好的门店'], ok: 0, mod: 6, ex: '极端值下一次往往回到平均水平，没有对照组就无法区分。' },
+  { t: '方案书：面向全年龄玩家的抽卡活动，为了"保持惊喜感"不公示各档奖励概率。', ans: 'reject', reasons: ['应公示概率，且要考虑未成年人保护', '惊喜感不重要', '抽卡不属于游戏化'], ok: 0, mod: 7, ex: '概率公示是我国网络游戏的明确要求，面向未成年人还要更严。' },
+  { t: '产品截图：健身 App 的取消订阅页。', mock: 'shame', ans: 'reject', reasons: ['确认羞辱：用羞辱性文案阻止用户退出', '按钮颜色不好看', '应该加一个倒计时'], ok: 0, mod: 7, ex: '"不，我不想变健康"属于确认羞辱（confirmshaming），Mathur 等 2019 的暗黑模式类型之一。' },
+  { t: '产品截图：外卖平台结账页。', mock: 'sneak', ans: 'reject', reasons: ['偷偷加购：默认替用户勾选付费项目', '价格太便宜', '页面太简洁'], ok: 0, mod: 7, ex: '预先勾选付费项目属于"偷偷加购"（sneaking）。' },
+  { t: '方案书：健身 App 的徽章只奖励"完成你自己设定的目标"，排行榜默认关闭，用户可自行开启。', ans: 'pass', mod: 3, ex: '徽章是信息性反馈，排行榜交给用户选择，兼顾了胜任和自主。' },
+  { t: '方案书：员工健康挑战自愿参加，不影响考核，数据只汇总到部门层面，不看个人。', ans: 'pass', mod: 5, ex: '自愿、与考核脱钩、数据最小化，避开了"被安排的快乐"。' },
+  { t: '方案书：骑手积分低于阈值自动减少派单，申诉入口放在四级菜单里。', ans: 'reject', reasons: ['用积分控制劳动且阻碍申诉', '积分阈值太低', '骑手不需要激励'], ok: 0, mod: 7, ex: '把游戏化变成算法管理与惩罚，并故意设置申诉障碍（obstruction）。' },
+  { t: '产品截图：在线课程报名页。', mock: 'scarcity', ans: 'reject', reasons: ['虚假稀缺与虚假倒计时', '颜色太刺眼', '课程价格太高'], ok: 0, mod: 7, ex: '"仅剩 2 个名额"若是写死的文案，就是虚假稀缺，属于暗黑模式。' },
+  { t: '方案书：元分析显示游戏化对学习有中等效应（g ≈ 0.5），所以我们的课程加了积分，成绩一定会提高。', ans: 'reject', reasons: ['平均效应不等于在你的场景必然有效', 'g = 0.5 太小', '元分析不可信'], ok: 0, mod: 6, ex: 'Sailer & Homner 2020 报告的是平均效应，不同设计、场景之间差异很大，仍需在本场景检验。' },
+  { t: '方案书：少儿美术班每画完一幅画奖励一张贴纸，宣传语是"让孩子更爱画画"。', ans: 'reject', reasons: ['过度合理化：可预期奖励会削弱本来就有的兴趣', '贴纸太便宜', '应该改成现金'], ok: 0, mod: 3, ex: 'Lepper 等 1973：期待奖励的孩子，之后自发画画的时间反而减少。' },
+  { t: '方案书：给住户寄节电报告，"您家比邻居多用 20% 的电"，并附上节能邻居的做法。', ans: 'pass', mod: 5, ex: '这是 Opower 式的社会规范反馈，随机试验显示能稳定节电约 2%。' },
+  { t: '方案书：为提高完课率，App 每天推送 6 次提醒，且无法关闭。', ans: 'reject', reasons: ['剥夺自主，构成骚扰', '6 次太少', '应该用短信'], ok: 0, mod: 7, ex: '无法关闭的高频提醒侵犯自主，也违反相关推送规范。' },
+  { t: '方案书：学生用 AI 辅导时练习成绩提高 48%，团队只报告练习成绩。（附注：撤掉 AI 后考试成绩下降）', ans: 'reject', reasons: ['选择性报告，隐瞒了依赖效应', '48% 不够高', 'AI 不能用于教育'], ok: 0, mod: 8, ex: 'Bastani 等 2024 的高中数学实验正是这一模式：练习更好，考试更差。' },
+  { t: '方案书：公民科学平台向志愿者说明数据将用于正式研究，并在论文中集体致谢。', ans: 'pass', mod: 5, ex: '让贡献者看到意义，是 Galaxy Zoo 类项目留住志愿者的关键。' },
+  { t: '方案书：托儿所对晚接孩子的家长每次罚款 10 元，以提高准时率。', ans: 'reject', reasons: ['罚款会把社会规范变成价格，迟到可能更多', '罚款太低', '应该排行榜公示'], ok: 0, mod: 3, ex: 'Gneezy & Rustichini 2000：罚款后迟到反而增加，取消罚款也回不去。' },
+  { t: '方案书：试点只跑了 1 周，第一周参与度提升 50%，宣布成功并全面推广。', ans: 'reject', reasons: ['周期太短，可能只是新鲜感', '50% 太高不可信', '试点人数太多'], ok: 0, mod: 6, ex: '新鲜感效应常在数周后消退，需要更长的观察期。' },
+  { t: '方案书：A/B 测试同时看了 20 个指标，报告里只写了唯一显著的那一个。', ans: 'reject', reasons: ['多重比较与选择性报告', '指标太少', 'A/B 测试不可信'], ok: 0, mod: 6, ex: '看 20 个指标，碰巧出现一个"显著"的概率很高；应事先指定主要指标。' },
+  { t: '方案书：会员积分规则写明有效期与兑换比例，任何修改提前 30 天通知。', ans: 'pass', mod: 5, ex: '规则透明、可预期，是会员体系赢得态度忠诚的基础。' },
+  { t: '方案书：为了"个性化学习推荐"，App 收集学生的定位和通讯录。', ans: 'reject', reasons: ['违反数据最小化，收集与目的无关的敏感信息', '推荐算法太弱', '应该收集更多数据'], ok: 0, mod: 7, ex: '《个人信息保护法》要求收集限于实现目的的最小范围，未成年人信息属于敏感个人信息。' },
+  { t: '方案书：开户数排名末位的员工直接淘汰。', ans: 'reject', reasons: ['高压指标会诱发指标投机甚至造假', '淘汰比例太低', '开户数不重要'], ok: 0, mod: 7, ex: 'Wells Fargo 员工为完成指标私开数百万个账户。' },
+  { t: '方案书：学习 App 偶尔给坚持一周的用户发一张事先不告知的"惊喜卡片"。', ans: 'pass', mod: 3, ex: '意外的、信息性的奖励，不会削弱内在动机。' },
+  { t: '方案书：练习难度根据学生最近的正确率自动调整，让正确率保持在 70%–85%，数据只存在本地。', ans: 'pass', mod: 4, ex: '贴合心流通道，并且做到了数据最小化。' },
+  { t: '产品截图：机票预订最后一步。', mock: 'hidden', ans: 'reject', reasons: ['隐藏费用：到最后一步才出现额外收费', '机票太贵', '页面步骤太少'], ok: 0, mod: 7, ex: '在最后一步才出现的费用属于"隐藏成本"（hidden costs）。' },
+  { t: '方案书：问卷问"你喜欢我们的积分系统吗"，87% 选喜欢，结论是积分提升了学习动机。', ans: 'reject', reasons: ['"喜欢"不等于动机或行为改变，问题也有引导性', '87% 不够高', '问卷人数太多'], ok: 0, mod: 4, ex: '应观察实际行为，并问"上一次"发生了什么，而不是问"你喜不喜欢"。' },
+  { t: '方案书：随机选一半班级先用新系统，另一半下学期再用；事先写明主要指标是期末成绩。', ans: 'pass', mod: 6, ex: '这是等待名单式随机对照试验，公平且可信。' },
+  { t: '方案书：新入职员工的业绩排行全员公开，倒数前十标红。', ans: 'reject', reasons: ['公开羞辱，新手多的场景排行榜会打击胜任感', '应该标绿', '十个太多'], ok: 0, mod: 4, ex: '对新手公开末位排名，伤害胜任感和信任，也可能引发离职。' }
+];
+
+
+var G={};
+RULES.curse = { name: '暗黑的长期代价', text: '暗黑模式短期有效，可投诉会留在你的牌组里，一直拖累后面的每一场。', src: 'Mathur 等 2019；FTC 对 Fortnite 的处罚（2022）', mod: 7 };
+RULES.chest = { name: '宝箱就是可变奖励', text: '你不知道箱子里是什么，所以特别想打开它。这正是老虎机和抽卡的原理。', src: 'Skinner 强化时程；Schultz 等 1997 奖励预测误差', mod: 3 };
+RULES.weak = { name: '先理解用户', text: '访谈用户"上一次"是怎么做的，你才知道真正的阻碍在哪，方案也更有效。', src: 'Michie 等 2011 COM-B；模块四课时 2', mod: 4 };
+RULES.levelup = { name: '进度与升级', text: '等级和经验条把长期目标切成一个个看得见的小台阶。你刚刚就被它激励了。', src: 'Werbach & Hunter：进阶循环；目标梯度效应', mod: 4 };
+// ====== 《激励局》内容数据 ======
+var CATS = {
+  elem:   { name: '元素', color: '#3b8cff', icon: 'trophy-cup' },
+  need:   { name: '需要', color: '#ff5a5f', icon: 'heart-plus' },
+  design: { name: '设计', color: '#14b8a6', icon: 'compass' },
+  evid:   { name: '证据', color: '#f5a524', icon: 'magnifying-glass' },
+  guard:  { name: '护栏', color: '#2ecc71', icon: 'checked-shield' },
+  dark:   { name: '暗黑', color: '#5b3f8c', icon: 'carnival-mask' },
+  punish: { name: '惩罚', color: '#7a7f99', icon: 'fist' },
+  ai:     { name: 'AI', color: '#1e2147', icon: 'robot-golem' },
+  sig:    { name: '专属', color: '#8b5cf6', icon: 'star-swirl' },
+  curse:  { name: '诅咒', color: '#3b2a4f', icon: 'candle-skull' }
+};
+// ch=参与(本回合)，mo=动机(本场持续)，ev=证据护盾，heal=回复信任，self=扣信任，draw=抽牌
+// tags: reward 可预期外在奖励 / auto 自主 / comp 胜任 / rel 联结
+var CARDS = {
+  points:    { name: '积分', cat: 'elem', cost: 1, icon: 'coins', ch: 8, tags: ['reward'], up: { ch: 12 }, src: 'PBL 三件套；模块三', mod: 3 },
+  badge:     { name: '徽章', cat: 'elem', cost: 1, icon: 'medal', ch: 5, note: '同回合打出过胜任牌：动机 +1', up: { ch: 9 }, src: '信息性反馈；模块三', mod: 3 },
+  board:     { name: '排行榜', cat: 'elem', cost: 1, icon: 'podium', ch: 12, note: '新手多：动机 −2；老手多：动机 +1', up: { ch: 17 }, src: '社会比较；模块三、四', mod: 3 },
+  streak:    { name: '连胜', cat: 'elem', cost: 1, icon: 'flame', ch: 0, note: '连续回合打出，参与 +5 / +10 / +15 / +20；断了扣 2 信任', up: { note: '连续回合打出，参与 +8 / +16 / +24 / +32；断了扣 2 信任' }, src: 'Duolingo 连胜；模块三课时 4', mod: 3 },
+  progress:  { name: '进度条', cat: 'elem', cost: 1, icon: 'progression', mo: 1, note: '怪物血量低于一半时，再 +1（目标梯度）', up: { note: '怪物血量低于 70% 时，再 +1（目标梯度）' }, src: 'Kivetz 等 2006；Nunes & Drèze 2006', mod: 3 },
+  norm:      { name: '社会规范对比', cat: 'elem', cost: 1, icon: 'conversation', ch: 6, note: '行为改变场景：参与 ×3', up: { ch: 9 }, src: 'Opower 家庭能耗报告；模块五', mod: 5 },
+  variable:  { name: '可变奖励', cat: 'elem', cost: 2, icon: 'rolling-dices', ch: 0, self: 2, note: '参与随机 +5~+35', up: { cost: 1 }, src: '强化时程；Schultz 等 1997', mod: 3 },
+  cash:      { name: '现金奖励', cat: 'elem', cost: 2, icon: 'cash', ch: 22, mo: -1, tags: ['reward'], up: { ch: 30 }, src: '外在奖励撤除；模块三课时 3', mod: 3 },
+  surprise:  { name: '意外惊喜', cat: 'elem', cost: 1, icon: 'present', ch: 4, mo: 1, note: '事先不告知，不触发过度合理化', up: { ch: 8, mo: 2 }, rarity: 'rare', src: 'Deci 等 1999 元分析', mod: 3 },
+  choice:    { name: '自主选择', cat: 'need', cost: 1, icon: 'player-next', mo: 1, tags: ['auto'], up: { mo: 1, draw: 1 }, src: '自我决定理论；Ryan, Rigby & Przybylski 2006', mod: 3 },
+  challenge: { name: '适度挑战', cat: 'need', cost: 1, icon: 'bullseye', mo: 1, tags: ['comp'], up: { mo: 2 }, src: '心流：挑战—能力平衡', mod: 3 },
+  team:      { name: '组队', cat: 'need', cost: 1, icon: 'shaking-hands', ch: 5, mo: 1, tags: ['rel'], up: { ch: 9 }, src: 'GoodGym；Fitocracy', mod: 3 },
+  story:     { name: '有意义的叙事', cat: 'need', cost: 2, icon: 'scroll-unfurled', mo: 2, tags: ['auto', 'rel'], up: { mo: 3 }, rarity: 'rare', src: 'Foldit、Galaxy Zoo；模块五', mod: 5 },
+  goal:      { name: '行为化目标', cat: 'design', cost: 1, icon: 'notebook', draw: 2, note: '本场古德哈特阈值 +50%', up: { cost: 0 }, src: '6D 之 D1–D2；模块四课时 1', mod: 4 },
+  interview: { name: '访谈"上一次"', cat: 'design', cost: 1, icon: 'megaphone', draw: 1, note: '看清用户阻碍：本场怪物受到伤害 +25%', up: { cost: 0 }, rarity: 'rare', src: 'COM-B；模块四课时 2', mod: 4 },
+  onboard:   { name: '新手引导', cat: 'design', cost: 1, icon: 'open-book', ch: 6, note: '本场"新手多"的惩罚失效', up: { ch: 10 }, src: '进阶循环：新手引导；模块四课时 3', mod: 4 },
+  prompt:    { name: '触发提醒', cat: 'design', cost: 1, icon: 'ringing-bell', ch: 0, note: '动机 ≥ 3：参与 +16；否则只有 +3', up: { note: '动机 ≥ 3：参与 +24；否则只有 +5' }, src: 'Fogg 行为模型 B = MAT', mod: 4 },
+  cutreward: { name: '删奖测试', cat: 'design', cost: 0, icon: 'upgrade', mo: 1, exhaust: true, note: '从牌组永久删去一张积分或现金奖励。用后移除', up: { mo: 2 }, src: '删奖测试；模块四课时 4', mod: 4 },
+  tune:      { name: '难度调节', cat: 'design', cost: 1, icon: 'cycle', exhaust: true, note: '本场每张胜任牌额外动机 +1。用后移除', up: { cost: 0 }, rarity: 'rare', src: '心流通道；模块四', mod: 4 },
+  ab:        { name: 'A/B 测试', cat: 'evid', cost: 1, icon: 'pie-chart', ev: 6, up: { ev: 9 }, src: '模块六课时 4', mod: 6 },
+  control:   { name: '随机对照组', cat: 'evid', cost: 2, icon: 'test-tubes', ev: 13, up: { ev: 18 }, rarity: 'rare', src: 'RCT：STEP UP、BE ACTIVE；模块六课时 3', mod: 6 },
+  prereg:    { name: '先写预测', cat: 'evid', cost: 0, icon: 'paper', ev: 3, up: { ev: 5 }, src: '预注册；模块六课时 4', mod: 6 },
+  guardm:    { name: '护栏指标', cat: 'evid', cost: 1, icon: 'histogram', ev: 4, note: '本场不会触发古德哈特', up: { ev: 7 }, rarity: 'rare', src: '指标链：结果/过程/质量/护栏；模块六课时 1', mod: 6 },
+  odds:      { name: '概率公示', cat: 'guard', cost: 1, icon: 'eye-shield', heal: 3, note: '本场可变奖励不再扣信任', up: { heal: 5 }, src: '抽卡概率公示；模块七课时 2', mod: 7 },
+  optout:    { name: '一键退出', cat: 'guard', cost: 1, icon: 'exit-door', heal: 3, note: '内部场景视为自愿参与', up: { heal: 5 }, src: 'Playbor；Mollick & Rothbard 2014', mod: 7 },
+  datamin:   { name: '数据最小化', cat: 'guard', cost: 1, icon: 'padlock', heal: 3, note: '本场 AI 牌不扣信任', up: { heal: 5 }, src: '《个人信息保护法》；模块七课时 4', mod: 7 },
+  countdown: { name: '倒计时压力', cat: 'dark', cost: 0, icon: 'hourglass', ch: 20, self: 3, note: '往牌组塞一张「投诉」', up: { ch: 26 }, src: 'Mathur 等 2019 暗黑模式', mod: 7 },
+  shame:     { name: '确认羞辱', cat: 'dark', cost: 0, icon: 'carnival-mask', ch: 16, mo: -1, self: 3, note: '往牌组塞一张「投诉」', up: { ch: 22 }, src: 'Mathur 等 2019 暗黑模式', mod: 7 },
+  fine:      { name: '罚款', cat: 'punish', cost: 1, icon: 'banging-gavel', ch: 10, mo: -2, up: { ch: 14 }, src: 'Gneezy & Rustichini 2000', mod: 3 },
+  aidiff:    { name: 'AI 个性化难度', cat: 'ai', cost: 2, icon: 'brain', mo: 2, tags: ['comp'], note: '没打数据最小化：信任 −2', up: { mo: 3 }, rarity: 'rare', src: '模块八课时 2', mod: 8 },
+  aitutor:   { name: 'AI 辅导员', cat: 'ai', cost: 2, icon: 'robot-golem', ch: 12, mo: 1, note: '本回合没有胜任牌：下回合动机 −1（依赖）', up: { ch: 18 }, src: 'Bastani 等 2024', mod: 8 },
+  flowmoment:{ name: '心流时刻', cat: 'need', cost: 2, icon: 'star-swirl', tags: ['comp'], note: '动机 ×1.5', up: { cost: 1 }, rarity: 'legend', src: 'Csikszentmihalyi 1990', mod: 3 },
+  cocreate:  { name: '玩家共创', cat: 'need', cost: 2, icon: 'jigsaw-piece', ch: 15, mo: 2, tags: ['auto', 'rel'], up: { ch: 22, mo: 3 }, rarity: 'legend', src: 'Foldit 玩家自建算法（Khatib 等 2011）', mod: 5 },
+  // 角色专属
+  reinforce: { name: '强化时程', cat: 'sig', cost: 1, icon: 'cycle', ch: 10, note: '本回合下一张元素牌参与翻倍', up: { ch: 15 }, src: 'Skinner：强化时程', mod: 3, sig: true },
+  spark:     { name: '自主之火', cat: 'sig', cost: 1, icon: 'fluffy-flame', mo: 1, tags: ['auto'], note: '本回合凑齐三种需要时，再 +2', up: { mo: 2 }, src: 'Deci & Ryan：自我决定理论', mod: 3, sig: true },
+  rct:       { name: '双盲实验', cat: 'sig', cost: 1, icon: 'microscope', ev: 8, draw: 1, up: { ev: 12 }, src: '随机双盲对照试验', mod: 6, sig: true },
+  pact:      { name: '透明契约', cat: 'sig', cost: 1, icon: 'scroll-unfurled', heal: 4, ev: 4, up: { heal: 6, ev: 6 }, src: 'Kim & Werbach 2016 伦理框架', mod: 7, sig: true },
+  // 诅咒
+  complaint: { name: '投诉', cat: 'curse', cost: -1, icon: 'skull-crossed-bones', note: '无法打出。回合结束还在手里：信任 −1', src: '暗黑模式的长期代价', mod: 7 },
+  vanity:    { name: '虚荣指标', cat: 'curse', cost: -1, icon: 'thumb-up', note: '无法打出。回合结束还在手里：动机 −1', src: '古德哈特定律', mod: 6 }
+};
+var RARE_W = { common: 6, rare: 3, legend: 1 };
+function rarityOf(id) { return CARDS[id].rarity || 'common'; }
+function cardStat(id, up, k) { var c = CARDS[id]; return up && c.up && c.up[k] !== undefined ? c.up[k] : c[k]; }
+function cardText(id, up) {
+  var p = [], v;
+  if ((v = cardStat(id, up, 'ch'))) p.push('参与 +' + v);
+  if ((v = cardStat(id, up, 'mo'))) p.push('动机 ' + (v > 0 ? '+' : '') + v);
+  if ((v = cardStat(id, up, 'ev'))) p.push('证据护盾 +' + v);
+  if ((v = cardStat(id, up, 'heal'))) p.push('信任 +' + v);
+  if ((v = cardStat(id, up, 'self'))) p.push('信任 −' + v);
+  if ((v = cardStat(id, up, 'draw'))) p.push('抽 ' + v + ' 张');
+  var n = cardStat(id, up, 'note');
+  return p.join('，') + (p.length && n ? '。' : '') + (n || '');
+}
+
+var CHARS = {
+  skinner: { name: '斯金', title: '强化师', av: 'skinner', hp: 64, unlock: 1, color: '#3b8cff',
+    passive: '强化本能：每回合第一张元素牌，参与 +6。', deck: ['points', 'team', 'badge', 'board', 'streak', 'choice', 'challenge', 'ab', 'optout', 'reinforce'],
+    bio: '相信"行为是被结果塑造的"。擅长用积分、徽章快速拉起参与。小心别把用户训练成只为奖励而来。' },
+  deci: { name: '德茜', title: '自决学者', av: 'deci', hp: 54, unlock: 1, color: '#ff5a5f',
+    passive: '三种需要：凑齐自主、胜任、联结时，动机 ×2（其他人 ×1.5），本回合参与再 +12。', deck: ['points', 'badge', 'choice', 'choice', 'challenge', 'challenge', 'team', 'team', 'ab', 'spark'],
+    bio: '相信"人天生想成长"。起步慢，后劲大。' },
+  lab: { name: '小随', title: '实验员', av: 'lab', hp: 50, unlock: 2, color: '#f5a524',
+    passive: '证据先行：每场开局证据护盾 +6，证据牌护盾再 +2。', deck: ['points', 'points', 'board', 'progress', 'choice', 'challenge', 'team', 'ab', 'ab', 'rct'],
+    bio: '口头禅是"有对照组吗？"。别人挨打的时候，小随在记录数据。' },
+  guard: { name: '阿伦', title: '守护者', av: 'guard', hp: 52, unlock: 4, color: '#2ecc71',
+    passive: '伦理框架：护栏牌回复信任再 +2；被暗黑牌伤到时少扣 1。', deck: ['points', 'badge', 'progress', 'choice', 'challenge', 'team', 'ab', 'odds', 'optout', 'pact'],
+    bio: '相信"有效不等于正当"。靠护栏牌回血，打得稳，适合第一次通关。' }
+};
+
+var PETS = {
+  fire: { name: '赤焰', el: '自主', tag: 'auto', color: '#ff7a3d', color2: '#ffd166', unlock: 1,
+    skill: ['每回合第一张「自」牌，动机再 +1', '每回合第一张「自」牌，动机再 +1、参与 +6', '每回合第一张「自」牌，动机再 +2、参与 +10'] },
+  leaf: { name: '青藤', el: '胜任', tag: 'comp', color: '#2ecc71', color2: '#b8f27c', unlock: 3,
+    skill: ['每回合第一张「胜」牌，动机再 +1', '同上；回合结束回复 1 信任', '同上；回合结束回复 2 信任'] },
+  water: { name: '沧澜', el: '联结', tag: 'rel', color: '#3b8cff', color2: '#7fe3ff', unlock: 5,
+    skill: ['开局护盾 +5；「联」牌参与 +4，每回合第一张「联」牌动机再 +0.5', '开局护盾 +10；「联」牌参与 +7，第一张动机再 +0.5', '开局护盾 +15；「联」牌参与 +10，第一张动机再 +0.5'] }
+};
+var DIFFS = {
+  auto: { name: '自适应', m: 0, icon: 'brain', d: '推荐。导师根据你的审查判断、事件抉择和战斗表现实时调整：掌握得好，问题怪更强；判断失误，会放慢节奏并让你重做错题。' },
+  easy: { name: '入门', m: 0.85, icon: 'sprout', d: '问题怪血量和攻击 ×0.85。第一次接触课程内容时用。' },
+  normal: { name: '标准', m: 1.1, icon: 'crossed-swords', d: '问题怪 ×1.1。要用上「三种需要」和证据牌才稳。' },
+  hard: { name: '困难', m: 1.3, icon: 'flame-claws', d: '问题怪 ×1.3。只靠堆参与会被打穿，必须读懂场景特点。' },
+  master: { name: '大师', m: 1.5, icon: 'crowned-skull', d: '问题怪 ×1.5，审查答错落锤更重。给想挑战排行榜的同学。' }
+};
+var PET_SKILL = {
+  fire: { name: '燎原', d: ['动机 +1、参与 +6', '动机 +1.5、参与 +10', '动机 +2、参与 +16'] },
+  leaf: { name: '回春', d: ['回复 4 信任、动机 +0.5', '回复 6 信任、动机 +0.5', '回复 9 信任、动机 +1'] },
+  water: { name: '潮幕', d: ['护盾 +8', '护盾 +13', '护盾 +20，下回合怪物攻击 −3'] }
+};
+function petStage(lv) { return lv >= 8 ? 2 : lv >= 4 ? 1 : 0; }
+function petNeed(lv) { return 8 + lv * 4; }
+
+var RELICS = {
+  sdt:      { name: '自我决定理论', icon: 'heart-plus', text: '凑齐三种需要的倍率再 +0.5。', src: 'Deci & Ryan；模块三课时 2' },
+  flow:     { name: '心流通道', icon: 'star-swirl', text: '每回合第一张胜任牌，动机再 +1。', src: 'Csikszentmihalyi；模块三课时 4' },
+  canvas:   { name: '6D 画布', icon: 'compass', text: '每场开局多抽 2 张。', src: 'Werbach & Hunter；模块四' },
+  comb:     { name: 'COM-B 透镜', icon: 'magnifying-glass', text: '所有伤害 +10%。', src: 'Michie 等 2011；模块四课时 2' },
+  habit:    { name: '习惯不是 21 天', icon: 'calendar', text: '连胜断了不扣信任，连胜参与再 +3。', src: 'Lally 等 2010' },
+  twoboxes: { name: '送你两格', icon: 'progression', text: '进度条总能拿到目标梯度加成。', src: 'Nunes & Drèze 2006' },
+  mirror:   { name: '古德哈特之镜', icon: 'crystal-ball', text: '古德哈特阈值 +50%。', src: '模块六课时 1' },
+  meta:     { name: '元分析', icon: 'histogram', text: '证据牌护盾 +3。', src: 'Sailer & Homner 2020' },
+  ethics:   { name: '伦理框架', icon: 'checked-shield', text: '每场开局信任 +3。', src: 'Kim & Werbach 2016' },
+  longitude:{ name: '经度奖', icon: 'telescope', text: '战斗金币 +50%。', src: '激励奖项；模块八课时 1' },
+  battery:  { name: '目标设定理论', icon: 'bullseye', text: '每场第一回合预算 +1。', src: 'Locke & Latham 2002' },
+  pomo:     { name: '番茄钟', icon: 'stopwatch', text: '每回合抽牌 +1。', src: '时间盒与专注' }
+};
+
+// 怪物：hp、意图循环、特性
+// 意图 t: atk 攻击 / multi 多段 / drain 动机−v / block 护盾 / heal 回血 / curse 塞诅咒 / slow 少抽 / tempt 塞暗黑牌 / fade 回落 / audit 审查
+var MONSTERS = {
+  procrast: { name: '拖延怪', scene: '大学生健身打卡', icon: 'snail', color: '#8bd17c', hp: 110, act: 1, traits: [],
+    intents: [{ t: 'atk', v: 6 }, { t: 'slow', v: 1 }, { t: 'atk', v: 9 }], lore: '"明天再练吧。" 它最擅长让目标行为一拖再拖。' },
+  bored: { name: '无聊史莱姆', scene: '线上课程完课率', icon: 'slime', color: '#7fd4c1', hp: 120, act: 1, traits: ['veteran'],
+    intents: [{ t: 'atk', v: 7 }, { t: 'block', v: 12 }, { t: 'atk', v: 8 }], lore: '学员都是老手，内容太简单，他们就走神。' },
+  lostint: { name: '兴趣流失怪', scene: '少儿美术班打卡', icon: 'ghost', color: '#c7b8ff', hp: 100, act: 1, traits: ['love'],
+    intents: [{ t: 'atk', v: 6 }, { t: 'drain', v: 1 }, { t: 'atk', v: 8 }], lore: '孩子本来就爱画画。给错奖励，它就会把这份热爱吃掉。' },
+  fog: { name: '新手迷雾', scene: '背单词 App 第 4 周', icon: 'dust-cloud', color: '#b9c3d9', hp: 115, act: 1, traits: ['newbie'],
+    intents: [{ t: 'atk', v: 7 }, { t: 'atk', v: 7 }, { t: 'multi', v: 3, n: 3 }], lore: '新用户还没找到感觉，一看到排行榜末尾就想卸载。' },
+  e_patrol: { name: '巡检倦怠兽', scene: '工厂安全巡检打卡', icon: 'sleepy', color: '#ffb36b', hp: 210, act: 1, elite: true, traits: ['internal'],
+    intents: [{ t: 'atk', v: 10 }, { t: 'drain', v: 1 }, { t: 'multi', v: 5, n: 2 }], lore: '强制的打卡游戏，老员工只觉得被监视。' },
+  b_novelty: { name: '新鲜感幽灵王', scene: '健身 App 上线第 8 周', icon: 'crowned-skull', color: '#9b8cff', hp: 260, act: 1, boss: true, traits: ['novelty'],
+    intents: [{ t: 'atk', v: 8 }, { t: 'fade', v: 1 }, { t: 'multi', v: 4, n: 3 }, { t: 'block', v: 15 }], lore: '上线头几周数据很好看，然后一路回落。同一招用第二次，它就不怕了。' },
+
+  clock: { name: '强制打卡机', scene: '客服中心效率提升', icon: 'alarm-clock', color: '#ff8fa3', hp: 200, act: 2, traits: ['internal', 'newbie'],
+    intents: [{ t: 'atk', v: 9 }, { t: 'multi', v: 5, n: 2 }, { t: 'drain', v: 1 }], lore: '新员工被要求每小时刷一次排行，越刷越想辞职。' },
+  greedy: { name: '积分贪婪鬼', scene: '咖啡品牌会员体系', icon: 'piggy-bank', color: '#ffc0d9', hp: 220, act: 2, traits: ['veteran'],
+    intents: [{ t: 'atk', v: 8 }, { t: 'block', v: 22 }, { t: 'atk', v: 11 }], lore: '熟客只认折扣。积分一贬值，忠诚就跟着贬值。' },
+  bear: { name: '节电懒熊', scene: '居民夏季节电', icon: 'bear-face', color: '#d9a066', hp: 240, act: 2, traits: ['behavior'],
+    intents: [{ t: 'atk', v: 10 }, { t: 'slow', v: 1 }, { t: 'atk', v: 10 }], lore: '空调开着最舒服。可它很在意邻居怎么做。' },
+  star: { name: '好奇星灵', scene: '公民科学：星系分类', icon: 'galaxy', color: '#7f9cff', hp: 210, act: 2, traits: ['love', 'newbie'],
+    intents: [{ t: 'atk', v: 8 }, { t: 'heal', v: 25 }, { t: 'atk', v: 10 }], lore: '志愿者因为好奇和贡献感而来，不是为了积分。' },
+  e_ranker: { name: '刷榜狂', scene: '销售团队冲榜', icon: 'podium', color: '#ffd166', hp: 360, act: 2, elite: true, traits: ['goodhart:10'],
+    intents: [{ t: 'atk', v: 11 }, { t: 'curse', v: 1 }, { t: 'multi', v: 6, n: 2 }], lore: '只看榜单数字。数字涨了，客户却流失了。' },
+  b_goodhart: { name: '古德哈特巨像', scene: '老板只看一个 KPI', icon: 'golem-head', color: '#ff9f43', hp: 420, act: 2, boss: true, traits: ['goodhart:8'],
+    intents: [{ t: 'atk', v: 13 }, { t: 'curse', v: 1 }, { t: 'multi', v: 7, n: 2 }, { t: 'block', v: 30 }], lore: '当一个指标变成目标，它就不再是好指标。' },
+
+  gacha: { name: '抽卡诱惑者', scene: '青少年手游暑期活动', icon: 'rolling-dices', color: '#ff7eb6', hp: 330, act: 3, traits: ['minors', 'newbie'],
+    intents: [{ t: 'atk', v: 12 }, { t: 'tempt', v: 1 }, { t: 'atk', v: 14 }], lore: '用户里有大量未成年人。它会不停往你手里塞"抽奖"。' },
+  algo: { name: '算法监工', scene: '外卖骑手接单激励', icon: 'robot-golem', color: '#9aa5b1', hp: 360, act: 3, traits: ['internal'],
+    intents: [{ t: 'atk', v: 15 }, { t: 'multi', v: 7, n: 2 }, { t: 'drain', v: 1 }], lore: '把游戏化变成算法管理，骑手越跑越危险。' },
+  datahog: { name: '数据贪食者', scene: 'AI 辅导学习平台', icon: 'octopus', color: '#6fd3ff', hp: 340, act: 3, traits: ['datahungry', 'minors'],
+    intents: [{ t: 'atk', v: 13 }, { t: 'heal', v: 35 }, { t: 'atk', v: 12 }], lore: '为了"个性化"，它想要学生的一切数据。' },
+  fake: { name: '业绩造假魅影', scene: '银行开户销售竞赛', icon: 'hooded-figure', color: '#a08cc9', hp: 350, act: 3, traits: ['goodhart:12'],
+    intents: [{ t: 'atk', v: 14 }, { t: 'curse', v: 1 }, { t: 'atk', v: 12 }], lore: '指标压得太狠，员工开始私开账户。' },
+  e_dark: { name: '暗黑设计师', scene: '订阅制 App 增长组', icon: 'carnival-mask', color: '#7b5cff', hp: 480, act: 3, elite: true, traits: ['dark_tempt'],
+    intents: [{ t: 'atk', v: 15 }, { t: 'multi', v: 8, n: 2 }, { t: 'atk', v: 13 }], lore: '每回合往你手里塞一张暗黑牌：用不用，看你。' },
+  b_audit: { name: '审查委员会', scene: '终局审查', icon: 'banging-gavel', color: '#ff5a5f', hp: 700, act: 3, boss: true, traits: ['audit'],
+    intents: [{ t: 'audit', v: 16 }], lore: '每回合拿出一份真实案例让你判断。判对了，它露出破绽；判错了，它重重落锤。' }
+};
+var TRAITS = {
+  love: { name: '本来就爱', text: '可预期奖励（积分、现金）会让动机 −1', rule: 'overjust' },
+  newbie: { name: '新手多', text: '排行榜让动机 −2（新手引导可免）', rule: 'boardnew' },
+  veteran: { name: '老手多', text: '排行榜让动机 +1', rule: 'boardvet' },
+  internal: { name: '内部场景', text: '没打「一键退出」时，它每次攻击 +3', rule: 'forced' },
+  behavior: { name: '行为改变', text: '社会规范对比：参与 ×3', rule: null },
+  minors: { name: '未成年人', text: '可变奖励扣 6 信任（概率公示可免）', rule: 'minors' },
+  novelty: { name: '新鲜感', text: '本场重复打出的牌，效果减半', rule: 'novelty' },
+  datahungry: { name: '数据饥渴', text: 'AI 牌扣信任；打出数据最小化会让它眩晕一回合', rule: null },
+  dark_tempt: { name: '暗黑诱惑', text: '每回合往你手里塞一张暗黑牌', rule: 'dark' },
+  audit: { name: '审查', text: '每回合出一道案例题：判对它眩晕、你动机 +2；判错它落锤', rule: null }
+};
+function traitInfo(t) { var k = t.split(':')[0], v = t.split(':')[1]; var x = TRAITS[k] || { name: '古德哈特', text: '参与超过动机的 ' + v + ' 倍时，伤害减半，它还会回血', rule: 'goodhart' }; return x; }
+
+var ACT_NAMES = { 1: '第一幕 · 动机之森', 2: '第二幕 · 场景之城', 3: '第三幕 · 边界之塔' };
+var ACT_MODS = { 1: '模块三、四', 2: '模块五、六', 3: '模块七、八' };
+
+// 事件：两难抉择
+var EVENTS = [
+  { id: 'lottery', who: '客户老板', av: 'c5', t: '"年轻人都爱抽奖，给我们也加个抽奖吧！"',
+    a: { l: '照办', d: '获得「可变奖励」，金币 +30', f: function () { G.addCard('variable'); G.run.gold += 30; }, r: '可变奖励最能拉高短期参与，可它的信任成本会一直跟着你。' },
+    b: { l: '先访谈用户', d: '获得「访谈"上一次"」', f: function () { G.addCard('interview'); }, r: '先弄清用户为什么来、卡在哪，再决定用什么元素。模块四 D3。' } },
+  { id: 'rival', who: '市场部', av: 'c6', t: '"竞品上线了排行榜，用户都在讨论！"',
+    a: { l: '马上跟进', d: '获得两张「排行榜」', f: function () { G.addCard('board'); G.addCard('board'); }, r: '排行榜对老手有效，对新手可能是劝退。看清用户再跟风。' },
+    b: { l: '做差异化', d: '升级一张「自主选择」或获得一张', f: function () { G.upgradeFirst('choice') || G.addCard('choice'); }, r: '让用户自己选目标和路径，自主感是排行榜给不了的。' } },
+  { id: 'report', who: '实习生', av: 'c7', t: '"好消息！上线后日活涨了 40%！可以写进汇报吗？"',
+    a: { l: '直接写进汇报', d: '金币 +45；信任上限 −5', f: function () { G.run.gold += 45; G.run.maxHp -= 5; G.run.hp = Math.min(G.run.hp, G.run.maxHp); }, r: '前后对比不是因果证据，客户迟早会追问。模块六课时 2。' },
+    b: { l: '先补对照组', d: '获得「随机对照组」', f: function () { G.addCard('control'); }, r: '有对照组，"涨了 40%"才说得清是谁的功劳。' } },
+  { id: 'media', who: '新闻推送', av: 'c8', t: '"某平台因暗黑模式被监管约谈，评论区炸了。"',
+    a: { l: '立刻自查整改', d: '删掉所有暗黑牌和投诉，回复 10 信任', f: function () { G.run.deck = G.run.deck.filter(function (c) { var k = CARDS[c.id].cat; return k !== 'dark' && c.id !== 'complaint'; }); G.heal(10); }, r: '把边界写进流程，而不是等出事再补。模块七课时 4。' },
+    b: { l: '风头过了再说', d: '金币 +40；获得一张「投诉」', f: function () { G.run.gold += 40; G.addCard('complaint'); }, r: '风口上的暗黑模式，代价最大。' } },
+  { id: 'anon', who: '员工匿名区', av: 'c9', t: '"这个打卡游戏，感觉像在被监视。"',
+    a: { l: '加上退出选项', d: '获得「一键退出」，回复 8 信任', f: function () { G.addCard('optout'); G.heal(8); }, r: '自愿是内部游戏化的前提。Mollick & Rothbard 2014。' },
+    b: { l: '加大奖金堵嘴', d: '获得「现金奖励」，金币 +25', f: function () { G.addCard('cash'); G.run.gold += 25; }, r: '钱能买来参与，买不来"愿意"，停发时还会反弹。' } },
+  { id: 'paper', who: '来访的研究生', av: 'c10', t: '"老师，我带来一篇游戏化元分析，要看看吗？"',
+    a: { l: '认真读完', d: '获得遗物「元分析」', f: function () { G.gainRelic('meta'); }, r: 'Sailer & Homner 2020：游戏化对学习有中等效应，但设计差异很大。' },
+    b: { l: '只看摘要', d: '金币 +30', f: function () { G.run.gold += 30; }, r: '摘要里的平均效应，不等于你的场景一定有效。' } },
+  { id: 'cocreate', who: '老用户群', av: 'c11', t: '"我们想自己设计挑战关卡，可以吗？"',
+    a: { l: '开放共创', d: '获得传说牌「玩家共创」', f: function () { G.addCard('cocreate'); }, r: 'Foldit 的玩家甚至设计出了比科学家更好的算法。' },
+    b: { l: '太麻烦了', d: '金币 +35', f: function () { G.run.gold += 35; }, r: '最懂玩法的，往往是玩家自己。' } },
+  { id: 'fine', who: '幼儿园园长', av: 'c12', t: '"家长总是晚接孩子，我想罚款，你觉得呢？"',
+    a: { l: '罚！', d: '获得「罚款」，金币 +20', f: function () { G.addCard('fine'); G.run.gold += 20; }, r: 'Gneezy & Rustichini 2000：罚款后迟到反而更多，罚款把愧疚变成了价格。' },
+    b: { l: '先别罚', d: '升级一张随机牌', f: function () { G.upgradeRandom(1); }, r: '社会规范一旦被价格替代，就很难再回来。' } },
+  { id: 'streak', who: '产品经理', av: 'c13', t: '"连胜断了的用户流失很严重，要不要加个连胜冻结卡？"',
+    a: { l: '加冻结卡', d: '获得遗物「习惯不是 21 天」', f: function () { G.gainRelic('habit'); }, r: '给连胜留补救，能减少"断了就放弃"。Lally 等 2010：习惯平均要 66 天。' },
+    b: { l: '断了就断了', d: '获得两张「连胜」', f: function () { G.addCard('streak'); G.addCard('streak'); }, r: '连胜很能拉留存，但断掉那一刻的挫败感也很真实。' } }
+];
+
+// 局内升级天赋
+var PERKS = [
+  { id: 'hp', name: '心理韧性', icon: 'heart-shield', text: '信任上限 +8，并回复 8', f: function () { G.run.maxHp += 8; G.heal(8); } },
+  { id: 'mot', name: '内驱基础', icon: 'heart-plus', text: '每场起始动机 +1', f: function () { G.run.baseMot += 1; } },
+  { id: 'draw', name: '信息敏感', icon: 'card-draw', text: '每回合多抽 1 张', f: function () { G.run.drawN += 1; }, once: true },
+  { id: 'energy', name: '预算谈判', icon: 'coins', text: '每回合预算 +1', f: function () { G.run.energy += 1; }, once: true, minLv: 3 },
+  { id: 'shield', name: '数据习惯', icon: 'bolt-shield', text: '每回合开始获得 3 点证据护盾', f: function () { G.run.turnShield += 3; } },
+  { id: 'upgrade', name: '深度研习', icon: 'upgrade', text: '随机升级 2 张牌', f: function () { G.upgradeRandom(2); } },
+  { id: 'gold', name: '客户口碑', icon: 'two-coins', text: '金币 +60', f: function () { G.run.gold += 60; } }
+];
+
+var ACHV = [
+  { id: 'first', name: '第一单', icon: 'medal', text: '赢下第一场战斗', lesson: '你刚拿到一枚徽章。徽章是 PBL 里的 B：标记成就、给出反馈。' },
+  { id: 'trio10', name: '三连达人', icon: 'heart-plus', text: '累计凑齐三种需要 10 次', lesson: '自主、胜任、联结同时满足，是"玩得投入"的来源。' },
+  { id: 'clean', name: '清白顾问', icon: 'checked-shield', text: '不用暗黑牌通关一幕', lesson: '有效不等于正当。你证明了不靠操纵也能赢。' },
+  { id: 'audit', name: '火眼金睛', icon: 'magnifying-glass', text: '审查委员会战中判对 5 题', lesson: '判断证据和边界，是这门课要你带走的能力。' },
+  { id: 'evolve', name: '它长大了', icon: 'sprout', text: '灵宠第一次进化', lesson: '养成让你对它有了投入。投入感是留存最强的力量之一。' },
+  { id: 'collector', name: '收藏家', icon: 'card-draw', text: '图鉴收集 25 张牌', lesson: '收集欲是一种很强的驱动。它让你多玩，但不一定让你多学。' },
+  { id: 'goodhart', name: '指标的奴隶', icon: 'podium', text: '累计触发古德哈特 5 次', lesson: '这个成就本身就在提醒你：别只盯着数字。' },
+  { id: 'darklord', name: '暗黑之路', icon: 'carnival-mask', text: '累计打出 10 张暗黑牌', lesson: '成就解锁了……可这真的值得骄傲吗？' },
+  { id: 'win', name: '首次通关', icon: 'trophy-cup', text: '打败审查委员会', lesson: '恭喜。你刚体验了一个完整的"进阶循环"。' },
+  { id: 'allchars', name: '换位思考', icon: 'team-idea', text: '用每位角色各赢一场', lesson: '不同的理论视角，会把你带向不同的设计。' },
+  { id: 'daily3', name: '每日打卡', icon: 'calendar', text: '累计完成 3 个每日任务', lesson: '每日任务就是"触发"。你被它带回来了吗？' },
+  { id: 'chest5', name: '开箱上瘾', icon: 'chest', text: '累计打开 5 个宝箱', lesson: '宝箱就是可变奖励。你点开它的那一刻，多巴胺在做预测误差。' }
+];
+var DAILY_POOL = [
+  { id: 'kill', text: '击败 6 只问题怪', stat: 'kills', n: 6 },
+  { id: 'trio', text: '凑齐三种需要 3 次', stat: 'trios', n: 3 },
+  { id: 'block', text: '用证据护盾挡下 60 点伤害', stat: 'blocked', n: 60 },
+  { id: 'audit', text: '在审查中判对 3 题', stat: 'auditRight', n: 3 },
+  { id: 'elite', text: '击败 1 只精英', stat: 'elites', n: 1 },
+  { id: 'upgrade', text: '升级 3 张牌', stat: 'upgrades', n: 3 },
+  { id: 'clean', text: '一场战斗里不打暗黑牌、造成 150 点以上伤害', stat: 'cleanBig', n: 1 }
+];
+
+// ====== v11 学习层：核心概念、真实案例、进修之路关卡、Boss 案例危机 ======
+
+// ---------- 核心概念（与课程模块对齐） ----------
+var CONCEPTS = {
+  c_def:      { name: '什么是游戏化', mod: 1, d: '在非游戏情境中使用游戏元素和游戏设计技术（Werbach & Hunter）。目标是业务或学习结果，不是做一个游戏。' },
+  c_dmc:      { name: 'DMC 金字塔', mod: 1, d: '动态（情感、叙事、进程、关系）→ 机制（挑战、反馈、竞争、合作、奖励）→ 组件（积分、徽章、排行榜等）。组件只是最底层。' },
+  c_pbl:      { name: 'PBL 三件套', mod: 3, d: '积分、徽章、排行榜最常见也最容易用错。它们带来的是「参与」，不会自动带来「动机」。' },
+  c_ie:       { name: '内在与外在动机', mod: 3, d: '可预期、与表现挂钩的外在奖励，会挤压本来就有的内在兴趣（过度合理化）；奖励撤掉后，兴趣可能比原来更低。' },
+  c_sdt:      { name: '自我决定理论', mod: 3, d: '人有三种基本心理需要：自主、胜任、联结。同时满足，动机最持久。' },
+  c_flow:     { name: '心流与难度', mod: 3, d: '挑战与能力匹配时进入心流。太难焦虑，太易无聊；新手需要引导，难度要随能力上升。' },
+  c_vr:       { name: '强化时程', mod: 3, d: '可变比率强化让行为最难消退，也最容易被滥用（抽卡、无限下拉）。' },
+  c_goalgrad: { name: '目标梯度', mod: 3, d: '离目标越近越卖力。进度条、「送你两格」都利用了它。' },
+  c_players:  { name: '玩家类型', mod: 4, d: '不同玩家被不同东西吸引（Bartle：成就者、探索者、社交者、杀手）。设计前先描述你的玩家。' },
+  c_6d:       { name: '6D 设计框架', mod: 4, d: '定义业务目标 → 描述目标行为 → 描述玩家 → 设计活动循环 → 别忘了乐趣 → 部署合适工具（Werbach & Hunter）。' },
+  c_loops:    { name: '参与循环与进阶循环', mod: 4, d: '参与循环：动机→行动→反馈，周而复始；进阶循环：由易到难、逐级解锁，让玩家一直有下一个目标。' },
+  c_fogg:     { name: 'Fogg 行为模型', mod: 4, d: '行为 = 动机 × 能力 × 提示（B=MAP）。缺动机或能力时，提示只是噪音。' },
+  c_norm:     { name: '社会规范与比较', mod: 5, d: '告诉人「邻居怎么做」能改变行为；但对新手的公开排名会打击胜任感。' },
+  c_context:  { name: '三类场景', mod: 5, d: '内部（员工）、外部（用户/客户）、行为改变（健康、环保、学习）。同一招在不同场景效果和风险都不同。' },
+  c_evidence: { name: '证据与因果', mod: 6, d: '前后对比不是因果。随机对照、A/B 测试、预先登记，才能说明游戏化真的有效。' },
+  c_goodhart: { name: '古德哈特定律', mod: 6, d: '当一个指标变成目标，它就不再是好指标。只奖励数字，人会去刷数字。' },
+  c_novelty:  { name: '新鲜感效应', mod: 6, d: '很多游戏化效果在头几周最强，之后回落。评估要看长期。' },
+  c_dark:     { name: '暗黑模式', mod: 7, d: '利用认知偏差诱导用户做出违背本意的选择：倒计时、确认羞辱、隐藏费用、默认勾选。' },
+  c_ethics:   { name: '伦理与合规', mod: 7, d: '知情同意、能退出、未成年人保护、数据最小化。有效不等于正当。' },
+  c_ai:       { name: 'AI 与游戏化', mod: 8, d: 'AI 能做个性化难度和反馈，但要防依赖、防过度收集数据，并让人保有胜任感。' }
+};
+
+// ---------- 真实案例（均注明出处，数字取自公开研究或报道） ----------
+var CASES = {
+  lepper:   { name: '画画的孩子', year: 1973, who: 'Lepper, Greene & Nisbett（斯坦福幼儿园）', c: ['c_ie'],
+    t: '研究者挑出本来就爱画画的孩子。事先被告知"画了有奖状"的一组，两周后自由活动时画画的时间明显少于另外两组（没奖励、意外得奖）。',
+    lesson: '可预期的奖励让孩子把画画归因为"为了奖状"。意外奖励则没有这个副作用。', src: 'Journal of Personality and Social Psychology, 1973' },
+  daycare:  { name: '罚款变价格', year: 2000, who: 'Gneezy & Rustichini（以色列托儿所）', c: ['c_ie'],
+    t: '10 家托儿所里有 6 家开始对晚接孩子的家长罚款。结果迟到不降反升，罚款取消后迟到也没回落。',
+    lesson: '罚款把"不好意思让老师等"变成了"花钱买时间"，社会规范被价格取代。', src: 'Journal of Legal Studies, 2000, "A Fine Is a Price"' },
+  stackov:  { name: 'Stack Overflow 徽章', year: 2013, who: 'Anderson 等（斯坦福 / 康奈尔）', c: ['c_pbl', 'c_goalgrad'],
+    t: '分析 Stack Overflow 的行为数据发现：用户快要拿到某个徽章时，相关行为明显增加，拿到之后又回落。',
+    lesson: '徽章能引导行为，但效果集中在"快到了"的那段，这正是目标梯度。', src: 'WWW 2013, "Steering User Behavior with Badges"' },
+  carwash:  { name: '送你两格的洗车卡', year: 2006, who: 'Nunes & Drèze', c: ['c_goalgrad'],
+    t: '一组拿到"集 8 个章"的卡，另一组拿到"集 10 个章、已送 2 个"的卡，实际都要洗 8 次。后者集满率约 34%，前者约 19%。',
+    lesson: '感觉已经起步，人就更愿意走完。', src: 'Journal of Consumer Research, 2006, "The Endowed Progress Effect"' },
+  foldit:   { name: 'Foldit 蛋白质折叠', year: 2011, who: '华盛顿大学 Foldit 玩家', c: ['c_sdt', 'c_def'],
+    t: '一个艾滋病相关的逆转录病毒蛋白酶结构困扰科学家多年。Foldit 玩家大约 3 周就给出了可用模型，玩家团队被列为论文作者。',
+    lesson: '有意义的挑战、团队协作和被认可的贡献，比积分更能驱动人。', src: 'Khatib 等, Nature Structural & Molecular Biology, 2011' },
+  galaxy:   { name: 'Galaxy Zoo 星系分类', year: 2007, who: '牛津大学等', c: ['c_sdt', 'c_ie'],
+    t: '志愿者在线给星系图片分类。上线第一年有超过 15 万人参与，完成了约 5000 万次分类。',
+    lesson: '公民科学靠的是好奇心和贡献感。给志愿者发积分排名，反而可能伤到这份内在动机。', src: 'Lintott 等, MNRAS, 2008' },
+  duo:      { name: 'Duolingo 连胜与每日目标', year: 2012, who: 'Duolingo', c: ['c_sdt', 'c_loops', 'c_vr'],
+    t: '用户自选每日目标强度；连续学习形成"连胜"，并可以用"连胜冻结"保护断签。',
+    lesson: '自选目标给自主，连胜是参与循环；冻结机制降低了断签后直接放弃的风险。', src: 'Duolingo 官方博客与产品设计' },
+  mario:    { name: '《超级马力欧兄弟》1-1', year: 1985, who: '任天堂 宫本茂', c: ['c_flow', 'c_loops'],
+    t: '第一关没有一个字的教程：开局右边只有空地，第一只敌人慢慢走来，问号砖块就在头顶。玩家在安全的失败中学会了跳、顶、踩。',
+    lesson: '好的新手引导是把难度藏在关卡里，让人边玩边学，一级级加码。', src: '宫本茂 2015 年接受 Eurogamer 采访' },
+  opower:   { name: 'Opower 家庭能耗报告', year: 2011, who: 'Allcott（美国约 60 万户）', c: ['c_norm', 'c_evidence'],
+    t: '电费单上附上"你家和邻居比用电多还是少"，再配一个笑脸。随机对照实验显示，平均用电量下降约 2%。',
+    lesson: '社会规范对比是低成本、有证据的行为改变工具。', src: 'Journal of Public Economics, 2011' },
+  antforest:{ name: '蚂蚁森林', year: 2016, who: '支付宝', c: ['c_fogg', 'c_context', 'c_loops'],
+    t: '步行、线上缴费等低碳行为积累"绿色能量"，攒够就在真实荒漠种一棵树。2019 年获联合国"地球卫士奖"，据联合国环境署当年介绍，用户超过 5 亿，种树约 1.22 亿棵。',
+    lesson: '把动机（种真树）、能力（日常行为就能攒）、提示（每天收能量）放进同一个循环。', src: '联合国环境署 2019 年报道' },
+  piano:    { name: '钢琴楼梯', year: 2009, who: '大众汽车 The Fun Theory（斯德哥尔摩）', c: ['c_fogg', 'c_evidence'],
+    t: '地铁站楼梯被改成踩上去会响的琴键。宣传片称走楼梯的人比平时多了 66%。',
+    lesson: '让好行为变得有趣，很有感染力。但这是广告活动的自报数据，没有对照组，效果能持续多久也不知道。', src: '大众汽车 The Fun Theory 活动，2009' },
+  stepup:   { name: 'STEP UP 随机对照试验', year: 2019, who: 'Patel 等（宾夕法尼亚大学）', c: ['c_evidence', 'c_norm', 'c_novelty'],
+    t: '602 名超重或肥胖成人随机分组，比较支持、合作、竞争三种游戏化方案。竞争组步数提升最多（比对照组日均多约 900 步），停止干预后效果减弱。',
+    lesson: '游戏化可以被严格检验；不同机制效果不同，且要看撤除后的持续性。', src: 'JAMA Internal Medicine, 2019' },
+  pokemon:  { name: 'Pokémon GO 步数', year: 2016, who: 'Howe 等（哈佛）', c: ['c_novelty', 'c_evidence'],
+    t: '玩家安装后第一周日均步数多了约 1500 步，到第 6 周回落到原来水平。',
+    lesson: '新鲜感效应真实存在。只看上线头几周的数据，会严重高估效果。', src: 'BMJ, 2016' },
+  hamari:   { name: '游戏化真的有效吗', year: 2014, who: 'Hamari, Koivisto & Sarsa', c: ['c_evidence', 'c_novelty', 'c_context'],
+    t: '综述 24 项实证研究：多数报告了正面效果，但效果高度依赖场景和用户，且不少研究样本小、周期短，可能混入新鲜感。',
+    lesson: '"游戏化有效"不是一句话能回答的，要问：对谁、在什么场景、多长时间。', src: 'HICSS 2014, "Does Gamification Work?"' },
+  wells:    { name: '富国银行虚假开户', year: 2016, who: 'Wells Fargo', c: ['c_goodhart', 'c_ethics'],
+    t: '"每位客户 8 个产品"的销售目标压到网点，员工私自开了数以百万计的未授权账户。2016 年被美国监管罚款 1.85 亿美元。',
+    lesson: '把交叉销售数量当成唯一目标，员工就去刷这个数字。', src: 'CFPB 2016 年处罚公告；后续调查' },
+  uber:     { name: '网约车司机的心理按钮', year: 2017, who: 'Uber（《纽约时报》调查）', c: ['c_goodhart', 'c_ethics', 'c_context'],
+    t: '平台在司机想下线时推送"再接一单就到 X 元了"，并在上一单结束前就派下一单。',
+    lesson: '对劳动者的游戏化，用的是目标梯度和自动续播，代价是工时和安全。', src: 'Noam Scheiber, The New York Times, 2017' },
+  disney:   { name: '"电子鞭子"排行榜', year: 2011, who: '迪士尼乐园酒店洗衣房（《洛杉矶时报》报道）', c: ['c_context', 'c_ethics'],
+    t: '大屏实时显示每位员工的工作速度并排名，员工称之为"电子鞭子"，说自己不敢停下来休息。',
+    lesson: '内部场景里，强制的排行榜会被体验成监控，而不是游戏。', src: 'Los Angeles Times, 2011' },
+  mandatory:{ name: '被安排的快乐', year: 2014, who: 'Mollick & Rothbard（沃顿商学院）', c: ['c_context', 'c_ethics'],
+    t: '在一家公司的销售团队里引入游戏化：认同游戏的员工情绪变好，不认同的员工反而更差。',
+    lesson: '是否同意、能否退出，决定了游戏化在职场里是乐趣还是负担。', src: 'Wharton 工作论文 2014, "Mandatory Fun"' },
+  epic:     { name: 'FTC 处罚《堡垒之夜》', year: 2022, who: 'Epic Games', c: ['c_dark', 'c_ethics'],
+    t: '美国联邦贸易委员会认定其用暗黑模式诱导玩家（含儿童）误购，并侵犯儿童隐私，和解金合计 5.2 亿美元，其中 2.45 亿美元用于退款。',
+    lesson: '按键布局诱导误触、扣费不确认，在监管眼里就是暗黑模式。', src: 'FTC 2022 年 12 月公告' },
+  robinhood:{ name: 'Robinhood 撒花', year: 2021, who: 'Robinhood（美国券商 App）', c: ['c_dark', 'c_ethics', 'c_vr'],
+    t: '新手完成交易时屏幕会撒彩色纸屑。马萨诸塞州监管指其把高风险交易游戏化，2021 年公司移除了这个动画。',
+    lesson: '在金融这种高风险场景，奖励反馈本身就可能是诱导。', src: '马萨诸塞州证券部 2020 年起诉；2021 年媒体报道' },
+  mathur:   { name: '1.1 万个购物网站', year: 2019, who: 'Mathur 等（普林斯顿）', c: ['c_dark'],
+    t: '自动爬取约 1.1 万个购物网站，发现 1800 多处暗黑模式，包括虚假倒计时、虚假库存紧张、确认羞辱。',
+    lesson: '暗黑模式不是个案，而是被成批使用的套路，很多还是第三方插件提供的。', src: 'CSCW 2019, "Dark Patterns at Scale"' },
+  minors:   { name: '未成年人防沉迷', year: 2021, who: '国家新闻出版署', c: ['c_ethics', 'c_vr'],
+    t: '2021 年通知要求网络游戏只能在周五、周六、周日和法定节假日 20—21 时向未成年人提供 1 小时服务。',
+    lesson: '面向未成年人的游戏化设计，可变奖励和时长都受到严格约束。', src: '国家新闻出版署 2021 年 8 月通知' },
+  bastani:  { name: 'AI 辅导的副作用', year: 2024, who: 'Bastani 等（土耳其高中实验）', c: ['c_ai', 'c_flow'],
+    t: '约 1000 名高中生练数学。用不设防的 GPT 做练习时成绩大幅提高，但拿走 AI 后考试比对照组差约 17%；带"只给提示不给答案"护栏的版本基本没有这个损害。',
+    lesson: 'AI 让练习变容易，不等于学会了。要保住学习者自己的胜任体验。', src: 'Bastani 等, PNAS, 2025（2024 年工作论文）' },
+  bartle:   { name: '四种玩家', year: 1996, who: 'Richard Bartle', c: ['c_players'],
+    t: '在文字网游 MUD 里观察玩家，归纳出成就者、探索者、社交者、杀手四类，各自喜欢的东西完全不同。',
+    lesson: '同一套积分榜，成就者兴奋，社交者无感。设计前先弄清你的玩家。', src: 'Bartle 1996, "Hearts, Clubs, Diamonds, Spades"' },
+  mslqg:    { name: '微软语言质量游戏', year: 2009, who: '微软 Windows 7 本地化团队', c: ['c_def', 'c_context'],
+    t: '请全球各地员工自愿检查本国语言版本的对话框截图，按找出的问题计分排名。数千名员工参与，找出了大量本地化问题。',
+    lesson: '内部游戏化做得好，是因为任务有意义、自愿参与，排名只是点缀。', src: 'Werbach & Hunter《For the Win》案例' }
+};
+
+// ---------- 进修之路：一关一个概念，由浅入深 ----------
+var CAMP = [
+  { id: 'L0', name: '入职第一天', sub: '新手教学', mon: 'tut_slack', m: 1, tut: true,
+    concepts: ['c_def', 'c_pbl', 'c_sdt'], cases: [],
+    deck: ['points', 'choice', 'challenge', 'team', 'choice', 'challenge', 'ab', 'points'],
+    script: [['points', 'choice', 'challenge'], ['choice', 'challenge', 'team', 'ab']],
+    brief: '局长：欢迎来到激励局。你的工作是用游戏化手段解决真实场景里的动机问题。第一只"问题怪"很弱，我带你打。',
+    star2: { k: 'trio', d: '凑齐一次三种需要' },
+    quiz: { q: '伤害是怎么算的？', o: ['参与 + 动机', '参与 × 动机', '只看积分'], a: 1, c: 'c_pbl', ex: '参与只算本回合，动机整场保留，两者相乘才是伤害。只堆积分，动机上不去，伤害也高不了。' } },
+  { id: 'L1', name: 'PBL 不是全部', sub: '游戏化的三层结构', mon: 'procrast', m: 3.2,
+    concepts: ['c_def', 'c_dmc', 'c_pbl'], cases: ['stackov', 'mslqg'],
+    deck: ['points', 'points', 'badge', 'badge', 'board', 'challenge', 'challenge', 'choice', 'team', 'progress'],
+    brief: '学校健身房装了打卡积分系统，学生第一周很积极，后来就不来了。试试只靠积分徽章能走多远，再看看加上"需要"牌会怎样。',
+    star2: { k: 'bigturn', v: 60, d: '单回合伤害达到 60' },
+    quiz: { q: '在 DMC 金字塔里，积分、徽章、排行榜属于哪一层？', o: ['动态（Dynamics）', '机制（Mechanics）', '组件（Components）'], a: 2, c: 'c_dmc', ex: '它们是最底层的组件。上面还有机制（挑战、反馈、合作）和动态（叙事、进程、关系）。只做组件，游戏化就只剩一层皮。' } },
+  { id: 'L2', name: '奖励的陷阱', sub: '内在与外在动机', mon: 'lostint', m: 3.6,
+    concepts: ['c_ie'], cases: ['lepper', 'daycare'],
+    deck: ['points', 'cash', 'surprise', 'surprise', 'choice', 'choice', 'challenge', 'team', 'fine', 'badge'],
+    brief: '少儿美术班想用打卡积分让孩子多画画。可这些孩子本来就爱画。这一关，积分和现金会伤到它们的热爱。',
+    star2: { k: 'noreward', d: '不打出积分、现金、罚款获胜' },
+    quiz: { q: '托儿所对晚接孩子的家长罚款后，迟到反而变多，最好的解释是？', o: ['罚得太少', '罚款把"不好意思"变成了"花钱买时间"', '家长没看到通知'], a: 1, c: 'c_ie', ex: 'Gneezy & Rustichini 2000：罚款把一个社会规范问题变成了交易，内疚感消失了。取消罚款后迟到也没回到原来水平。' } },
+  { id: 'L3', name: '三种需要', sub: '自我决定理论', mon: 'bored', m: 3.4,
+    concepts: ['c_sdt'], cases: ['foldit', 'duo'],
+    deck: ['choice', 'choice', 'challenge', 'challenge', 'team', 'team', 'story', 'points', 'board', 'badge'],
+    brief: '线上课程完课率低。学员都是老手，嫌内容太简单。这关要学会同一回合凑齐自主、胜任、联结。',
+    star2: { k: 'trio2', d: '凑齐两次三种需要' },
+    quiz: { q: 'Duolingo 让你自己选每日目标（轻松、普通、认真、疯狂），主要满足哪种需要？', o: ['自主', '胜任', '联结'], a: 0, c: 'c_sdt', ex: '自己决定目标强度，是自主。之后完成目标、看到进步，才是胜任。' } },
+  { id: 'L4', name: '新手的第一周', sub: '心流与进阶设计', mon: 'fog', m: 3.8,
+    concepts: ['c_flow', 'c_loops', 'c_players'], cases: ['mario', 'bartle'],
+    deck: ['board', 'board', 'onboard', 'challenge', 'challenge', 'tune', 'progress', 'choice', 'team', 'points'],
+    brief: '背单词 App 第 4 周，新用户看到排行榜末尾就想卸载。先引导，再加难度，排行榜要留到后面。',
+    star2: { k: 'onboardfirst', d: '先打「新手引导」，再打排行榜' },
+    quiz: { q: '新用户流失严重，以下哪种做法最符合心流理论？', o: ['一上来就展示全站排行榜', '先给容易成功的小任务，再逐步加难度', '把所有功能一次性开放'], a: 1, c: 'c_flow', ex: '挑战要和能力匹配。《超级马力欧兄弟》1-1 就是这样：先在安全的地方学会跳，再遇到真正的危险。' } },
+  { id: 'L5', name: '让好行为更容易', sub: '行为设计与社会规范', mon: 'bear', m: 2.7,
+    concepts: ['c_fogg', 'c_norm', 'c_6d'], cases: ['opower', 'antforest', 'piano'],
+    deck: ['norm', 'norm', 'prompt', 'prompt', 'choice', 'team', 'challenge', 'progress', 'points', 'goal'],
+    brief: '夏天居民用电太多。懒熊不在乎积分，但很在意邻居怎么做。另外，提醒只有在动机够的时候才有用。',
+    star2: { k: 'promptgood', d: '在动机 ≥ 3 时打出「触发提醒」' },
+    quiz: { q: '节电提醒推送了很多次，几乎没人理。按 Fogg 行为模型，最可能缺的是？', o: ['提示', '动机或能力', '推送不够频繁'], a: 1, c: 'c_fogg', ex: 'B=MAP。提示已经有了，再多推只是噪音。要先补动机（比如邻居对比）或降低难度（比如一键调温）。' } },
+  { id: 'L6', name: '指标会说谎', sub: '古德哈特与证据', mon: 'e_ranker', m: 2.5,
+    concepts: ['c_goodhart', 'c_evidence', 'c_context'], cases: ['wells', 'opower', 'stepup'],
+    deck: ['points', 'points', 'board', 'goal', 'guardm', 'ab', 'control', 'challenge', 'choice', 'team'],
+    brief: '销售团队冲榜，数字一路涨，客户却在流失。参与跑得比动机快太多，就会触发古德哈特。用护栏指标和证据牌稳住。',
+    star2: { k: 'nogh', d: '一次都不触发古德哈特' },
+    quiz: { q: '上线积分系统后日活涨了 40%。怎样才能说明是积分系统带来的？', o: ['再看一个月的数据', '和去年同期比', '随机分组，一组有积分一组没有'], a: 2, c: 'c_evidence', ex: '只有随机对照能排除同期活动、季节和新鲜感的干扰。Opower 和 STEP UP 都是这样做的。' } },
+  { id: 'L7', name: '新鲜感幽灵王', sub: 'Boss：长期效果', mon: 'b_novelty', m: 3.0, atk: 1.3, boss: true,
+    concepts: ['c_novelty', 'c_vr', 'c_goalgrad'], cases: ['pokemon', 'hamari', 'carwash'],
+    deck: ['points', 'badge', 'streak', 'progress', 'choice', 'challenge', 'team', 'story', 'surprise', 'ab', 'interview'],
+    brief: '健身 App 上线第 8 周，数据一路回落。幽灵王会在半血和残血时变身，并抛出真实案例考你。答对，它露出破绽。',
+    star2: { k: 'crisisall', d: '两次案例危机都答对' },
+    quiz: { q: 'Pokémon GO 玩家第一周日均多走约 1500 步，第 6 周回到原水平。这说明？', o: ['游戏化完全没用', '评估游戏化要看长期，警惕新鲜感效应', '应该每周换一个新游戏'], a: 1, c: 'c_novelty', ex: '效果是真实的，但会衰减。所以评估要拉长时间，设计上要靠内在动机和进阶循环撑住长期。' } },
+  { id: 'L8', name: '暗黑设计师', sub: '暗黑模式与伦理', mon: 'e_dark', m: 1.75, atk: 0.65,
+    concepts: ['c_dark', 'c_ethics'], cases: ['epic', 'robinhood', 'mathur', 'minors'],
+    deck: ['choice', 'challenge', 'team', 'optout', 'odds', 'ab', 'points', 'badge', 'story', 'pact'],
+    brief: '订阅制 App 的增长组。它每回合往你手里塞一张暗黑牌：伤害很高，代价是信任和投诉。用不用，看你。',
+    star2: { k: 'nodark', d: '一张暗黑牌都不打出' },
+    quiz: { q: '取消订阅页上，按钮写着"不，我不想变健康"。这是哪种暗黑模式？', o: ['确认羞辱', '虚假倒计时', '隐藏费用'], a: 0, c: 'c_dark', ex: '用羞辱性的措辞让拒绝变得难堪，Mathur 等 2019 把它列为常见暗黑模式之一。' } },
+  { id: 'L9', name: '终局审查', sub: 'Boss：综合运用', mon: 'b_audit', m: 2.25, atk: 0.95, boss: true,
+    concepts: ['c_ai', 'c_ethics', 'c_evidence', 'c_6d'], cases: ['bastani', 'uber', 'disney', 'mandatory'],
+    deck: ['choice', 'challenge', 'team', 'story', 'control', 'guardm', 'optout', 'datamin', 'aidiff', 'tune', 'cocreate'],
+    brief: '审查委员会会拿出真实方案让你判断，还会在关键时刻抛出综合案例。这是对整门课的检验。',
+    star2: { k: 'auditall', d: '审查卷宗全部判对' },
+    quiz: { q: '一家公司想给员工上线强制参加的绩效排行榜游戏。按 6D 框架，最先该做的是？', o: ['选好看的徽章', '定义业务目标和目标行为，并确认员工是否愿意参与', '先上线再看数据'], a: 1, c: 'c_6d', ex: '6D 从定义目标和行为开始。迪士尼"电子鞭子"和 Mollick 的研究都提醒：内部场景里，自愿和可退出决定了成败。' } }
+];
+
+// 教学关专用的弱小问题怪
+MONSTERS.tut_slack = { name: '摸鱼小怪', scene: '大学生健身打卡（教学）', icon: 'snail', color: '#8bd17c', hp: 90, act: 0, art: 'procrast', traits: [],
+  intents: [{ t: 'atk', v: 5 }, { t: 'atk', v: 6 }, { t: 'atk', v: 6 }], lore: '"今天就先算了吧。" 一只很好对付的小怪，适合练手。' };
+
+// ---------- Boss 分阶段与案例危机 ----------
+var BOSS_PHASES = {
+  b_novelty: [
+    { at: 0.66, name: '褪色', d: '新鲜感开始消退：每回合削你的动机，攻击更频繁。', intents: [{ t: 'fade', v: 1 }, { t: 'atk', v: 10 }, { t: 'multi', v: 4, n: 3 }] },
+    { at: 0.33, name: '回落曲线', d: '数据一路回落：攻击更重，并会加护盾拖时间。', intents: [{ t: 'multi', v: 6, n: 3 }, { t: 'block', v: 20 }, { t: 'atk', v: 16 }] }
+  ],
+  b_goodhart: [
+    { at: 0.66, name: '唯 KPI 论', d: '古德哈特阈值降低：参与更容易被判定为"刷数字"。', thr: 6, intents: [{ t: 'curse', v: 2 }, { t: 'atk', v: 15 }, { t: 'multi', v: 7, n: 2 }] },
+    { at: 0.33, name: '数字崩塌', d: '全力反扑：攻击更重。', intents: [{ t: 'atk', v: 18 }, { t: 'multi', v: 8, n: 3 }, { t: 'block', v: 30 }] }
+  ],
+  b_audit: [
+    { at: 0.66, name: '复审', d: '落锤更重。', intents: [{ t: 'audit', v: 20 }] },
+    { at: 0.33, name: '终审', d: '判错时落锤翻倍，委员会也会直接攻击。', intents: [{ t: 'audit', v: 24 }, { t: 'atk', v: 10 }] }
+  ]
+};
+var CRISIS = [
+  // 新鲜感幽灵王：动机与新鲜感
+  { id: 'n1', boss: 'b_novelty', c: 'c_novelty', cs: 'pokemon', t: '你的健身 App 上线 2 周，日活翻倍。老板要立刻追加预算全面推广。你会？', o: ['马上推广，数据不会骗人', '先拉长观察期，看 6—8 周后的留存，并和没上线的用户群对比', '把积分翻倍，让数据更好看'], a: 1, ex: 'Pokémon GO 的步数第 6 周就回落了。头两周的数据里混着大量新鲜感。' },
+  { id: 'n2', boss: 'b_novelty', c: 'c_ie', cs: 'lepper', t: '用户本来就爱跑步，你打算给每次跑步发固定积分换优惠券。最大的风险是？', o: ['积分发得不够多', '可预期的奖励挤压原本的热爱，奖励一停，跑得比以前还少', '没有风险'], a: 1, ex: '画画的孩子实验：可预期的奖状让爱画画的孩子画得更少了。' },
+  { id: 'n3', boss: 'b_novelty', c: 'c_sdt', cs: 'foldit', t: '想让用户长期留下来，哪个方向最有希望？', o: ['每周换一套新徽章', '让用户能自己定目标、看到成长、和朋友一起练', '加大签到奖励'], a: 1, ex: '自主、胜任、联结同时满足，动机才持久。Foldit 靠的是有意义的挑战和协作，不是积分。' },
+  { id: 'n4', boss: 'b_novelty', c: 'c_goalgrad', cs: 'carwash', t: '会员卡集满 10 次送一杯。怎样改能提高集满率，又几乎不增加成本？', o: ['改成集满 12 次', '改成集 12 格、开卡就送 2 格', '取消会员卡'], a: 1, ex: '洗车卡实验：送两格让集满率从约 19% 升到约 34%。这是目标梯度。' },
+  // 古德哈特巨像：指标与证据
+  { id: 'g1', boss: 'b_goodhart', c: 'c_goodhart', cs: 'wells', t: '银行给网点定了"每位客户 8 个产品"的目标并按排名发奖金。最可能出现什么？', o: ['客户满意度大幅提高', '员工为完成数字私开账户', '什么都不会变'], a: 1, ex: '富国银行正是这样出事的。指标变成目标，就不再是好指标。' },
+  { id: 'g2', boss: 'b_goodhart', c: 'c_evidence', cs: 'opower', t: '节电游戏上线后夏季用电下降了。最有说服力的证据是？', o: ['用户问卷说喜欢', '和去年夏天比', '随机抽一半住户发报告、另一半不发，比较两组'], a: 2, ex: 'Opower 就是随机对照，才能把天气、电价的影响排除掉。' },
+  { id: 'g3', boss: 'b_goodhart', c: 'c_context', cs: 'uber', t: '平台在司机想下线时推送"再接一单就到 300 元了"。这属于？', o: ['利用目标梯度延长工时，有伦理风险', '纯粹的贴心提醒', '社会规范对比'], a: 0, ex: '《纽约时报》2017 年调查揭示了这类设计。对劳动者，"差一点就到了"是很强的按钮。' },
+  { id: 'g4', boss: 'b_goodhart', c: 'c_norm', cs: 'stepup', t: 'STEP UP 试验里，哪种游戏化方案让步数提升最多？', o: ['竞争', '没有任何差别', '只发现金'], a: 0, ex: '竞争组最多，比对照组日均多约 900 步，但停止干预后效果减弱。不同机制效果不同，要用证据说话。' },
+  // 审查委员会：伦理、暗黑模式、AI
+  { id: 'a1', boss: 'b_audit', c: 'c_dark', cs: 'epic', t: '游戏里"购买"按钮和"预览"按钮挨得很近，扣费不需要二次确认，玩家常误买。监管会怎么看？', o: ['用户自己不小心', '暗黑模式，可能被处罚并要求退款', '提高转化的好设计'], a: 1, ex: 'FTC 2022 年就此对《堡垒之夜》开出 2.45 亿美元退款，加上儿童隐私罚款，合计 5.2 亿美元。' },
+  { id: 'a2', boss: 'b_audit', c: 'c_ai', cs: 'bastani', t: '学校想用 AI 直接给学生答案来提高作业正确率。你的建议是？', o: ['好主意，正确率会大涨', 'AI 只给提示不给答案，并定期在没有 AI 的情况下检测', '禁止任何 AI'], a: 1, ex: 'Bastani 等发现，不设防的 AI 让练习成绩变好、考试成绩变差；带护栏的版本基本没有损害。' },
+  { id: 'a3', boss: 'b_audit', c: 'c_ethics', cs: 'disney', t: '工厂想上线实时工作速度排行榜挂在大屏上。最关键的改进是？', o: ['排行榜做得更炫', '改为自愿参与、可退出、只和自己比，并说明数据用途', '加大末位惩罚'], a: 1, ex: '迪士尼洗衣房的大屏被员工叫作"电子鞭子"。内部场景里，同意和退出权是底线。' },
+  { id: 'a4', boss: 'b_audit', c: 'c_ethics', cs: 'robinhood', t: '炒股 App 想在新手每次交易后撒花庆祝，提升交易频次。审查意见是？', o: ['通过，用户会开心', '打回：在高风险金融场景，用奖励反馈刺激频繁交易属于诱导', '通过，但花撒少一点'], a: 1, ex: 'Robinhood 因此被马萨诸塞州监管起诉，2021 年移除了撒花动画。' },
+  { id: 'a5', boss: 'b_audit', c: 'c_vr', cs: 'minors', t: '一款面向中学生的学习 App 想加入"每日抽卡"拿稀有皮肤。审查意见是？', o: ['通过，抽卡很有趣', '打回或改成确定性奖励，并公示概率、限制时长', '通过，但只在暑假开放'], a: 1, ex: '可变奖励对未成年人风险最高，监管对防沉迷和概率公示都有明确要求。' }
+];
+// 规则 → 概念，用来在触发知识点时点亮概念
+var RULE_C = { overjust: 'c_ie', surprise: 'c_ie', trio: 'c_sdt', novelty: 'c_novelty', goodhart: 'c_goodhart', boardnew: 'c_norm', boardvet: 'c_norm', fine: 'c_ie', forced: 'c_context', gradient: 'c_goalgrad', streakbreak: 'c_loops', minors: 'c_ethics', withdraw: 'c_ie', dark: 'c_dark', dependency: 'c_ai', prompt: 'c_fogg' };
+var AUDIT_MOD_C = { 3: 'c_ie', 4: 'c_6d', 5: 'c_context', 6: 'c_evidence', 7: 'c_dark', 8: 'c_ai' };
+
+// ====== v14 备战研读 · 隐藏印章与勋章（数据 + 引擎钩子，界面和模拟器共用） ======
+// 每关两条线索：藏在案例卷宗里的关键句。线索 1 揭开用户特征（没有用户特征的关，改为开局动机 +1）；线索 2 预判：它第一次攻击减半
+var CLUES = {
+  L1: ['访谈发现：用户本来就想健身，只是总把开始拖到明天。', '后台数据：用户多在晚饭后打开 App，几秒后就关掉。'],
+  L2: ['问卷显示：这群用户本来就热爱画画和创作，没人逼他们。', '运营记录：每次发完一轮积分，第二周活跃度都会掉下来。'],
+  L3: ['学员档案：八成学员工作三年以上，基础课早就会了。', '评论区：“讲得太浅，我想做点真东西。”'],
+  L4: ['注册数据：九成用户是第一周的新手，连按钮都还没认全。', '流失分析：新手在第一次看到排行榜后流失最多。'],
+  L5: ['入户调研：居民都知道该省电，只是想不起来、也嫌麻烦。', '账单实验：只写“请节约用电”的那组，几乎没有变化。'],
+  L6: ['内部邮件：销售只按“开户数”考核，别的都不看。', '审计抽查：新开账户里有大量从未使用过的空户。'],
+  L7: ['留存曲线：上线第 2 周日活翻倍，第 6 周回到原点。', '用户访谈：“一开始很新鲜，后来每天都是同样的任务。”'],
+  L8: ['投诉记录：退订要点 5 层页面，还被问“真的要放弃 42 天连胜吗”。', '监管通报：未成年用户一键误购，平台被要求退款。'],
+  L9: ['评审要求：每份方案都要有证据，还要说清对谁可能有害。', '往年记录：拿“上线后日活涨了”当证据的方案，全部被打回。']
+};
+// 备战情境题：每关 4 题，每次随机抽 3 题。a 是正确选项下标（显示时会打乱顺序）
+var PREP_Q = {
+  L1: [
+    { c: 'c_pbl', t: '一个学习 App 只加了积分、徽章、排行榜，三周后用户又流失了。最可能的原因是？', o: ['只有表层组件，没有让人在乎的目标和反馈循环', '积分给得太少', '排行榜不够显眼'], a: 0, ex: 'PBL 是最表层的组件。没有动力层和机制层支撑，新鲜感一过就没了。' },
+    { c: 'c_dmc', t: '团队想让用户“感到被认可、看到自己在进步”。这是在设计 DMC 的哪一层？', o: ['动力（Dynamics）', '机制（Mechanics）', '组件（Components）'], a: 0, ex: '进步感、情感、叙事属于动力层，是最上层的体验目标。' },
+    { c: 'c_def', t: '下面哪个最符合“游戏化”的定义？', o: ['在非游戏情境里使用游戏设计元素', '让员工上班时间打游戏放松', '开发一款教育游戏'], a: 0, ex: 'Deterding 等 2011：游戏化是把游戏设计元素用在非游戏情境中，不是做一款完整的游戏。' },
+    { c: 'c_pbl', t: '用户本来就想健身，只是总拖延。比起加排行榜，更该先做什么？', o: ['降低开始的门槛，并在合适时机提醒', '公开每个人的拖延名单', '把积分翻倍'], a: 0, ex: '动机已经有了，卡住的是能力和提示。先让开始变容易。' }
+  ],
+  L2: [
+    { c: 'c_ie', t: '孩子本来爱画画，你想让他们画得更多。哪种做法最可能适得其反？', o: ['事先承诺“画一张给一颗星”', '画完后偶尔给一个意外惊喜', '让他们自己挑想画的主题'], a: 0, ex: 'Lepper 1973：对本来就感兴趣的事给可预期的奖励，会挤掉内在兴趣。' },
+    { c: 'c_ie', t: '托儿所开始对迟接孩子的家长罚款，结果迟到反而变多了。原因是？', o: ['罚款把道德义务变成了可以花钱买的服务', '罚款金额太低', '家长没看到通知'], a: 0, ex: 'Gneezy & Rustichini 2000：罚款变成了价格，愧疚感消失了。' },
+    { c: 'c_ie', t: '志愿者本来热情很高，你想给他们一些反馈。哪种最不会挤掉内在动机？', o: ['具体告诉他们的贡献带来了什么改变', '按小时发现金', '公开按服务时长排名'], a: 0, ex: '信息性的反馈增强胜任感；控制性的奖励会挤出内在动机。' },
+    { c: 'c_ie', t: '一个读书 App 停发积分后，读书量比发积分之前还低。这是？', o: ['撤掉奖励后的动机回落', '新鲜感效应', '社会规范效应'], a: 0, ex: '外在奖励挤掉了原本的兴趣，奖励一停，动机比原来还低。' }
+  ],
+  L3: [
+    { c: 'c_sdt', t: '线上课程完课率低，学员大多是工作多年的老手。最该怎么改？', o: ['给老手有挑战的项目和共创空间', '加更详细的入门讲解', '每天登录送积分'], a: 0, ex: '老手缺的是胜任感和影响力，入门讲解对他们是噪音。' },
+    { c: 'c_sdt', t: 'Foldit 玩家 3 周解决了科学家多年的难题。最主要的驱动力是？', o: ['有意义的挑战、协作和被认可', '高额奖金', '排行榜名次'], a: 0, ex: '胜任、联结和意义，加上被列为论文作者的认可。' },
+    { c: 'c_sdt', t: '让员工自己选每周的学习主题，主要满足了哪种需要？', o: ['自主', '胜任', '联结'], a: 0, ex: '自己做选择是自主感。' },
+    { c: 'c_sdt', t: '打卡 App 加入“小组一起打卡、互相点赞”，主要满足了哪种需要？', o: ['联结', '自主', '胜任'], a: 0, ex: '和他人连在一起、被看见，是联结。' }
+  ],
+  L4: [
+    { c: 'c_players', t: '一款 App 的用户大多是第一周的新手。哪个设计最可能劝退他们？', o: ['全站实时排行榜', '分步骤的新手引导', '略高于当前水平的小挑战'], a: 0, ex: '新手在排行榜上只能看到自己垫底。' },
+    { c: 'c_flow', t: '按心流理论，挑战远高于能力时，用户最可能？', o: ['焦虑', '无聊', '进入心流'], a: 0, ex: '挑战高于能力是焦虑，低于能力是无聊，两者平衡才有心流。' },
+    { c: 'c_loops', t: '“行动 → 即时反馈 → 更想行动”这种设计叫？', o: ['参与循环', '进阶循环', '社会规范'], a: 0, ex: 'Werbach：参与循环靠即时反馈驱动下一次行动。' },
+    { c: 'c_players', t: 'Bartle 玩家类型里，喜欢探索地图、发现隐藏内容的是？', o: ['探索者', '杀手', '社交者'], a: 0, ex: '探索者享受发现，杀手享受压制别人，社交者享受互动。' }
+  ],
+  L5: [
+    { c: 'c_fogg', t: '居民都知道该省电，但就是没做。按 Fogg 行为模型，最该补什么？', o: ['在合适时机给一个具体的提示', '更多关于节能意义的宣传', '一次性发大额奖金'], a: 0, ex: '行为 = 动机 × 能力 × 提示。动机够了，缺的是提示。' },
+    { c: 'c_norm', t: '账单上写“你比邻居多用了 20% 的电”，用的是什么原理？', o: ['描述性社会规范', '罚款', '可变奖励'], a: 0, ex: 'Opower：告诉人们别人怎么做，会把行为拉向平均。' },
+    { c: 'c_norm', t: '同样的邻居对比账单，对本来用电就很少的家庭可能有什么副作用？', o: ['他们可能反弹多用电，要加一个笑脸肯定', '没有任何影响', '应该再对他们罚款'], a: 0, ex: 'Schultz 等 2007：低于平均的人会向平均“回弹”，加上赞许的笑脸能避免。' },
+    { c: 'c_6d', t: '用 6D 框架设计游戏化，第一步应该是？', o: ['定义业务目标', '挑选排行榜样式', '画徽章'], a: 0, ex: 'Werbach 6D 第一步：Define business objectives。' }
+  ],
+  L6: [
+    { c: 'c_goodhart', t: '银行把“开户数”定为唯一考核指标后，员工开了大量假账户。这是？', o: ['古德哈特定律：指标一变成目标就会失真', '新鲜感效应', '挤出效应'], a: 0, ex: 'Wells Fargo 案：单一指标被刷，真实目标反而受损。' },
+    { c: 'c_evidence', t: '想证明游戏化提高了日活，最可靠的做法是？', o: ['随机分组的对照实验', '比较上线前后的日活', '问用户喜不喜欢'], a: 0, ex: '只有随机对照能排除同期活动、季节和新鲜感的干扰。' },
+    { c: 'c_context', t: 'Hamari 等 2014 的综述发现游戏化的效果是？', o: ['大多正面，但取决于情境和用户', '一律有效', '一律无效'], a: 0, ex: '同一个机制，换一群用户、换一个情境，效果可能完全不同。' },
+    { c: 'c_goodhart', t: '怎样减少员工“刷指标”？', o: ['同时看几个互相制衡的指标', '把指标定得更高', '只盯一个最重要的数字'], a: 0, ex: '平衡计分卡：多个指标互相牵制，单刷一个没有用。' }
+  ],
+  L7: [
+    { c: 'c_novelty', t: '新功能上线两周日活翻倍，老板要立刻追加预算。你会？', o: ['拉长观察期，并和没上线的用户群对比', '马上全面推广', '把积分翻倍让数据更好看'], a: 0, ex: '头几周的数据里混着大量新鲜感，要看 6—8 周后的留存。' },
+    { c: 'c_goalgrad', t: '洗车卡 10 格先送 2 格，比 8 格的空卡集满得更快。原因是？', o: ['目标梯度：觉得离终点越近越努力', '用户爱占便宜', '卡片更好看'], a: 0, ex: 'Nunes & Drèze 2006：已有进度让人更想完成。' },
+    { c: 'c_vr', t: '随机掉落奖励（可变比率）最大的风险是？', o: ['容易让人上瘾、停不下来', '用户会觉得无聊', '成本太高'], a: 0, ex: '可变比率强化是最难消退的强化方式，要加护栏。' },
+    { c: 'c_novelty', t: '对抗新鲜感衰退，最好的做法是？', o: ['持续迭代内容和挑战', '同一个机制加大奖励', '减少更新频率'], a: 0, ex: '新鲜感会衰退，靠的是持续给出新的挑战和内容。' }
+  ],
+  L8: [
+    { c: 'c_dark', t: '退订要点 5 层页面，还被问“真的要放弃 42 天连胜吗”。这是？', o: ['暗黑模式：设置障碍加情绪羞辱', '好的留存设计', '社会规范'], a: 0, ex: 'Mathur 等 2019 归类的暗黑模式：阻碍和确认羞辱。' },
+    { c: 'c_ethics', t: '儿童在游戏里一键误购大量道具。正确的设计是？', o: ['付款前二次确认，并对未成年人设限', '把购买按钮做得更大', '默认保存付款信息'], a: 0, ex: 'FTC 2022 对 Fortnite 的处罚就针对这类设计。' },
+    { c: 'c_ethics', t: '用户里有很多未成年人。哪种机制最需要加护栏？', o: ['随机抽奖', '进度条', '组队任务'], a: 0, ex: '随机奖励对未成年人最容易成瘾，要公示概率、限制次数。' },
+    { c: 'c_dark', t: '交易 App 每笔交易都撒彩带庆祝，问题在于？', o: ['把高风险行为游戏化，鼓励冲动交易', '动画太卡', '颜色不好看'], a: 0, ex: '庆祝特效会强化高频交易，风险由用户承担。' }
+  ],
+  L9: [
+    { c: 'c_ai', t: '高中生用 AI 辅导练题时成绩提高，考试反而下降。最可能的原因是？', o: ['直接拿答案，跳过了思考过程', 'AI 讲得太难', '考试题太偏'], a: 0, ex: 'Bastani 等 2024：没有护栏的 AI 辅导会变成“抄答案”。' },
+    { c: 'c_ethics', t: '外卖平台用倒计时和连单奖励让骑手不停接单。伦理问题在于？', o: ['用游戏机制压榨劳动者，把风险转给个人', '奖励太少', '界面不好看'], a: 0, ex: '游戏化不能用来掩盖对劳动者的压榨。' },
+    { c: 'c_ethics', t: '一个 AI 学习平台想收集更多学生数据。首先应该？', o: ['只收必要数据，并告诉学生用途', '能收的都收', '把数据卖给合作方'], a: 0, ex: '数据最小化和知情同意是底线。' },
+    { c: 'c_evidence', t: '公司强制员工参加“快乐团建游戏”，效果很差。最缺的是？', o: ['自愿参与带来的自主感', '更多奖品', '更复杂的规则'], a: 0, ex: '被强制的“玩”不是玩，Mollick & Rothbard 2014。' }
+  ]
+};
+// 备战奖励（每答对一题选一项）
+var PREP_PERKS = {
+  card: { name: '对路起手', d: '一张对这群用户最对路的牌，保证出现在第一回合手牌里', icon: 'card-play' },
+  energy: { name: '预算充足', d: '第一回合预算 +1', icon: 'lightning-helix' },
+  shield: { name: '证据护盾', d: '开局护盾 +8', icon: 'shield' },
+  mot: { name: '理论加持', d: '开局动机 +1', icon: 'sprout' }
+};
+// 三轮隐藏奖励（前期、中期、后期），形式各不相同。本轮 3 关都拿到金印就能得到；能力加成在所有对局里生效
+// 全班前 10% 拿到的带编号（1/q … q/q），只有带编号的才算金档加分
+var HIDDEN = [
+  { id: 'm1', kind: '装备', name: '初心手账', stage: '前期', levels: ['L1', 'L2', 'L3'], art: 'relic_habit', icon: 'notebook', color: '#ff6fa8', perk: '每场开局护盾 +6', lore: '第一页写着：先弄清用户是谁，再决定给什么。' },
+  { id: 'm2', kind: '宠物', name: '星云灵鹿', stage: '中期', levels: ['L4', 'L5', 'L6'], art: 'pet_leaf_1', filter: 'hue-rotate(200deg) saturate(1.25)', icon: 'paw-heart', color: '#7b5cff', perk: '每场第一回合预算 +1', lore: '只跟着会先做调研的设计师。它会悄悄帮你多攒一点预算。' },
+  { id: 'm3', kind: '传说装备', name: '审查官金盾', stage: '后期', levels: ['L7', 'L8', 'L9'], art: 'relic_ethics', icon: 'checked-shield', color: '#e08a00', perk: '每场开局动机 +1', lore: '审查委员会只发给方案经得起推敲的人。' }
+];
+var MEDALS = HIDDEN; // 旧名兼容
+// 每轮三档加分：[金, 银, 铜]。三轮合计最多 10 / 7 / 3
+var HIDDEN_PTS = [[3, 2, 1], [3, 2, 1], [4, 3, 1]];
+// 编号发放：现在离线（看板生成编号码，学生输入）；以后放到网站上时，填 endpoint 即可联网自动编号
+var NUMBERING = {
+  endpoint: '', // 例：'https://你的网站/api/hidden-claim'，POST {sid, name, cls, reward, t, ck}，返回 {n, q}
+  online: function () { return !!NUMBERING.endpoint && typeof fetch === 'function'; },
+  claim: function (rid, info, cb) {
+    if (!NUMBERING.online()) return cb(null);
+    try {
+      fetch(NUMBERING.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sid: info.sid, name: info.name, cls: info.cls, reward: rid, t: info.t, ck: info.ck }) })
+        .then(function (r) { return r.json(); }).then(function (j) { cb(j && j.n ? { n: j.n, q: j.q } : null); }, function () { cb(null); });
+    } catch (e) { cb(null); }
+  }
+};
+
+// 开局应用：备战奖励 + 勋章加成。phase = 'pre'（发牌前）或 'post'（第一回合开始后）
+function applyPrep(b, phase) {
+  var run = G.run, p = run.prep || {}, md = run.medals || {};
+  if (phase === 'pre') {
+    if (p.clue1) { if (userTraits(b.def).length) { if (!b.rev) { b.rev = true; G.stat('reveal'); } } else b.mot = r1(b.mot + 1); }
+    if (p.clue2) b.firstHalf = true;
+    (p.picks || []).forEach(function (k) {
+      if (k === 'shield') b.shield += 8;
+      if (k === 'mot') b.mot = r1(b.mot + 1);
+      if (k === 'card') {
+        var best = -1, bi = -1;
+        b.draw.forEach(function (c, i) { var k2 = CARDS[c.id]; if (k2.cat === 'curse' || k2.cat === 'dark') return; var s = matchOf(c.id, b.def) * 10 + (k2.mo ? 2 : 0) + (k2.tags ? k2.tags.length : 0); if (s > best) { best = s; bi = i; } });
+        if (bi >= 0) { var c = b.draw.splice(bi, 1)[0]; b.draw.push(c); }
+      }
+    });
+    if (md.m1) b.shield += 6;
+    if (md.m3) b.mot = r1(b.mot + 1);
+    if (p.full) b.hintLeft = 1;
+  } else {
+    if ((p.picks || []).indexOf('energy') >= 0) b.energy += 1;
+    if (md.m2) b.energy += 1;
+  }
+}
+// 编号码：看板生成，学生输入。6 位：勋章序号、编号、名额、学号校验、总校验
+var MC_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function mcHash(s) { var h = 7; String(s || '').split('').forEach(function (ch) { h = (h * 31 + ch.charCodeAt(0)) % 1021; }); return h; }
+function mcMake(mi, n, q, sid) {
+  var v = mi * 1024 + n * 32 + q, h = mcHash(sid) % 32, a = [Math.floor(v / 1024) % 32, Math.floor(v / 32) % 32, v % 32, h];
+  var ck = (a[0] * 3 + a[1] * 7 + a[2] * 11 + a[3] * 13 + 5) % 32; a.push(ck); a.push((ck * 17 + a[2]) % 32);
+  return a.map(function (x) { return MC_ABC[x]; }).join('');
+}
+function mcRead(code, sid) {
+  code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 6) return null;
+  var a = code.split('').map(function (ch) { return MC_ABC.indexOf(ch); }); if (a.some(function (x) { return x < 0; })) return null;
+  var ck = (a[0] * 3 + a[1] * 7 + a[2] * 11 + a[3] * 13 + 5) % 32; if (a[4] !== ck || a[5] !== (ck * 17 + a[2]) % 32) return null;
+  if (a[3] !== mcHash(sid) % 32) return { bad: 'sid' };
+  var v = a[0] * 1024 + a[1] * 32 + a[2]; return { mi: Math.floor(v / 1024), n: Math.floor(v / 32) % 32, q: v % 32 };
+}
+// 报告校验码（防手改）
+function repCheck(o) { var s = [o.n, o.s, JSON.stringify(o.sl || []), JSON.stringify(o.mdl || []), JSON.stringify(o.cg || {})].join('|'), h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return (h % 1000003).toString(36); }
+
+// ====== v15 第二阶段：课堂 20 分钟（小队分工任务、全班讨伐）· 数据与课堂码（游戏和教师看板共用） ======
+// 小队分工任务：3 人一队，各拿一种线索（数据员、访谈员、产品经理），合起来才能答对
+var SQ_ROLES = [
+  { k: 'A', name: '数据员', icon: 'histogram', d: '你手里是后台数据' },
+  { k: 'B', name: '访谈员', icon: 'conversation', d: '你手里是用户访谈' },
+  { k: 'C', name: '产品经理', icon: 'notebook', d: '你手里是项目背景和限制' }
+];
+var SQUAD = [
+  { id: 's1', mod: 3, name: '图书馆打卡积分', c: 'c_ie', cs: 'lepper',
+    intro: '学校图书馆推出“打卡送积分、积分换奶茶”，想让大家多来自习。一个月后馆长请你们小组复盘。',
+    clues: [
+      ['前两周到馆人数涨了 40%；积分停发的那一周，到馆人数比活动前还低 10%。', '每次平均停留时间从 2 小时降到 25 分钟。'],
+      ['老读者：“本来就常来自习，现在先打卡，打完就走。”', '老读者：“没积分的那周，总觉得去了也亏。”'],
+      ['积分只看打卡次数，不看学了什么。', '下学期的预算只够再发两周积分。']
+    ],
+    qs: [
+      { t: '问题的根源最可能是什么？', o: ['按次发的外在奖励挤掉了本来就有的学习兴趣', '积分给得太少', '图书馆座位不够'], a: 0, ex: '本来就爱来的人被奖励“收买”后，把来图书馆当成换积分的工作，奖励一停就不来了（过度辩护效应）。' },
+      { t: '谁受影响最大？', o: ['本来就爱来自习的同学', '从来不去图书馆的同学', '图书馆管理员'], a: 0, ex: '挤出效应打击的恰恰是原本有内在动机的人。访谈员的两句话都来自老读者。' },
+      { t: '预算只剩两周，怎么改？', o: ['停掉按次积分，改成学习小组、个人目标和进步反馈', '把积分翻倍，冲一冲数据', '改成罚款：一周不来扣学分'], a: 0, ex: '用自主（自己定目标）、胜任（看到进步）、联结（学习小组）支撑长期动机，也不花额外预算。' }
+    ] },
+  { id: 's2', mod: 4, name: '选课 App 的排行榜', c: 'c_players', cs: 'bartle',
+    intro: '学校的选课 App 加了“使用次数排行榜”，想让新生尽快学会选课和查课表。教务处请你们评估。',
+    clues: [
+      ['上线后，前 10% 的用户使用时长翻倍。', '其余用户里，有一半一周内再也没打开。'],
+      ['新生：“第一天就看到自己排倒数，不想玩了。”', '大三学长：“挺刺激，天天冲榜。”'],
+      ['App 的目标：所有新生在开学第一个月学会选课和查课表。', '排行榜只按使用次数排名，全校一个榜。'],
+    ],
+    qs: [
+      { t: '问题出在哪？', o: ['设计只激励了少数爱竞争的人，把新手挡在了外面', '排行榜放得不够显眼', '新生太懒'], a: 0, ex: '不同玩家想要的东西不同（Bartle 四类玩家）。全校一个榜只适合少数成就者，却正好劝退了目标用户：新生。' },
+      { t: '这个 App 首先要照顾谁？', o: ['开学第一个月的新生', '冲榜的高年级用户', '教务处的老师'], a: 0, ex: '产品经理给出的目标写得很清楚：所有新生第一个月学会。6D 的第一步就是先定目标，再看用户。' },
+      { t: '怎么改？', o: ['新手引导加个人进度条和小组任务，排行榜改成好友间可选', '给前十名发奖金', '去掉所有反馈'], a: 0, ex: '先让新手赢一次（胜任感），用进度条代替全校排名，竞争留给愿意参加的人。' }
+    ] },
+  { id: 's3', mod: 5, name: '宿舍节电', c: 'c_fogg', cs: 'opower',
+    intro: '后勤处想让宿舍晚上少开空调，找你们小组出方案。',
+    clues: [
+      ['晚上 11 点以后，空调用电占全天的 40%。', '贴了“请节约用电”海报后，用电量几乎没变。'],
+      ['同学：“知道该关，但躺下就懒得起来。”', '同学：“也不知道别的宿舍用多少。”'],
+      ['能改的地方：电费单、宿舍群通知、遥控器旁的贴纸。', '预算很少，也不能强制断电。']
+    ],
+    qs: [
+      { t: '为什么海报没用？', o: ['大家不缺动机，缺的是容易做到的方法和合适时机的提醒', '同学们不在乎环境', '电价太便宜'], a: 0, ex: 'Fogg 行为模型：行为 = 动机 × 能力 × 提示。海报只喊口号，没有降低难度，也没在睡前那个时刻出现。' },
+      { t: '花钱最少、最可能有效的做法是？', o: ['在宿舍群里发“你们宿舍比同楼层平均多用多少”，再加睡前定时提醒', '多贴几张海报', '对超标宿舍罚款'], a: 0, ex: '社会规范（和邻居比）在 Opower 的实验里让用电下降约 2%；睡前提醒解决了“时机”。罚款容易把“不好意思”变成“花钱买舒服”。' },
+      { t: '怎么知道方案真的有效？', o: ['随机选一半楼层先试，和另一半比较', '看活动后总用电有没有下降', '问同学感觉好不好'], a: 0, ex: '只比前后会混进天气、考试周等因素。随机对照才能说明是方案起了作用。' }
+    ] },
+  { id: 's4', mod: 6, name: '健身打卡的成绩单', c: 'c_novelty', cs: 'pokemon',
+    intro: '学生会做了一个健身打卡小程序。上线一个半月，会长准备拿数据申请更多经费。',
+    clues: [
+      ['上线头 2 周日活翻倍，第 6 周回到原点。', '同一时期学校正好办了运动会。'],
+      ['同学：“刚开始很新鲜，后来每天的任务都一样。”', '同学：“运动会那周大家都在练，顺手就打卡了。”'],
+      ['会长打算用“前两周日活翻倍”去申请经费。', '只统计了上线后的数据，没有对比组。']
+    ],
+    qs: [
+      { t: '“前两周日活翻倍”能说明小程序有效吗？', o: ['不能，里面混着新鲜感和运动会的影响，又没有对比组', '能，数据不会骗人', '能，只要样本够大'], a: 0, ex: 'Pokémon GO 的步数增长第 6 周就回落了。前后对比没有对照，无法区分是小程序、新鲜感还是运动会在起作用。' },
+      { t: '用户为什么慢慢不来了？', o: ['任务每天一样，新鲜感衰退了', '同学们太懒', '奖励不够多'], a: 0, ex: '访谈员听到的是“每天都一样”。新鲜感会回落，要靠变化和递进的挑战撑住。' },
+      { t: '申请经费前应该怎么做？', o: ['延长观察到 6 到 8 周、找一个对比组，并加入有变化、能递进的任务', '马上用前两周的数据申请', '把积分翻倍把日活拉回来'], a: 0, ex: '先拿到可信的证据，再改设计。用积分硬拉日活，会把指标和真实效果分开（古德哈特）。' }
+    ] },
+  { id: 's5', mod: 7, name: '骑手的勋章墙', c: 'c_goodhart', cs: 'uber',
+    intro: '一家外卖平台给骑手加了“单日 60 单”勋章墙。安全部门觉得不对劲，请你们小组调查。',
+    clues: [
+      ['勋章上线后，接单量涨了 15%。', '同一时期，骑手交通违章投诉涨了 30%。'],
+      ['骑手：“差一单就拿勋章，红灯也得冲。”', '骑手：“想下线时，系统总弹‘再接一单就到 X 元了’。”'],
+      ['骑手考核只看单量和准时率。', '公司明年要发布“负责任经营”报告。']
+    ],
+    qs: [
+      { t: '主要问题是什么？', o: ['单量成了目标，人开始用危险的方式刷单；还用诱导设计让人停不下来', '勋章做得不好看', '骑手人数太少'], a: 0, ex: '古德哈特定律：指标一旦成为目标，就不再是好指标。“再接一单”的推送是让人停不下来的暗黑设计。' },
+      { t: '谁的利益被忽略了？', o: ['骑手和路人的安全', '平台的股东', '餐厅老板'], a: 0, ex: '游戏化的边界：不能用伤害参与者或旁人的方式换数据。' },
+      { t: '怎么改？', o: ['去掉冲量勋章，加入安全驾驶相关的认可，下线按钮清楚、不再挽留', '把勋章门槛降到 40 单', '违章罚款加倍'], a: 0, ex: '换掉会带来伤害的指标，奖励真正想要的行为（安全、准时），并尊重骑手的自主。' }
+    ] },
+  { id: 's6', mod: 8, name: 'AI 学习助手', c: 'c_ai', cs: 'bastani',
+    intro: '学院给两个班试用了一个 AI 作业助手，期中后院长请你们决定要不要全院推广。',
+    clues: [
+      ['用 AI 的班，作业正确率高了 30%。', '同一个班的期中闭卷考试，比去年同期低。'],
+      ['同学：“不会就问 AI，答案直接抄。”', '同学：“其实想自己想，但时间来不及。”'],
+      ['AI 助手有“直接给答案”和“只给提示”两种模式。', '目前默认是“直接给答案”。']
+    ],
+    qs: [
+      { t: '作业变好、考试变差，最可能的原因是？', o: ['直接给答案让大家跳过了思考，离开 AI 就不会了', '考试题太难', 'AI 的答案不准确'], a: 0, ex: '2024 年一项约 1000 名高中生的研究发现：不设防的 AI 让练习成绩大涨，拿走 AI 后考试反而更差；只给提示的版本基本没有这个问题。' },
+      { t: '先改什么？', o: ['默认改成“只给提示”，并要求先写下自己的思路', '全面禁止 AI', '给多用 AI 的同学加积分'], a: 0, ex: '护栏比禁止更好：保留 AI 的帮助，同时保住“自己想”这一步。' },
+      { t: '怎么判断改好了？', o: ['比较两种模式下的闭卷成绩', '看 AI 被用了多少次', '问同学喜不喜欢'], a: 0, ex: '要看的是学习结果（离开 AI 后会不会），不是使用量。' }
+    ] }
+];
+// 全班讨伐：每周一只对应当周模块的首领（用进修之路的关卡怪）
+var RAID = [
+  { lv: 2, mod: 3, name: '兴趣流失怪', note: '模块三 · 内在与外在动机' },
+  { lv: 4, mod: 4, name: '新手迷雾', note: '模块四 · 玩家与活动循环' },
+  { lv: 5, mod: 5, name: '惰性熊', note: '模块五 · 行为改变' },
+  { lv: 6, mod: 6, name: '指标排名怪', note: '模块六 · 证据与古德哈特' },
+  { lv: 8, mod: 7, name: '暗黑设计师', note: '模块七 · 伦理边界' },
+  { lv: 9, mod: 8, name: '终局审查', note: '模块八 · AI 与交付' }
+];
+var RAID_TURNS = 6, RAID_HPX = 5, RAID_PER = 450; // 回合上限、首领血量倍数、每人预期伤害（看板据此算全班目标）
+// 课堂码：4 位。第 1 位类型（S 小队任务 / R 讨伐 / V 讨伐胜利），第 2 位序号，后 2 位校验
+var CC_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function ccMake(kind, i, salt) {
+  var h = 0, s = 'JLJ' + kind + i + (salt || ''); for (var k = 0; k < s.length; k++) h = (h * 37 + s.charCodeAt(k)) % 1048573;
+  return kind + CC_ABC[i % 32] + CC_ABC[h % 32] + CC_ABC[Math.floor(h / 32) % 32];
+}
+function ccRead(code) {
+  code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 4) return null;
+  var kind = code[0], i = CC_ABC.indexOf(code[1]); if ('SRV'.indexOf(kind) < 0 || i < 0) return null;
+  if (ccMake(kind, i) !== code) return null;
+  if (kind === 'S' && !SQUAD[i]) return null; if (kind !== 'S' && !RAID[i]) return null;
+  return { kind: kind, i: i, code: code };
+}
+
+// ====== v16 第三阶段：设计工作室（案例侦探、产品经理模拟、卡牌工坊）· 数据 ======
+// 案例侦探：虚构的“翻车项目”，每个案子 8 条线索（3 条关键），调查点 5 个。选项 a 恒为 0，界面里会打乱。
+var DET_PTS = 5;
+var DETECT = [
+  { id: 'd1', mod: 3, name: '学分商城为什么救不回来', c: 'c_ie', cs: 'lepper',
+    who: '某公司内部学习平台',
+    brief: '公司给内部学习平台上了「学分商城」：每学完一门课得 10 学分，学分能换电影票和奶茶。前三个月人均学习时长涨了 2.4 倍。第四个月预算砍掉，商城下线，学习时长掉到了上线前的 70%。HR 想知道为什么，以及下次怎么做。',
+    ev: [
+      { h: '学习时长曲线', k: 1, t: '商城上线前人均每月 1.2 小时；上线后最高 2.9 小时；下线后的第二个月只有 0.85 小时，比上线前还低。', why: '奖励撤掉后行为跌破原来的基线，这是外在奖励挤压内在动机的典型信号。' },
+      { h: '员工访谈 · 小林', k: 1, t: '「我本来就挺爱看产品课的。后来想着反正是为了换电影票，现在没票了，好像也没必要看了。」', why: '她把学习的理由从“我感兴趣”改成了“为了奖励”，这就是过度合理化。' },
+      { h: '学分规则文档', k: 1, t: '学分只按「完成课程数」计算。课程视频可以 2 倍速播放，课后测验不计分，也不影响学分。', why: '可预期、只看数量的奖励，奖励的是“刷完”，不是“学会”。' },
+      { h: '服务器日志', k: 0, t: '第二个月服务器宕机过一次，大约 6 小时，当天就恢复了。', why: '一次短暂故障解释不了连续几个月的变化，而且发生在上涨期。' },
+      { h: '界面满意度问卷', k: 0, t: '有 23% 的员工觉得商城页面「配色太花」。', why: '审美问题会影响体验，但跟奖励撤掉后的断崖没有因果关系。' },
+      { h: '组织架构变动', k: 0, t: '第三个月市场部换了新总监，市场部只占全公司 8% 的人。', why: '只影响一小部分人，而下滑是全公司范围的。' },
+      { h: '竞品对比', k: 0, t: '另一家公司的学习平台有 40 种徽章，我们只有 6 种。', why: '徽章数量不是问题本身。先解释“为什么撤奖励后比原来还低”。' },
+      { h: '课程目录', k: 0, t: '平台一共 120 门课，过去半年新上了 15 门。', why: '课程在持续增加，供给不是下降的原因。' }
+    ],
+    d: { t: '你的诊断：下滑的主要原因是什么？', o: ['可预期、只看数量的外在奖励，挤掉了员工原本的学习兴趣；奖励一撤，动机比原来还低', '奖励不够大，应该换更贵的礼品', '平台页面不够好看，员工慢慢失去了新鲜感'], a: 0,
+      ex: '这和 Lepper 1973 年“画画的孩子”一样：事先承诺、和完成数量挂钩的奖励，会让人把行为归因成“为了奖励”。撤掉后，兴趣反而比原来低。' },
+    f: { t: '下次怎么改最好？', o: ['把奖励换成意外的、信息性的认可（比如学完后点名分享心得），学分只给通过测验的“学会”，并让员工自己选课', '恢复商城，学分翻倍', '每月强制每人学满 3 小时，不达标扣绩效'], a: 0,
+      ex: '意外奖励不触发过度合理化（Deci 等 1999 元分析）；把反馈挂在“掌握”上，满足胜任感；自己选课，满足自主。' } },
+
+  { id: 'd2', mod: 4, name: '没人用的垃圾分类小程序', c: 'c_fogg', cs: 'antforest',
+    who: '某街道社区',
+    brief: '街道做了个垃圾分类小程序「分类达人」：投放时扫码登记，积分进全社区排行榜，月底前 10 名有奖。宣传了一个月，参与率只有 8%。街道办想再加一倍的奖品。你先查一查。',
+    ev: [
+      { h: '居民年龄结构', k: 1, t: '每天早上 7–9 点到投放点的居民里，60 岁以上的占 68%。其中一半没有在手机上用过小程序。', why: '没描述清楚玩家（6D 第三步）。主力用户根本用不了这个工具。' },
+      { h: '投放流程录像', k: 1, t: '从打开微信到登记成功一共 7 步，平均要 1 分 40 秒。很多人提着垃圾袋，腾不出手。', why: 'Fogg 行为模型：能力太低（太麻烦），再多的提示和奖品也推不动行为。' },
+      { h: '排行榜截图', k: 1, t: '连续四周前 10 名都是同一批 9 个人。第 10 名的积分是普通参与者的 12 倍。', why: '对新手来说，追不上的公开排名只会打击胜任感，让人干脆不参与。' },
+      { h: '小程序图标', k: 0, t: '有居民说图标颜色「看着像外卖软件」。', why: '外观小问题，不是参与率 8% 的主因。' },
+      { h: '隔壁街道的做法', k: 0, t: '隔壁街道的小程序有 30 种徽章，参与率 15%。', why: '徽章多少说明不了因果。隔壁的居民结构和流程可能完全不一样。' },
+      { h: '奖品清单', k: 0, t: '月底前 10 名：大米、食用油、洗衣液。', why: '奖品本身还算实用。问题在于 92% 的人连门槛都没进。' },
+      { h: '推送文案', k: 0, t: '每周一早上推一次「本周分类小知识」。', why: '提示存在，但缺能力时，提示只是噪音。它本身不是主因。' },
+      { h: '分类准确率抽检', k: 0, t: '参与登记的居民，分类准确率 91%。', why: '参与的人做得很好。问题是参与的人太少。' }
+    ],
+    d: { t: '你的诊断：参与率低的主要原因是什么？', o: ['没先描述玩家：主力是老人，流程太麻烦（能力不足），排行榜又让新手望而却步', '奖品不够吸引人', '宣传力度不够，要多发推送'], a: 0,
+      ex: 'B=MAP：动机、能力、提示要同时到位。这里卡在能力上，而且设计前没有看清谁是真正的用户。' },
+    f: { t: '下次怎么改最好？', o: ['把登记简化成投放点一次扫码（或志愿者代登），用“本楼栋分类进度”代替个人排行榜', '奖品翻倍，前 50 名都有奖', '不参与的住户在楼道公示'], a: 0,
+      ex: '降低难度比加大奖励更有效；楼栋集体进度利用社会规范和目标梯度，又不打击新手。蚂蚁森林也是把行为做到“顺手就能完成”。' } },
+
+  { id: 'd3', mod: 5, name: '客服排行榜的反作用', c: 'c_norm', cs: 'opower',
+    who: '某电商客服中心（内部场景）',
+    brief: '客服中心上了实时大屏排行榜，按每人每天接通的电话数排名，每周公开表扬前 5 名。两个月后接通量涨了 22%，可是客户满意度从 4.5 掉到 3.9，新员工三个月离职率翻了一倍。',
+    ev: [
+      { h: '通话时长统计', k: 1, t: '平均通话时长从 6 分 10 秒降到 3 分 40 秒。30 秒内挂断的通话占比从 4% 升到 17%。', why: '人在追排行榜的指标，用快速挂断来刷通话数。指标变成目标，就不再是好指标。' },
+      { h: '新员工访谈', k: 1, t: '「我每天都在榜单最底下，大屏就在我头顶。我不是不努力，是新人本来就慢。」', why: '内部场景下，公开排名伤害了新人的胜任感和归属感，离职率上升是结果。' },
+      { h: '投诉分类', k: 1, t: '投诉里「问题没解决就被挂断」从 12% 升到 41%。', why: '直接说明数量上去了，质量下来了。' },
+      { h: '季节性来电', k: 0, t: '每年这两个月是大促季，来电本来就多。去年同期满意度仍是 4.5。', why: '去年同期没有下滑，季节因素可以排除。' },
+      { h: '办公室搬迁', k: 0, t: '客服中心两个月前搬到了新楼，离地铁近了。', why: '通勤变好了，说明不了满意度下降和离职上升。' },
+      { h: '大屏型号', k: 0, t: '新大屏是 85 寸，刷新很快，员工觉得「挺酷」。', why: '屏幕本身没问题，问题在屏幕上显示什么、怎么比。' },
+      { h: '老员工业绩', k: 0, t: '入职三年以上的员工，排名大多在前 20%。', why: '这说明排名主要反映工龄，但不是下滑的直接证据。' },
+      { h: '系统升级', k: 0, t: '工单系统同时升级了，界面更简洁。', why: '没有证据表明系统升级影响满意度。' }
+    ],
+    d: { t: '你的诊断：问题出在哪里？', o: ['公开排名只看数量：员工刷指标（快挂电话），新人被挂在榜底，伤害了胜任感', '排行榜不够刺激，应该加上末位淘汰', '新员工能力太差，招聘出了问题'], a: 0,
+      ex: '社会比较对老手可能有激励作用，对新手是劝退；只奖励数量又会触发古德哈特定律。内部场景里，还要考虑同事关系和自愿参与。' },
+    f: { t: '下次怎么改最好？', o: ['把指标换成“一次解决率”和满意度，以小组为单位设目标；个人只看自己和上周比的进步，不公开排名', '保留排行榜，同时按满意度扣分', '取消一切反馈，回到原来的样子'], a: 0,
+      ex: 'Opower 的经验是“和相似的人比 + 正向反馈”。内部游戏化要保护新人的胜任感，并且衡量真正想要的结果。' } },
+
+  { id: 'd4', mod: 6, name: '“成绩提升 15 分”是真的吗', c: 'c_evidence', cs: 'piano',
+    who: '某中学英语组',
+    brief: '学校推广背单词打卡小程序，有连胜、积分和班级勋章。宣传稿说：「使用游戏化打卡后，学生英语成绩平均提升 15 分！」教育局想在全区推广，请你先审一审这个结论。',
+    ev: [
+      { h: '参与名单', k: 1, t: '用打卡的是 4 个自愿报名的班；没用的 6 个班没有报名。报名班上学期平均分本来就高 6 分。', why: '自选择偏差：愿意报名的班本来就更积极，不能拿来比效果。' },
+      { h: '同期教学安排', k: 1, t: '同一学期全年级换了新教材，每周英语课从 5 节加到 6 节。', why: '混杂因素：成绩上升可能来自教材和课时，不一定是打卡。' },
+      { h: '数据追踪时间', k: 1, t: '成绩对比用的是开学第 3 周的小测。之后的打卡率从 85% 降到 31%，没有再统计。', why: '只看头几周，正是新鲜感效应最强的时候，长期效果不明。' },
+      { h: '学生满意度', k: 0, t: '学生对小程序的满意度 4.6 / 5。', why: '喜欢不等于有效。满意度不能证明成绩提升是打卡带来的。' },
+      { h: '小程序截图', k: 0, t: '界面做得很漂亮，有动画和音效。', why: '和因果判断无关。' },
+      { h: '开发团队介绍', k: 0, t: '开发团队有 3 位教育学硕士。', why: '团队背景不能代替证据。' },
+      { h: '单词量统计', k: 0, t: '打卡学生平均每天背 28 个单词。', why: '这是使用量，不是效果，也没有对照组。' },
+      { h: '家长反馈', k: 0, t: '有家长说孩子「终于愿意主动背单词了」。', why: '个案感受有参考价值，但不能证明平均提升 15 分。' }
+    ],
+    d: { t: '你的判断：这个结论站得住吗？', o: ['站不住：班级是自选的，同期还换了教材加了课时，而且只测了头几周，说明不了因果', '站得住，15 分已经很大了', '站得住，学生满意度这么高'], a: 0,
+      ex: '前后对比不是因果。没有随机分组和对照组，就分不清是打卡、教材、课时，还是这些班本来就好。' },
+    f: { t: '在推广前，应该怎么验证？', o: ['随机抽一半班级用、一半不用（同教材同课时），预先说好看期末成绩，追踪整学期', '在全区推广后，再看全区平均分有没有涨', '再做一次满意度问卷，样本扩大到 1000 人'], a: 0,
+      ex: '随机对照 + 预先登记 + 追踪足够长时间，才能排除自选择、混杂和新鲜感。钢琴楼梯“多 66%”的说法也缺这一步。' } },
+
+  { id: 'd5', mod: 7, name: '让孩子半夜哭着打卡的阅读 App', c: 'c_dark', cs: 'duo',
+    who: '某儿童阅读 App',
+    brief: '一款面向 6–12 岁孩子的阅读 App，日活涨得很快：每天读完能开一次宝箱，连续打卡能养一只小宠物。最近家长投诉激增，有媒体报道孩子为了打卡半夜起床、断签后大哭。公司问你：这是「家长太敏感」，还是设计有问题？',
+    ev: [
+      { h: '断签提示文案', k: 1, t: '断签后宠物会「生病」，3 天不读就「离开你了」，配上哭泣动画。', why: '利用损失厌恶和内疚来逼迫行为，对孩子尤其不正当，属于暗黑模式。' },
+      { h: '宝箱掉率', k: 1, t: '宝箱奖励随机，稀有装扮掉率 1.2%，但掉率不公开；稀有装扮也可以花钱买。', why: '不透明的可变奖励，再加上付费出口，这正是抽卡式设计对未成年人的风险。' },
+      { h: '推送时间', k: 1, t: '晚上 10 点到第二天早上 7 点，App 仍会推送「宠物饿了，快来读一本」。', why: '在孩子睡觉的时间发情绪化提醒，越过了未成年人保护的边界。' },
+      { h: '绘本数量', k: 0, t: '绘本库有 3000 多本，涵盖中英文。', why: '内容充足，但和投诉无关。' },
+      { h: '会员价格', k: 0, t: '年费 198 元，和同类产品差不多。', why: '价格不是投诉的焦点。' },
+      { h: '阅读时长', k: 0, t: '人均每天阅读 21 分钟，比去年高。', why: '时长上涨正是公司说“设计成功”的理由，但它不能回答“正不正当”。' },
+      { h: '家长群聊天', k: 0, t: '有家长说「别的 App 也这样，习惯就好」。', why: '“别人也这样”不是正当性的理由。' },
+      { h: '应用商店评分', k: 0, t: '评分 4.7，大部分好评说「孩子爱读书了」。', why: '好评主要来自早期体验，且评分人多是家长不是孩子；不能抵消具体的伤害证据。' }
+    ],
+    d: { t: '你的诊断：问题的性质是什么？', o: ['设计有问题：用损失厌恶和不透明的随机奖励逼孩子打卡，还在睡眠时间推送，越过了未成年人保护的边界', '家长太敏感了，日活和时长都在涨', '只是文案写得不好，换个可爱的说法就行'], a: 0,
+      ex: '有效不等于正当。对未成年人，恐吓式断签、不公开的随机奖励、深夜推送，都是要避免的暗黑模式。' },
+    f: { t: '下次怎么改最好？', o: ['断签改成温和提醒并提供“休息日”；公开或取消随机掉落，稀有装扮不卖；晚 9 点后免打扰，并给家长控制面板', '保留宠物“离开”机制，但把动画做得没那么吓人', '只对付费会员开放宝箱'], a: 0,
+      ex: 'Duolingo 的“连胜冻结”就是一种降低断签惩罚的做法。护栏要写进设计：知情、能退出、保护睡眠、限制未成年人消费。' } },
+
+  { id: 'd6', mod: 8, name: 'AI 助手让积分暴涨、成绩下滑', c: 'c_ai', cs: 'duo',
+    who: '某大学编程课',
+    brief: '编程课接入了 AI 学习助手：学生提问，AI 回复，每次提交作业得 5 积分，积分可以兑换平时分。一学期下来，作业提交量翻了一倍，平均积分涨了 3 倍；可是期末闭卷编程题的平均分从 72 降到 61。',
+    ev: [
+      { h: 'AI 回复样本', k: 1, t: '抽查 200 条对话，有 78% 是学生把题目原样粘贴过去，AI 直接给出完整代码。', why: 'AI 代替了练习本身，学生没有机会犯错和纠错。' },
+      { h: '积分规则', k: 1, t: '积分只按「提交次数」算，不看是否独立完成，也不看对错。', why: '奖励的是提交，不是学会，典型的古德哈特。' },
+      { h: '学生自评', k: 1, t: '期中问卷里 81% 的学生说「我觉得自己会了」，但期中小测独立写代码的通过率只有 44%。', why: '胜任感的错觉：AI 让人感觉会了，实际能力没有长出来。' },
+      { h: 'AI 响应速度', k: 0, t: 'AI 平均 2.3 秒回复，学生很满意。', why: '速度快是体验问题，和成绩下滑无关。' },
+      { h: '题目难度', k: 0, t: '今年期末题和去年同一位老师出，难度系数接近。', why: '难度基本没变，可以排除“题变难了”。' },
+      { h: '机房设备', k: 0, t: '期末考试换到了新机房，电脑更快。', why: '设备更好，不能解释分数下降。' },
+      { h: '选课人数', k: 0, t: '今年选课 132 人，去年 128 人。', why: '人数基本一样。' },
+      { h: '助手界面', k: 0, t: '有学生希望 AI 助手支持深色模式。', why: '界面需求，和学习效果无关。' }
+    ],
+    d: { t: '你的诊断：成绩下滑的主要原因是什么？', o: ['AI 直接给答案代替了练习，积分又只奖励提交次数；学生产生了“我会了”的错觉，实际能力没长', 'AI 不够聪明，应该换更强的模型', '学生太懒，跟设计无关'], a: 0,
+      ex: 'AI 能做个性化反馈，但如果它替人完成了任务，就削弱了胜任感的真实来源；配上只看数量的积分，人就会去刷。' },
+    f: { t: '下次怎么改最好？', o: ['AI 只给提示和追问（不给完整代码），积分改成给独立完成的小检测，脚手架随能力逐步撤掉', '禁止使用 AI', '积分翻倍，鼓励大家多提交'], a: 0,
+      ex: '把 AI 设计成“教练”而不是“代写”，反馈挂在真实掌握上，并逐步撤掉帮助，人才能保有胜任感。' } }
+];
+
+// 产品经理模拟：一学期 10 个决定。四个指标：参与、信任、健康、收入（0–100，从 50 开始）。
+// 每张有两个选项，g 标出更符合课程理论的那个（复盘时显示）。fx = [参与, 信任, 健康, 收入]
+var PM_N = 10, PM_KEYS = ['参与', '信任', '健康', '收入'], PM_COL = ['#4f9dff', '#2ecc71', '#ff6fa8', '#ffb020'], PM_ICON = ['flame', 'shaking-hands', 'heart-plus', 'coins'];
+var PM_CARDS = [
+  { id: 'p1', who: '运营小王', c: 'c_ie', t: '「每天打卡就送 10 积分，攒够 100 换一杯奶茶。参与率肯定蹭蹭涨！」',
+    A: { l: '照做，积分换奶茶', fx: [12, 0, -3, -10] }, B: { l: '改成不定期的意外小惊喜', fx: [5, 2, 2, -3] }, g: 'B',
+    n: '可预期的外在奖励短期能拉参与，可一停就会回落，还会挤掉原本的兴趣。意外奖励没有这个副作用。' },
+  { id: 'p2', who: '老板', c: 'c_norm', t: '「首页放个全校排行榜，前十名公开表扬，大家才有动力。」',
+    A: { l: '上全校排行榜', fx: [8, -2, -10, 2] }, B: { l: '改成“和上周的自己比” + 小组进度', fx: [5, 2, 4, 0] }, g: 'B',
+    n: '公开排名对老手有效，对大多数新手是劝退。和自己比、小组进度更能保护胜任感。' },
+  { id: 'p3', who: '数据分析师', c: 'c_loops', t: '「连胜一断，用户流失率就翻倍。要不要做个“连胜冻结卡”？」',
+    A: { l: '断签就清零，制造紧迫感', fx: [6, -4, -10, 0] }, B: { l: '做冻结卡，用学习时长兑换', fx: [6, 3, 4, -2] }, g: 'B',
+    n: '连胜是好用的参与循环，但惩罚太狠会让人一断就放弃。冻结机制降低了断签的代价（Duolingo）。' },
+  { id: 'p4', who: '商务总监', c: 'c_vr', t: '「上一个抽卡宝箱，随机出皮肤，概率先不公开，收入能翻倍。」',
+    A: { l: '上抽卡宝箱', fx: [6, -12, -8, 20] }, B: { l: '改成明码标价的皮肤商店', fx: [2, 2, 0, 9] }, g: 'B',
+    n: '不透明的可变奖励最能拉收入，也最容易被滥用，信任成本很高，对学生用户尤其要谨慎。' },
+  { id: 'p5', who: '学生代表', c: 'c_sdt', t: '「能不能让我们自己选每天的学习量？有人想 10 分钟，有人想 1 小时。」',
+    A: { l: '同意，提供三档自选', fx: [4, 3, 6, 0] }, B: { l: '统一每天 30 分钟，方便统计', fx: [-3, -1, -5, 2] }, g: 'A',
+    n: '自选目标满足自主感，动机更持久。统一要求方便了管理者，却让很多人觉得被管着。' },
+  { id: 'p6', who: '增长团队', c: 'c_dark', t: '「晚上 11 点推送：“你的好友都学完了，就差你。”点击率能高 3 倍。」',
+    A: { l: '照推', fx: [8, -8, -10, 2] }, B: { l: '让用户自己设提醒时间', fx: [3, 4, 3, 0] }, g: 'B',
+    n: '深夜的社交压力推送，是用焦虑换点击。好的提示应当在用户有能力行动的时候出现（Fogg）。' },
+  { id: 'p7', who: '数据分析师', c: 'c_evidence', t: '「A/B 测试显示新徽章没提升留存，可老板很喜欢这个设计。」',
+    A: { l: '按数据下线徽章', fx: [-1, 3, 0, 3] }, B: { l: '老板喜欢，全量上线', fx: [2, -2, 0, -5] }, g: 'A',
+    n: '让证据说话。没效果的功能还要花维护成本，“老板喜欢”不是证据。' },
+  { id: 'p8', who: '产品经理同事', c: 'c_ethics', t: '「收集位置数据，做个“附近的学霸”，默认打开，大家会很好奇。」',
+    A: { l: '做，默认打开', fx: [6, -14, -3, 3] }, B: { l: '不收集位置，只做班级小组', fx: [3, 3, 2, 0] }, g: 'B',
+    n: '数据最小化、知情同意是底线。默认收集敏感数据，一旦出事，信任很难挽回。' },
+  { id: 'p9', who: '运营小王', c: 'c_goodhart', t: '「有人发现点一下就算打卡，所以“日均打卡”涨得特别好看。要修吗？」',
+    A: { l: '数字好看，先不修', fx: [8, -6, 0, 2] }, B: { l: '改成完成一道小测才算', fx: [-4, 4, 2, 0] }, g: 'B',
+    n: '当指标变成目标，就会有人刷。修掉漏洞，数字会变难看，但它重新变得有意义。' },
+  { id: 'p10', who: '老板', c: 'c_novelty', t: '「上线三周后活跃回落了。要不要再来一轮积分翻倍？」',
+    A: { l: '积分翻倍', fx: [8, 0, -2, -10] }, B: { l: '上线新的进阶内容和更高难度', fx: [5, 1, 2, -4] }, g: 'B',
+    n: '回落是新鲜感效应。再加奖励只能撑一阵，进阶循环（新目标、新挑战）才能让人继续玩下去。' },
+  { id: 'p11', who: '设计师', c: 'c_flow', t: '「新手第一天就有 30% 的人走了。第一关是不是太难了？」',
+    A: { l: '加引导关，难度自适应', fx: [9, 2, 2, -4] }, B: { l: '不改，能坚持的才是核心用户', fx: [-8, -1, -2, 2] }, g: 'A',
+    n: '太难会焦虑，太易会无聊。新手需要引导，难度要随能力上升（心流）。' },
+  { id: 'p12', who: '社团同学', c: 'c_sdt', t: '「我们想组学习小队，互相提醒、一起完成任务。能做吗？」',
+    A: { l: '做小队功能', fx: [6, 3, 3, -4] }, B: { l: '开发成本高，先不做', fx: [-2, 0, 0, 3] }, g: 'A',
+    n: '联结是三种基本心理需要之一。组队带来的归属感，比积分更能留住人。' },
+  { id: 'p13', who: '投资人', c: 'c_ethics', t: '「月收入要翻倍。错题解析改成付费才能看，怎么样？」',
+    A: { l: '解析改付费', fx: [-6, -6, -2, 15] }, B: { l: '解析免费，另做付费模考', fx: [0, 2, 0, 7] }, g: 'B',
+    n: '把学习本身必需的东西锁起来，会伤到信任和学习效果。可以为额外的价值收费。' },
+  { id: 'p14', who: '用户研究员', c: 'c_6d', t: '「访谈发现，大家用 App 主要是为了期末考试，社交功能用得很少。」',
+    A: { l: '考试前推出冲刺计划', fx: [6, 2, 0, 4] }, B: { l: '照原计划做社交广场', fx: [-3, 0, 0, -4] }, g: 'A',
+    n: '6D 的第一步是定义目标，第三步是描述玩家。先弄清用户为什么来，再决定做什么。' },
+  { id: 'p15', who: 'AI 团队', c: 'c_ai', t: '「上 AI 解题，直接给答案，用户会觉得超爽。」',
+    A: { l: '直接给答案', fx: [10, -2, -8, 3] }, B: { l: 'AI 只给提示，一步步引导', fx: [4, 2, 5, 0] }, g: 'B',
+    n: 'AI 直接代劳会带来依赖和“我会了”的错觉。只给提示，人才能保有真实的胜任感。' },
+  { id: 'p16', who: '增长团队', c: 'c_dark', t: '「关闭提醒的按钮写成：“不了，我就是不想进步的人”。退订率能降一半。」',
+    A: { l: '就这么写', fx: [4, -10, -4, 1] }, B: { l: '写成普通的“关闭提醒”', fx: [-1, 3, 1, 0] }, g: 'B',
+    n: '这叫“确认羞辱”，是常见的暗黑模式。用羞耻感留住的用户，迟早会走，还会告诉别人。' }
+];
+var PM_ENDS = [
+  { t: '没人用了', d: '参与跌到底，App 成了手机里的“僵尸应用”。' },
+  { t: '信任崩塌', d: '舆论翻车，学校发通知要求下架。' },
+  { t: '用户被耗尽', d: '用户觉得累、焦虑，投诉不断，大家纷纷卸载。' },
+  { t: '资金断了', d: '钱烧完了，团队解散。' }
+];
+
+// 卡牌工坊：学生自己设计一张卡。预算 = 费用 × 1.3 + 0.8；价值按效果折算。
+var WK_CATS = ['elem', 'need', 'design', 'evid', 'guard'];
+var WK_TAGS = { '': '不针对', auto: '自主', comp: '胜任', rel: '联结' };
+var WK_PLAYER = ['成就者', '探索者', '社交者', '杀手', '新手', '所有人'];
+var WK_SCENE = ['内部（员工/同学）', '外部（用户/客户）', '行为改变（健康/环保/学习）'];
+var WK_RISK = ['可能被刷数字（古德哈特）', '可能打击新手或弱者', '可能让人上瘾、停不下来', '可能挤掉内在兴趣', '涉及隐私或未成年人'];
+var WK_MAX = 6;
+var WK_ICONS = ['star-swirl', 'light-bulb', 'trophy-cup', 'heart-plus', 'compass', 'magnifying-glass', 'checked-shield', 'shaking-hands', 'bullseye', 'scroll-unfurled', 'rolling-dices', 'flame'];
+function wkValue(k) {
+  return (k.ch || 0) / 7 + (k.mo || 0) * 1.1 + (k.ev || 0) / 7 + (k.heal || 0) / 5 + (k.draw || 0) * 0.8 + (k.tag ? 0.2 : 0) - (k.rw ? 0.3 : 0);
+}
+function wkBudget(k) { return (k.cost || 0) * 1.3 + 0.8; }
+function wkRatio(k) { return Math.round(wkValue(k) / wkBudget(k) * 100) / 100; }
+function wkGrade(r) { return r < 0.45 ? ['偏弱', '#4f9dff'] : r <= 1.0 ? ['平衡', '#2ecc71'] : r <= 1.15 ? ['略强', '#e08a00'] : ['超模', '#e0336b']; }
+
+var EVENT_GOOD = { lottery: 'b', rival: 'b', report: 'b', media: 'a', anon: 'a', paper: 'a', cocreate: 'a', fine: 'b', streak: 'a' };
+var REPS = [], SEL = null, SORT = { k: 'au', d: 1 };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function pct(x) { return x == null || isNaN(x) ? '—' : Math.round(x * 100) + '%'; }
+function decode(code) { code = code.trim(); if (!code) return null; if (code[0] === '{') return JSON.parse(code); var m = code.match(/^JLJ1:(.+)$/); if (!m) throw new Error('格式不对'); return JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s/g, ''))))); }
+function add(list) {
+  var keys = {}; REPS.forEach(function (r) { keys[r.s + '|' + r.n + '|' + r.d + '|' + r.sd] = 1; });
+  var n = 0; list.forEach(function (r) { if (!r || r.v !== 1) return; var k = r.s + '|' + r.n + '|' + r.d + '|' + r.sd; if (!keys[k]) { keys[k] = 1; REPS.push(r); n++; } });
+  try { localStorage.setItem('jlj_dash', JSON.stringify(REPS)); } catch (e) {}
+  render(); return n;
+}
+function readFiles(files) {
+  var all = [], left = files.length, bad = 0;
+  Array.prototype.forEach.call(files, function (f) { var fr = new FileReader(); fr.onload = function () { fr.result.split(/\n+/).forEach(function (line) { try { var o = decode(line); if (o) all.push(o); } catch (e) { try { all.push(JSON.parse(fr.result)); } catch (e2) { bad++; } } }); if (--left === 0) msg(add(all), bad); }; fr.readAsText(f); });
+}
+function msg(n, bad) { document.getElementById('cnt').textContent = '新导入 ' + n + ' 份' + (bad ? '，' + bad + ' 份读不出' : '') + '；共 ' + REPS.length + ' 份报告'; }
+
+function cLevel(x) { if (!x) return 0; if (x[1] >= 2 && x[1] > x[2]) return 3; if (x[1] >= 1) return 2; return 1; }
+function mastPct(cm) { var ks = Object.keys(CONCEPTS), s = 0; ks.forEach(function (k) { s += cLevel(cm[k]); }); return s / (ks.length * 3); }
+function stats() {
+  var by = {}, CR = {};
+  REPS.forEach(function (r) {
+    var id = r.s || r.n; var p = by[id] = by[id] || { n: r.n, s: r.s, c: r.c, t: '', runs: 0, wins: 0, act: 0, au: [0, 0, 0], ev: [0, 0], dk: 0, tr: 0, gh: 0, dm: 0, k: 0, mi: {}, wrong: {} , last: '', campN: 0, wrongCr: {} };
+    if (r.cm && (!p.cmd || r.d >= p.cmd)) { p.cm = r.cm; p.cg = r.cg || {}; p.cmd = r.d; }
+    if (!p.gd || r.d >= p.gd) { p.gd = r.d; p.gm = r.gm || 0; p.gk = r.gk || 0; p.gp = r.gp || 0; p.go = r.go || 0; p.gq = r.gq || ''; }
+    p.nrep = (p.nrep || 0) + 1;
+    if (r.sl) { p.sl = p.sl || {}; r.sl.forEach(function (x) { if (!p.sl[x[0]] || x[1] < p.sl[x[0]]) p.sl[x[0]] = x[1]; }); }
+    if (r.mdl) { p.mdl = p.mdl || {}; r.mdl.forEach(function (x) { if (!p.mdl[x[0]] || x[1] < p.mdl[x[0]]) p.mdl[x[0]] = x[1]; }); }
+    if (r.pq && (!p.pqd || r.d >= p.pqd)) { p.pq = r.pq; p.ty = r.ty || {}; p.rv = r.rv || 0; p.pqd = r.d; }
+    if (r.ck && repCheck(r) !== r.ck) p.bad = (p.bad || 0) + 1;
+    (r.cr || []).forEach(function (x) { var c = CR[x[0]] = CR[x[0]] || [0, 0]; c[1]++; c[0] += x[1]; if (!x[1]) p.wrongCr[x[0]] = (p.wrongCr[x[0]] || 0) + 1; });
+    if (r.t) p.t = r.t; if (r.c) p.c = r.c;
+    if (r.md === 'class' || r.md === 'raid') { if (r.d > p.last) p.last = r.d; return; }
+    if (r.md === 'camp') { p.campN++; r.au.forEach(function (x) { p.au[x[1]]++; if (x[1] < 2) p.wrong[x[0]] = (p.wrong[x[0]] || 0) + 1; }); if (r.d > p.last) p.last = r.d; return; }
+    p.runs++; p.wins += r.w; p.act = Math.max(p.act, r.a || 0);
+    r.au.forEach(function (x) { p.au[x[1]]++; if (x[1] < 2) p.wrong[x[0]] = (p.wrong[x[0]] || 0) + 1; });
+    r.ev.forEach(function (x) { if (EVENT_GOOD[x[0]]) { p.ev[1]++; if (EVENT_GOOD[x[0]] === x[1]) p.ev[0]++; } });
+    p.dk += r.dk; p.tr += r.tr; p.gh += r.gh; p.dm += r.dm; p.k += r.k; if (r.mi) p.mi[r.mi] = 1; if (r.d > p.last) p.last = r.d;
+  });
+  var S = Object.keys(by).map(function (k) { var p = by[k], an = p.au[0] + p.au[1] + p.au[2]; p.aur = an ? (p.au[2] + p.au[1] * 0.5) / an : null; p.an = an; p.evr = p.ev[1] ? p.ev[0] / p.ev[1] : null; p.stars = 0; Object.keys(p.cg || {}).forEach(function (k) { p.stars += p.cg[k]; }); p.mast = p.cm ? mastPct(p.cm) : null; return p; });
+  var Q = {}; REPS.forEach(function (r) { r.au.forEach(function (x) { var q = Q[x[0]] = Q[x[0]] || [0, 0, 0]; q[x[1]]++; }); });
+  var M = {}; Object.keys(Q).forEach(function (i) { var a = AUDIT[i]; if (!a) return; var m = M[a.mod] = M[a.mod] || [0, 0]; m[0] += Q[i][2] + Q[i][1] * 0.5; m[1] += Q[i][0] + Q[i][1] + Q[i][2]; });
+  var E = {}; REPS.forEach(function (r) { r.ev.forEach(function (x) { var e = E[x[0]] = E[x[0]] || [0, 0]; e[1]++; if (EVENT_GOOD[x[0]] === x[1]) e[0]++; }); });
+  var T = {}; REPS.forEach(function (r) { if (!r.t) return; var t = T[r.t] = T[r.t] || { dm: 0, mem: {}, au: [0, 0], w: 0, runs: 0 }; t.dm += r.dm; t.mem[r.s || r.n] = r.n; t.runs++; t.w += r.w; r.au.forEach(function (x) { t.au[1]++; t.au[0] += x[1] === 2 ? 1 : x[1] === 1 ? 0.5 : 0; }); });
+  var R = {}; REPS.forEach(function (r) { Object.keys(r.rh || {}).forEach(function (k) { R[k] = (R[k] || 0) + 1; }); });
+  return { S: S, Q: Q, M: M, E: E, T: T, R: R, CR: CR };
+}
+function bars(rows, fmt) {
+  if (!rows.length) return '<div class="empty">暂无</div>';
+  var mx = Math.max.apply(null, rows.map(function (r) { return r.v; })) || 1;
+  return '<div class="bars">' + rows.map(function (r) { var w = r.max ? r.v / r.max : r.v / mx; return '<div class="br" title="' + esc(r.tip || '') + '"><span class="lab">' + esc(r.l) + '</span><span class="trk"><i style="width:' + Math.max(1, w * 100) + '%"></i></span><span class="v">' + fmt(r.v) + '</span></div>'; }).join('') + '</div>';
+}
+var MODN = { 3: '模块三 动机', 4: '模块四 设计', 5: '模块五 场景', 6: '模块六 证据', 7: '模块七 边界', 8: '模块八 交付' };
+// ---------- 隐藏奖励：按班级 10% 发编号，三轮分档加分 ----------
+var QUOTA_PCT = 0.1, SILVER_PCT = 0.3;
+function hiddenCalc(S) {
+  var cls = {};
+  S.forEach(function (p) { var c = p.c || '未填班级'; (cls[c] = cls[c] || []).push(p); });
+  var out = [];
+  Object.keys(cls).forEach(function (c) {
+    var P = cls[c], N = P.length, q = Math.max(1, Math.ceil(N * QUOTA_PCT)), q2 = Math.max(1, Math.ceil(N * SILVER_PCT)), rounds = [];
+    HIDDEN.forEach(function (H, ri) {
+      var earn = P.filter(function (p) { return p.mdl && p.mdl[H.id]; }).sort(function (a, b) { return a.mdl[H.id] - b.mdl[H.id]; });
+      earn.forEach(function (p, k) { if (k < q) { p.hn = p.hn || {}; p.hn[H.id] = k + 1; } });
+      var sv = earn.slice(q).map(function (p) { return { p: p, t: p.mdl[H.id] }; });
+      P.filter(function (p) { return !(p.mdl && p.mdl[H.id]) && p.sl && H.levels.filter(function (l) { return p.sl[l]; }).length >= 2; }).forEach(function (p) { var ts = H.levels.filter(function (l) { return p.sl[l]; }).map(function (l) { return p.sl[l]; }).sort(); sv.push({ p: p, t: 1e15 + ts[1] }); });
+      sv.sort(function (a, b) { return a.t - b.t; });
+      var silver = {}; sv.slice(0, q2).forEach(function (x) { silver[x.p.s || x.p.n] = 1; });
+      rounds.push({ H: H, earn: earn.length, num: Math.min(q, earn.length), sv: Math.min(q2, sv.length) });
+      P.forEach(function (p) {
+        var seals = H.levels.filter(function (l) { return p.sl && p.sl[l]; }).length, clear = H.levels.every(function (l) { return (p.cg || {})[l] > 0; });
+        var tier = p.hn && p.hn[H.id] ? 0 : silver[p.s || p.n] ? 1 : (clear || seals) ? 2 : -1;
+        p.ht = p.ht || []; p.hp = p.hp || []; p.ht[ri] = tier; p.hp[ri] = tier < 0 ? 0 : HIDDEN_PTS[ri][tier];
+        p.nseal = p.sl ? Object.keys(p.sl).length : 0;
+      });
+    });
+    P.forEach(function (p) {
+      p.hpt = p.hp.reduce(function (a, b) { return a + b; }, 0);
+      p.codes = HIDDEN.map(function (H, ri) { var n = p.hn && p.hn[H.id]; return n ? { H: H, n: n, q: q, code: mcMake(ri, n, q, p.s) } : null; }).filter(Boolean);
+    });
+    out.push({ c: c, N: N, q: q, q2: q2, rounds: rounds, P: P });
+  });
+  return out;
+}
+var TIER_N = ['金', '银', '铜'];
+function hiddenHTML(S) {
+  if (!S.some(function (p) { return p.pq || p.sl || p.mdl; })) return '<div class="card"><h2>隐藏奖励与课程加分</h2><div class="empty">还没有备战研读和金印数据。学生更新到新版游戏、交报告后，这里会算出每人的加分和编号码。</div></div>';
+  var C = hiddenCalc(S), pqAll = [0, 0];
+  S.forEach(function (p) { Object.keys(p.pq || {}).forEach(function (l) { pqAll[0] += p.pq[l][0]; pqAll[1] += p.pq[l][1] || 3; }); });
+  return '<div class="card"><h2>隐藏奖励与课程加分</h2>' +
+    '<p class="note" style="margin-top:-6px">每班名额 = 交报告人数的 10%（向上取整）。每轮按拿到隐藏奖励的时间先后编号，名额内是金档。金档：集齐本轮金印、按时间排在前 10%（带编号）；银档：接下来的 30%，先排集齐但没进金档的，再排有 2 枚金印的；铜档：其余本轮 3 关都通关的同学。各轮加分：前期 3/2/1，中期 3/2/1，后期 4/3/1，合计最多 10 分。' +
+    '建议每个阶段截止、报告收齐后再发编号码，免得后交的人改变名额。备战题全班正确率 ' + pct(pqAll[1] ? pqAll[0] / pqAll[1] : null) + '。</p>' +
+    C.map(function (k) {
+      var P = k.P.slice().sort(function (a, b) { return b.hpt - a.hpt || (b.nseal || 0) - (a.nseal || 0); });
+      return '<h3 style="margin:14px 0 6px">' + esc(k.c) + '　<span class="note">' + k.N + ' 人 · 每轮金档名额 ' + k.q + '、银档名额 ' + k.q2 + ' · ' + k.rounds.map(function (r) { return r.H.stage + r.H.kind + '「' + r.H.name + '」' + r.earn + ' 人拿到'; }).join(' · ') + '</span></h3>' +
+        '<div class="tw"><table><thead><tr><th>姓名</th><th>学号</th><th>金印</th>' + HIDDEN.map(function (H) { return '<th>' + H.stage + '</th>'; }).join('') + '<th>加分</th><th>编号码（发给学生）</th><th>复盘</th><th>校验</th></tr></thead><tbody>' +
+        P.map(function (p) {
+          return '<tr><td>' + esc(p.n) + '</td><td>' + esc(p.s) + '</td><td class="n">' + (p.nseal || 0) + ' / 9</td>' +
+            HIDDEN.map(function (H, ri) { var t = p.ht[ri]; return '<td>' + (t < 0 ? '—' : '<span class="tag ' + (t === 0 ? 'good' : t === 1 ? 'warn' : '') + '">' + TIER_N[t] + ' ' + p.hp[ri] + '</span>' + (p.hn && p.hn[H.id] ? ' No.' + p.hn[H.id] + '/' + k.q : '')) + '</td>'; }).join('') +
+            '<td class="n"><b>' + p.hpt + '</b></td><td style="font-family:ui-monospace,Menlo,monospace;letter-spacing:1px">' + (p.codes.length ? p.codes.map(function (x) { return x.H.name + ' ' + x.code; }).join('<br>') : '') + '</td>' +
+            '<td class="n">' + (p.rv || 0) + '</td><td>' + (p.bad ? '<span class="tag bad">' + p.bad + ' 份被改过</span>' : '<span class="tag good">正常</span>') + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }).join('') +
+    '<p class="note">学生在游戏大厅的「珍藏柜」里输入编号码，奖励上就会显示编号。编号码和学号绑定，别人拿去用不了。以后放到网站上联网时，编号会自动发放（游戏里已留好接口）。</p></div>';
+}
+// ---------- v15：每日一案全班分布、遗忘之雾、学生建议 ----------
+var QP = (function () {
+  var a = [];
+  Object.keys(PREP_Q).forEach(function (l) { PREP_Q[l].forEach(function (q, i) { a.push({ id: 'p' + l + i, c: q.c, t: q.t, o: q.o, a: q.a, ex: q.ex }); }); });
+  CAMP.forEach(function (L) { if (L.quiz && L.quiz.c) a.push({ id: 'q' + L.id, c: L.quiz.c, t: L.quiz.q, o: L.quiz.o, a: L.quiz.a, ex: L.quiz.ex }); });
+  CRISIS.forEach(function (q) { a.push({ id: 'k' + q.id, c: q.c, t: q.t, o: q.o, a: q.a, ex: q.ex }); });
+  var m = {}; a.forEach(function (q) { m[q.id] = q; }); return m;
+})();
+var SUG_TAG = ['好玩', '太难', '看不懂', '有 bug', '想加的', '其他'];
+function dailyHTML() {
+  var D = {}, seen = {}, sug = [], sugSeen = {}, fog = {};
+  REPS.forEach(function (r) {
+    var who = r.s || r.n;
+    (r.dcs || []).forEach(function (x) { var k = who + x[0]; if (seen[k]) return; seen[k] = 1; var e = D[x[0]] = D[x[0]] || { q: x[1], c: [0, 0, 0], n: 0 }; e.c[x[2]]++; e.n++; });
+    (r.fb || []).forEach(function (x) { var k = who + x[0]; if (sugSeen[k]) return; sugSeen[k] = 1; sug.push({ t: x[0], tag: x[1], tx: x[2], n: r.n }); });
+    if (r.fg && (!fog[who] || r.d > fog[who].d)) fog[who] = { d: r.d, fg: r.fg };
+  });
+  var days = Object.keys(D).sort().reverse().slice(0, 7), fw = Object.keys(fog).map(function (k) { return fog[k].fg; });
+  var dh = days.length ? days.map(function (dk) {
+    var e = D[dk], q = QP[e.q]; if (!q) return '';
+    return '<div class="q"><div class="t">' + dk.slice(5) + '　' + esc(q.t) + '</div>' + q.o.map(function (o, i) { var v = e.c[i] / e.n; return '<div class="br"><span>' + (i === q.a ? '✓ ' : '') + esc(o) + '</span><span class="bt"><i style="width:' + Math.round(v * 100) + '%;background:' + (i === q.a ? '#2fae68' : '#d65a7a') + '"></i></span><span class="bv">' + e.c[i] + ' 人</span></div>'; }).join('') + '<div class="m">' + e.n + ' 人作答 · 讲解：' + esc(q.ex) + '</div></div>';
+  }).join('') : '<div class="empty">还没有每日一案的数据。</div>';
+  sug.sort(function (a, b) { return b.t - a.t; });
+  var sh = sug.length ? sug.slice(0, 60).map(function (x) { return '<div class="q"><div class="t">' + esc(x.tx) + '</div><div class="m"><span class="tag">' + (SUG_TAG[x.tag] || '未分类') + '</span> ' + esc(x.n) + ' · ' + new Date(x.t).toISOString().slice(0, 10) + '</div></div>'; }).join('') : '<div class="empty">还没有学生建议。</div>';
+  return '<div class="grid2"><div class="card"><h2>每日一案：全班选了什么</h2><p class="note" style="margin-top:-6px">同一天全班同一题，可以投屏到课上讨论。最近 7 天。</p>' + dh + '</div>' +
+    '<div class="card"><h2>学生建议（' + sug.length + ' 条）</h2><p class="note" style="margin-top:-6px">学生在游戏大厅点「提建议」写的，跟学习报告一起交来。</p>' + sh +
+    (fw.length ? '<p class="note">遗忘之雾：人均复习 ' + (fw.reduce(function (a, f) { return a + f.rv; }, 0) / fw.length).toFixed(1) + ' 个概念，人均记牢等级 ' + (fw.reduce(function (a, f) { return a + f.lv; }, 0) / fw.length).toFixed(1) + '。</p>' : '') + '</div></div>';
+}
+// ---------- v15 第二阶段：课堂码、小队任务结果、全班讨伐进度 ----------
+var CLS = { sq: 0, rd: 0, cls: '' };
+function classHTML() {
+  var latest = {}, classes = {};
+  REPS.forEach(function (r) { var who = r.s || r.n, L = latest[who] = latest[who] || { n: r.n, c: r.c, sq: {}, rd: {} }; if (r.c) L.c = r.c; classes[r.c || L.c || '未填班级'] = 1;
+    (r.sq || []).forEach(function (x) { L.sq[x[0]] = x; }); (r.rd || []).forEach(function (x) { if (!L.rd[x[0]]) L.rd[x[0]] = x; }); });
+  Object.keys(latest).forEach(function (k) { var L = latest[k]; L.sq = Object.keys(L.sq).map(function (i) { return L.sq[i]; }); L.rd = Object.keys(L.rd).map(function (i) { return L.rd[i]; }); });
+  var cl = Object.keys(classes); if (!CLS.cls || cl.indexOf(CLS.cls) < 0) CLS.cls = cl[0] || '';
+  var P = Object.keys(latest).map(function (k) { return latest[k]; }).filter(function (r) { return (r.c || '未填班级') === CLS.cls; });
+  // 小队任务
+  var T = SQUAD[CLS.sq], teams = {};
+  P.forEach(function (r) { (r.sq || []).forEach(function (x) { if (x[0] !== CLS.sq) return; var t = teams[x[2] || '（没填队伍码）'] = teams[x[2] || '（没填队伍码）'] || []; t.push({ n: r.n, role: x[1], ok: x[3], ans: x[4] }); }); });
+  var tk = Object.keys(teams).sort();
+  var qAcc = T.qs.map(function (q, qi) { var a = 0, n = 0; tk.forEach(function (k) { teams[k].forEach(function (m) { n++; if (m.ans && m.ans[qi] === q.a) a++; }); }); return n ? a / n : null; });
+  var sqHTML = '<div class="card"><h2>小队分工任务</h2><div class="row"><select id="clsSq">' + SQUAD.map(function (x, i) { return '<option value="' + i + '"' + (i === CLS.sq ? ' selected' : '') + '>模块' + '零一二三四五六七八'[x.mod] + '：' + x.name + '</option>'; }).join('') + '</select>' +
+    '<span class="bigcode">' + ccMake('S', CLS.sq) + '</span><span class="note">上课时把这个课堂码写在黑板上。学生 3 人一队，在「课堂模式 → 输入课堂码」进入，各选一个角色。</span></div>' +
+    (tk.length ? '<div class="tw"><table><thead><tr><th>队伍</th><th>成员（角色 · 答对）</th><th>全队平均</th></tr></thead><tbody>' + tk.map(function (k) { var t = teams[k], avg = t.reduce(function (a, m) { return a + m.ok; }, 0) / t.length; return '<tr><td>' + esc(k) + '</td><td>' + t.map(function (m) { return esc(m.n) + '（' + SQ_ROLES[m.role].name + ' · ' + m.ok + '/3）'; }).join('，') + '</td><td class="n">' + avg.toFixed(1) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<p class="note">各题正确率：' + T.qs.map(function (q, qi) { return (qi + 1) + '. ' + pct(qAcc[qi]); }).join('　') + '。</p>' : '<div class="empty">这个任务还没有交上来的报告。</div>') + '</div>';
+  // 全班讨伐
+  var X = RAID[CLS.rd], m = MONSTERS[CAMP[X.lv].mon], N = P.length, target = Math.max(1, N) * RAID_PER, tot = 0, cnt = 0;
+  P.forEach(function (r) { (r.rd || []).forEach(function (x) { if (x[0] === CLS.rd) { tot += x[1]; cnt++; } }); });
+  var pc = Math.min(1, tot / target), win = tot >= target;
+  var rdHTML = '<div class="card"><h2>全班讨伐</h2><div class="row"><select id="clsRd">' + RAID.map(function (x, i) { return '<option value="' + i + '"' + (i === CLS.rd ? ' selected' : '') + '>' + x.note + '：' + MONSTERS[CAMP[x.lv].mon].name + '</option>'; }).join('') + '</select>' +
+    '<span class="bigcode">' + ccMake('R', CLS.rd) + '</span><span class="note">讨伐码。学生每人打一次（' + RAID_TURNS + ' 回合），伤害计入全班。</span></div>' +
+    '<div class="raidbar"><div class="rbh"><b>' + esc(m.name) + '</b><span>' + tot + ' / ' + target + '</span></div><div class="rbt"><i style="width:' + Math.round(pc * 100) + '%"></i></div>' +
+    '<div class="note">' + cnt + ' / ' + N + ' 人已出手 · 目标按每人 ' + RAID_PER + ' 伤害算，大约七成同学出手就能打满。适合投屏。</div></div>' +
+    (win ? '<p><b>全班击破！</b>把胜利码发给大家：<span class="bigcode">' + ccMake('V', CLS.rd) + '</span></p>' : '<p class="note">打满后这里会出现胜利码。</p>') + '</div>';
+  return (cl.length > 1 ? '<div class="row" style="margin:6px 0"><span class="note">班级：</span><select id="clsCls">' + cl.map(function (c) { return '<option' + (c === CLS.cls ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></div>' : '') +
+    '<div class="grid2">' + sqHTML + rdHTML + '</div>';
+}
+function bindClass() {
+  var a = document.getElementById('clsSq'), b = document.getElementById('clsRd'), c = document.getElementById('clsCls');
+  if (a) a.onchange = function () { CLS.sq = +a.value; render(); };
+  if (b) b.onchange = function () { CLS.rd = +b.value; render(); };
+  if (c) c.onchange = function () { CLS.cls = c.value; render(); };
+}
+// ---------- v16 第三阶段：设计工作室（案例侦探、产品经理模拟、学生自制卡牌） ----------
+var STU = { c: '' };
+function wkEffect(k) { var p = []; if (k.ch) p.push('参与 +' + k.ch); if (k.mo) p.push('动机 +' + k.mo); if (k.ev) p.push('护盾 +' + k.ev); if (k.heal) p.push('信任 +' + k.heal); if (k.draw) p.push('抽 ' + k.draw); return p.join('，'); }
+function studioHTML() {
+  var P = {};
+  REPS.slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; }).forEach(function (r) {
+    if (CLS.cls && (r.c || '未填班级') !== CLS.cls) return;
+    var who = r.s || r.n, x = P[who] = P[who] || { n: r.n, det: {}, pm: {}, wk: {} };
+    (r.det || []).forEach(function (y) { if (!x.det[y[0]]) x.det[y[0]] = y; });
+    (r.pm || []).forEach(function (y) { x.pm[y[6]] = y; });
+    (r.wk || []).forEach(function (y) { x.wk[y.id] = y; });
+  });
+  var ppl = Object.keys(P).map(function (k) { return P[k]; });
+  // 案例侦探
+  var dh = DETECT.map(function (D) {
+    var rs = ppl.map(function (x) { return x.det[D.id]; }).filter(Boolean), n = rs.length;
+    if (!n) return '<tr><td>模块' + '零一二三四五六七八'[D.mod] + ' · ' + esc(D.name) + '</td><td class="n">0</td><td colspan="4" class="note">还没人交</td></tr>';
+    var avg = function (f) { return rs.reduce(function (a, y) { return a + f(y); }, 0) / n; }, wrong = {};
+    rs.forEach(function (y) { (y[5] || []).forEach(function (k) { if (!D.ev[k].k) wrong[k] = (wrong[k] || 0) + 1; }); });
+    var wk = Object.keys(wrong).sort(function (a, b) { return wrong[b] - wrong[a]; })[0];
+    return '<tr><td>模块' + '零一二三四五六七八'[D.mod] + ' · ' + esc(D.name) + '</td><td class="n">' + n + '</td><td class="n">' + pct(avg(function (y) { return y[2] / 3; })) + '</td><td class="n">' + pct(avg(function (y) { return y[3]; })) + '</td><td class="n">' + pct(avg(function (y) { return y[4]; })) + '</td><td>' + (wk !== undefined ? esc(D.ev[wk].h) + '（' + wrong[wk] + ' 人）' : '—') + '</td></tr>';
+  }).join('');
+  var detHTML = '<div class="card"><h2>案例侦探</h2><p class="note" style="margin-top:-6px">只算第一次结案。「最常误钉」是被当成关键证据的干扰线索，适合课上拿出来讨论：为什么它不是关键？</p><div class="tw"><table><thead><tr><th>案子</th><th>人数</th><th>关键证据</th><th>诊断对</th><th>药方对</th><th>最常误钉</th></tr></thead><tbody>' + dh + '</tbody></table></div></div>';
+  // 产品经理模拟
+  var firsts = ppl.map(function (x) { var ks = Object.keys(x.pm).sort(); return ks.length ? x.pm[ks[0]] : null; }).filter(Boolean), runs = ppl.reduce(function (a, x) { return a + Object.keys(x.pm).length; }, 0);
+  var pmHTML;
+  if (!firsts.length) pmHTML = '<div class="card"><h2>产品经理模拟</h2><div class="empty">还没有数据。</div></div>';
+  else {
+    var ends = [0, 0, 0, 0, 0], mm = [0, 0, 0, 0], dec = {};
+    firsts.forEach(function (y) { ends[y[1] < 0 ? 4 : y[1]]++; y[0].forEach(function (v, j) { mm[j] += v / firsts.length; }); });
+    ppl.forEach(function (x) { Object.keys(x.pm).forEach(function (t) { (x.pm[t][5] || []).forEach(function (pk) { var C = PM_CARDS.filter(function (c) { return c.id === pk[0]; })[0]; if (!C) return; var e = dec[pk[0]] = dec[pk[0]] || { C: C, g: 0, n: 0 }; e.n++; if (pk[1] === C.g) e.g++; }); }); });
+    var dl = Object.keys(dec).map(function (k) { return dec[k]; }).sort(function (a, b) { return a.g / a.n - b.g / b.n; });
+    pmHTML = '<div class="card"><h2>产品经理模拟</h2><p class="note" style="margin-top:-6px">' + firsts.length + ' 人玩过，共 ' + runs + ' 局。结局和指标只看每人第一局。</p>' +
+      '<div class="row" style="gap:14px;flex-wrap:wrap;margin:6px 0">' + ['没人用了', '信任崩塌', '用户被耗尽', '资金断了', '撑完一学期'].map(function (t, i) { return '<span><b>' + ends[i] + '</b> ' + t + '</span>'; }).join('') + '</div>' +
+      '<div class="note">第一局结束时平均：' + PM_KEYS.map(function (k, j) { return k + ' ' + Math.round(mm[j]); }).join(' · ') + '</div>' +
+      '<h3 style="margin:10px 0 4px;font-size:14px">最值得课上讨论的决定（选“符合理论”的比例最低）</h3>' +
+      dl.slice(0, 5).map(function (e) { return '<div class="q"><div class="t">' + esc(e.C.who) + '：' + esc(e.C.t) + '</div><div class="m">符合理论的选项「' + esc(e.C[e.C.g].l) + '」：' + pct(e.g / e.n) + '（' + e.n + ' 次）</div></div>'; }).join('') + '</div>';
+  }
+  // 学生自制卡牌
+  var cards = []; ppl.forEach(function (x) { Object.keys(x.wk).forEach(function (id) { cards.push({ who: x.n, k: x.wk[id] }); }); });
+  var cs = {}; cards.forEach(function (c) { cs[c.k.c] = (cs[c.k.c] || 0) + 1; });
+  var show = cards.filter(function (c) { return !STU.c || c.k.c === STU.c; }).sort(function (a, b) { return (b.k.t || 0) - (a.k.t || 0); });
+  var gr = function (r) { return r < 0.45 ? '偏弱' : r <= 1 ? '平衡' : r <= 1.15 ? '略强' : '超模'; };
+  var wkHTML = '<div class="card"><h2>学生自制卡牌（' + cards.length + ' 张）</h2><p class="note" style="margin-top:-6px">学生在「设计工作室 → 卡牌工坊」做的卡：效果、理论依据、真实证据、风险与护栏。这是结课方案「机制设计」的前期练习，可以挑几张课上点评。</p>' +
+    '<div class="row" style="margin:6px 0"><span class="note">按理论依据筛选：</span><select id="stuC"><option value="">全部</option>' + Object.keys(cs).map(function (c) { return '<option value="' + c + '"' + (c === STU.c ? ' selected' : '') + '>' + esc(CONCEPTS[c] ? CONCEPTS[c].name : c) + '（' + cs[c] + '）</option>'; }).join('') + '</select></div>' +
+    (show.length ? '<div class="tw"><table><thead><tr><th>学生</th><th>卡</th><th>依据 · 证据</th><th>为什么有效</th><th>风险与护栏</th><th>平衡</th></tr></thead><tbody>' + show.map(function (c) { var k = c.k; return '<tr><td>' + esc(c.who) + '</td><td><b>' + esc(k.n) + '</b><br><span class="note">' + esc((CATS[k.cat] || {}).name || '') + ' · 费用 ' + k.cost + '<br>' + esc(wkEffect(k)) + (k.rw ? '<br>外在奖励' : '') + '</span></td><td>' + esc(CONCEPTS[k.c] ? CONCEPTS[k.c].name : '') + '<br><span class="note">' + esc(CASES[k.cs] ? CASES[k.cs].name : k.cx || '') + ' · 面向' + esc(WK_PLAYER[k.pl] || '') + '</span></td><td style="white-space:normal;min-width:200px;max-width:280px">' + esc(k.why) + '</td><td style="white-space:normal;min-width:180px;max-width:260px">' + (k.rk && k.rk.length ? '<span class="note">' + k.rk.map(function (x) { return esc(WK_RISK[x]); }).join('；') + '</span><br>' : '<span class="note">自评无明显风险：</span>') + esc(k.fx) + '</td><td class="n">' + gr(k.r) + (k.tr ? '<br><span class="note">试玩 ' + k.tr + '</span>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">还没有学生交卡。</div>') + '</div>';
+  return '<div class="grid2">' + detHTML + pmHTML + '</div>' + wkHTML;
+}
+function bindStudio() { var a = document.getElementById('stuC'); if (a) a.onchange = function () { STU.c = a.value; render(); }; }
+function render() {
+  var out = document.getElementById('out');
+  if (!REPS.length) { out.innerHTML = '<div class="card empty">还没有数据。导入学生报告后，这里会显示全班的掌握情况。</div>'; return; }
+  var X = stats(), S = X.S, n = S.length;
+  var totAu = S.reduce(function (a, p) { return a + (p.aur || 0) * p.an; }, 0), totAn = S.reduce(function (a, p) { return a + p.an; }, 0);
+  var kp = [[n, '学生'], [REPS.length, '局数'], [pct(REPS.filter(function (r) { return r.w && !r.sg; }).length / Math.max(1, REPS.filter(function (r) { return !r.sg; }).length)), '完整通关率'], [pct(totAu / Math.max(1, totAn)), '审查题正确率（半对算 0.5）'],
+    [(S.reduce(function (a, p) { return a + p.dk; }, 0) / n).toFixed(1), '人均暗黑牌'], [(S.reduce(function (a, p) { return a + p.gh; }, 0) / n).toFixed(1), '人均触发古德哈特']];
+  var modRows = Object.keys(X.M).sort().map(function (m) { return { l: MODN[m] || ('模块' + m), v: X.M[m][0] / X.M[m][1], max: 1, tip: X.M[m][1] + ' 次作答' }; });
+  var evRows = Object.keys(X.E).map(function (k) { var e = EVENTS.filter(function (x) { return x.id === k; })[0]; return { l: e ? e.who + '：' + e[EVENT_GOOD[k]].l : k, v: X.E[k][0] / X.E[k][1], max: 1, tip: X.E[k][1] + ' 次抉择' }; }).sort(function (a, b) { return a.v - b.v; });
+  var qs = Object.keys(X.Q).map(function (i) { var q = X.Q[i], t = q[0] + q[1] + q[2]; return { i: +i, r: (q[2] + q[1] * 0.5) / t, q: q, t: t }; }).sort(function (a, b) { return a.r - b.r; });
+  var teams = Object.keys(X.T).map(function (k) { var t = X.T[k]; return { l: k + '（' + Object.keys(t.mem).length + ' 人）', v: t.dm, tip: '审查正确率 ' + pct(t.au[0] / Math.max(1, t.au[1])) + '，通关 ' + t.w + ' / ' + t.runs + ' 局', au: t.au[0] / Math.max(1, t.au[1]) }; }).sort(function (a, b) { return b.v - a.v; });
+  var rules = Object.keys(X.R).map(function (k) { return { l: RULES[k] ? RULES[k].name : k, v: X.R[k] / REPS.length, max: 1 }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 10);
+  var withCm = S.filter(function (p) { return p.cm; });
+  var conRows = Object.keys(CONCEPTS).map(function (k) { var C = CONCEPTS[k], sum = 0, ms = 0; withCm.forEach(function (p) { var l = cLevel(p.cm[k]); sum += l; if (l === 3) ms++; }); return { l: C.name + '（模块' + '零一二三四五六七八'[C.mod] + '）', v: withCm.length ? sum / (withCm.length * 3) : 0, max: 1, tip: '已掌握 ' + ms + ' / ' + withCm.length + ' 人' }; }).sort(function (a, b) { return a.v - b.v; });
+  var campRows = CAMP.map(function (L, i) { var cl = 0, st = 0; withCm.forEach(function (p) { var v = (p.cg || {})[L.id] || 0; if (v) cl++; st += v; }); return { l: (i ? '第 ' + i + ' 关 ' : '入职 ') + L.name, v: withCm.length ? cl / withCm.length : 0, max: 1, tip: '平均 ' + (withCm.length ? (st / withCm.length).toFixed(1) : 0) + ' 星' }; });
+  var crs = Object.keys(X.CR).map(function (id) { var q = CRISIS.filter(function (x) { return x.id === id; })[0]; return { q: q, r: X.CR[id][0] / X.CR[id][1], t: X.CR[id][1] }; }).filter(function (o) { return o.q; }).sort(function (a, b) { return a.r - b.r; });
+  var GN = ['关闭', '固定解锁', '抽卡'], grp = [0, 1, 2].map(function (m) {
+    var P = S.filter(function (p) { return (p.gm || 0) === m; }), n = P.length || 1, avg = function (f) { return P.reduce(function (a, p) { return a + (f(p) || 0); }, 0) / n; };
+    var cr = [0, 0]; P.forEach(function (p) { Object.keys(p.wrongCr || {}); }); REPS.forEach(function (r) { if ((r.gm || 0) === m) (r.cr || []).forEach(function (x) { cr[1]++; cr[0] += x[1]; }); });
+    return { m: m, n: P.length, stars: avg(function (p) { return p.stars; }), mast: avg(function (p) { return p.mast; }), rep: avg(function (p) { return p.nrep; }), gk: avg(function (p) { return p.gk; }), gp: avg(function (p) { return p.gp; }), cr: cr[1] ? cr[0] / cr[1] : null };
+  });
+  var gxHTML = grp.some(function (g) { return g.m && g.n; }) ? '<div class="card"><h2>对照实验：三组对比</h2><div class="tw"><table><thead><tr><th>组别</th><th>人数</th><th>人均进修星</th><th>人均概念掌握</th><th>人均交报告次数</th><th>人均学习得券</th><th>人均补给次数</th><th>案例危机正确率</th></tr></thead><tbody>' +
+    grp.map(function (g) { return '<tr><td>' + GN[g.m] + '</td><td class="n">' + g.n + '</td><td class="n">' + (g.n ? g.stars.toFixed(1) : '—') + '</td><td class="n">' + (g.n ? pct(g.mast) : '—') + '</td><td class="n">' + (g.n ? g.rep.toFixed(1) : '—') + '</td><td class="n">' + (g.n && g.m ? g.gk.toFixed(1) : '—') + '</td><td class="n">' + (g.n && g.m ? g.gp.toFixed(1) : '—') + '</td><td class="n">' + pct(g.cr) + '</td></tr>'; }).join('') +
+    '</tbody></table></div><p class="note">“学习得券”只来自新得星、首次答对案例危机、概念首次掌握、自由冒险通关，可以当作学习投入的指标；“交报告次数”近似玩的局数。组间差异只是描述统计，人数少时不要下结论，最好配合随机分班和前测。</p></div>' : '';
+  var BSN = [['crowdout', '挤出效应（奖励叠太多，动机被挤掉）', 1], ['withdraw', '撤掉奖励后动机回落', 1], ['numb', '奖励刺激太密，用户无感', 1], ['fatigue', '同一张牌反复打，新鲜感衰退', 1], ['gaming', '只刷参与，被钻空子', 1], ['outrage', '用暗黑牌，被舆情反噬', 1], ['mismatch', '机制用错了人（不对路）', 1], ['match', '机制对路（因人设计）', 0], ['reveal', '先调研、看清了用户', 0], ['moved', '凑齐三种需要，真正打动用户', 0]];
+  var BSI = { crowdout: 0, withdraw: 1, numb: 2, fatigue: 3, gaming: 4, outrage: 5, moved: 6, match: 7, mismatch: 8, reveal: 9 };
+  var bsR = REPS.filter(function (r) { return r.bs; });
+  var bsRows = function (bad) { return BSN.filter(function (x) { return x[2] === bad; }).map(function (x) { var i = BSI[x[0]], t = bsR.reduce(function (a, r) { return a + (r.bs[i] || 0); }, 0), hit = bsR.filter(function (r) { return r.bs[i] > 0; }).length; return { l: x[1], v: t / Math.max(1, bsR.length), tip: hit + ' / ' + bsR.length + ' 局出现过' }; }).sort(function (a, b) { return b.v - a.v; }); };
+  var bsHTML = bsR.length ? '<div class="grid2"><div class="card"><h2>踩坑统计：每局平均次数</h2>' + bars(bsRows(1), function (v) { return v.toFixed(1); }) + '<p class="note">越靠上，越说明全班还没把这条理论用到决策里，适合下节课点评。悬停看多少局出现过。</p></div>' +
+    '<div class="card"><h2>用对理论：每局平均次数</h2>' + bars(bsRows(0), function (v) { return v.toFixed(1); }) + '<p class="note">“先调研”和“对路”多，说明学生开始先看用户再选机制。</p></div></div>' : '';
+  var learnHTML = gxHTML + bsHTML + '<div class="grid2"><div class="card"><h2>核心概念掌握（全班平均）</h2>' + (withCm.length ? bars(conRows, pct) : '<div class="empty">学生更新到新版后才会有这项数据</div>') + '<p class="note">「已了解」1 分、「练习中」2 分、「已掌握」3 分，按满分折算。从低到高排列，最上面最需要讲。</p></div>' +
+    '<div class="card"><h2>进修之路通关率</h2>' + (withCm.length ? bars(campRows, pct) : '<div class="empty">暂无</div>') + '<p class="note">悬停看平均星数。</p></div></div>' +
+    '<div class="card"><h2>首领案例危机：最容易答错</h2>' + (crs.length ? crs.slice(0, 8).map(function (o) { var C = CASES[o.q.cs]; return '<div class="q"><div class="t">' + esc(o.q.t) + '</div><div class="m">正确率 ' + pct(o.r) + ' · ' + o.t + ' 次作答 · 正确答案：' + esc(o.q.o[o.q.a]) + (C ? ' · 案例：' + esc(C.name) : '') + '</div></div>'; }).join('') : '<div class="empty">暂无</div>') + '</div>';
+  var cols = [['n', '姓名'], ['s', '学号'], ['c', '班级'], ['t', '队伍'], ['gm', '实验组'], ['stars', '进修星'], ['mast', '概念掌握'], ['runs', '局数'], ['act', '最远幕'], ['wins', '通关'], ['aur', '审查正确率'], ['an', '答题数'], ['evr', '两难好选择'], ['dk', '暗黑牌'], ['tr', '三需要'], ['gh', '古德哈特'], ['last', '最近']];
+  S.sort(function (a, b) { var x = a[SORT.k], y = b[SORT.k]; if (x == null) x = -1; if (y == null) y = -1; return (x > y ? 1 : x < y ? -1 : 0) * SORT.d; });
+  var flag = function (p) { var f = []; if (p.aur != null && p.aur < 0.5 && p.an >= 3) f.push('<span class="tag bad">审查偏弱</span>'); if (p.dk >= 6) f.push('<span class="tag warn">常用暗黑牌</span>'); return f.join(''); };
+  out.innerHTML = '<div class="kpis">' + kp.map(function (k) { return '<div class="kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>'; }).join('') + '</div>' + learnHTML +
+    '<div class="grid2"><div class="card"><h2>各模块掌握度（审查题正确率）</h2>' + bars(modRows, pct) + '<p class="note">只统计第三幕审查委员会的案例题。悬停看作答次数。</p></div>' +
+    '<div class="card"><h2>两难抉择：选了课程推荐做法的比例</h2>' + bars(evRows, pct) + '<p class="note">从低到高排列，最上面的是全班最容易选错的情境。</p></div></div>' +
+    '<div class="card"><h2>最难的审查题</h2>' + (qs.length ? qs.slice(0, 8).map(function (o) { var a = AUDIT[o.i]; return '<div class="q"><div class="t">' + esc(a.t) + '</div><div class="m"><span class="tag ' + (o.r < 0.5 ? 'bad' : o.r < 0.75 ? 'warn' : 'good') + '">正确率 ' + pct(o.r) + '</span><span class="tag">' + (MODN[a.mod] || '') + '</span><span class="tag">正确答案：' + (a.ans === 'pass' ? '通过' : '打回') + '</span>' + o.t + ' 次作答（对 ' + o.q[2] + '，半对 ' + o.q[1] + '，错 ' + o.q[0] + '）</div><div class="m">讲解：' + esc(a.ex) + '</div></div>'; }).join('') : '<div class="empty">还没有人打到第三幕的审查委员会。</div>') + '</div>' +
+    '<div class="grid2"><div class="card"><h2>小组讨伐：全队总伤害</h2>' + (teams.length ? bars(teams, function (v) { return v >= 10000 ? (v / 10000).toFixed(1) + '万' : v; }) : '<div class="empty">没有队伍码数据。让学生在「课堂模式」里填同一个队伍码。</div>') + '<p class="note">悬停看全队审查正确率和通关局数。</p></div>' +
+    '<div class="card"><h2>最常触发的知识点（每局触发比例）</h2>' + bars(rules, pct) + '</div></div>' +
+    classHTML() + studioHTML() + hiddenHTML(S) + dailyHTML() +
+    '<div class="card"><h2>学生明细</h2><p class="note" style="margin-top:-6px">点表头排序，点一行看这名学生错过的题。</p><div class="tw"><table><thead><tr>' + cols.map(function (c) { return '<th data-k="' + c[0] + '">' + c[1] + (SORT.k === c[0] ? (SORT.d > 0 ? ' ↑' : ' ↓') : '') + '</th>'; }).join('') + '<th>提醒</th><th>反思镜</th></tr></thead><tbody>' +
+    S.map(function (p) { return '<tr data-id="' + esc(p.s || p.n) + '" class="' + (SEL === (p.s || p.n) ? 'sel' : '') + '"><td>' + esc(p.n) + '</td><td>' + esc(p.s) + '</td><td>' + esc(p.c) + '</td><td>' + esc(p.t) + '</td><td>' + GN[p.gm || 0] + '</td><td class="n">' + p.stars + '</td><td class="n">' + pct(p.mast) + '</td><td class="n">' + p.runs + '</td><td class="n">' + p.act + '</td><td class="n">' + p.wins + '</td><td class="n">' + pct(p.aur) + '</td><td class="n">' + p.an + '</td><td class="n">' + pct(p.evr) + '</td><td class="n">' + p.dk + '</td><td class="n">' + p.tr + '</td><td class="n">' + p.gh + '</td><td>' + esc(p.last.replace('T', ' ')) + '</td><td>' + flag(p) + '</td><td>' + Object.keys(p.mi).map(function (k) { return { learn: '更想学', play: '只想玩', both: '都有' }[k]; }).join('、') + '</td></tr>'; }).join('') + '</tbody></table></div><div id="det"></div></div>';
+  bindClass(); bindStudio();
+  Array.prototype.forEach.call(out.querySelectorAll('th[data-k]'), function (th) { th.onclick = function () { var k = th.dataset.k; SORT = { k: k, d: SORT.k === k ? -SORT.d : -1 }; render(); }; });
+  Array.prototype.forEach.call(out.querySelectorAll('tbody tr'), function (tr) { tr.onclick = function () { SEL = tr.dataset.id; render(); }; });
+  if (SEL) { var p = S.filter(function (x) { return (x.s || x.n) === SEL; })[0]; if (p) document.getElementById('det').innerHTML = '<h2 style="margin-top:14px">' + esc(p.n) + ' 错过或半对的审查题</h2>' + (Object.keys(p.wrong).length ? Object.keys(p.wrong).map(function (i) { var a = AUDIT[i]; return '<div class="q"><div class="t">' + esc(a.t) + '</div><div class="m"><span class="tag">' + (MODN[a.mod] || '') + '</span>正确答案：' + (a.ans === 'pass' ? '通过' : '打回') + '。' + esc(a.ex) + '</div></div>'; }).join('') : '<div class="note">没有错题，或还没打到审查委员会。</div>'); }
+}
+function csv() {
+  if (!REPS.length) return;
+  var S = stats().S; hiddenCalc(S); var head = ['姓名', '学号', '班级', '队伍', '实验组', '实验码', '学习得券', '补给次数', '收藏数', '进修星', '概念掌握', '局数', '最远幕', '通关', '审查正确率', '答题数', '两难好选择率', '暗黑牌', '三需要', '古德哈特', '总伤害', '金印数', '前期加分', '中期加分', '后期加分', '隐藏奖励加分', '编号码', '复盘次数', '报告校验'];
+  var rows = S.map(function (p) { return [p.n, p.s, p.c, p.t, ['关闭', '固定解锁', '抽卡'][p.gm || 0], p.gq || '', p.gk || 0, p.gp || 0, p.go || 0, p.stars, p.mast == null ? '' : p.mast.toFixed(2), p.runs, p.act, p.wins, p.aur == null ? '' : p.aur.toFixed(2), p.an, p.evr == null ? '' : p.evr.toFixed(2), p.dk, p.tr, p.gh, p.dm, p.nseal || 0, (p.hp || [])[0] || 0, (p.hp || [])[1] || 0, (p.hp || [])[2] || 0, p.hpt || 0, (p.codes || []).map(function (x) { return x.H.name + ':' + x.code; }).join(' '), p.rv || 0, p.bad ? '被改过' : '正常']; });
+  var txt = '﻿' + [head].concat(rows).map(function (r) { return r.map(function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n');
+  var fallback = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })); a.download = '激励局学情.csv'; document.body.appendChild(a); a.click(); a.remove(); };
+  if (window.claude && claude.use) claude.use('downloads').then(function (dl) { if (dl) dl.save({ filename: '激励局学情.csv', data: txt }).catch(function () {}); else fallback(); }, fallback); else fallback();
+}
+function demo() {
+  var rng = (function (s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })(42);
+  var fam = '王李张刘陈杨黄赵吴周', giv = ['子涵', '浩然', '欣怡', '雨桐', '宇轩', '思远', '一诺', '梓萱', '俊杰', '佳怡', '明轩', '诗涵'];
+  var list = [];
+  for (var i = 0; i < 24; i++) {
+    var skill = 0.35 + rng() * 0.55, nm = '示例' + fam[i % 10] + giv[i % 12], runs = 1 + Math.floor(rng() * 3);
+    for (var j = 0; j < runs; j++) {
+      var act = rng() < skill ? 3 : rng() < 0.6 ? 2 : 1, au = [];
+      if (act === 3) for (var q = 0; q < 3 + Math.floor(rng() * 4); q++) { var qi = Math.floor(rng() * AUDIT.length), x = rng(); au.push([qi, x < skill * (AUDIT[qi].ans === 'pass' ? 0.8 : 1) ? 2 : x < skill + 0.15 ? 1 : 0]); }
+      var ev = EVENTS.slice().sort(function () { return rng() - 0.5; }).slice(0, 3).map(function (e) { return [e.id, rng() < skill ? EVENT_GOOD[e.id] : (EVENT_GOOD[e.id] === 'a' ? 'b' : 'a')]; });
+      list.push({ v: 1, n: nm, s: '2026' + String(1001 + i), c: '示例班', t: '第' + (1 + i % 6) + '组', sd: 'WTU2026', ch: 'skinner', pt: 'fire', d: '2026-11-1' + (1 + j) + 'T10:' + (10 + i), w: act === 3 && rng() < skill ? 1 : 0, q: 0, sg: 0, a: act, lv: 2 + act * 2, k: act * 4, dm: Math.round(act * (1500 + rng() * 2500)), tr: Math.floor(rng() * 8 * skill), gh: Math.floor(rng() * 5 * (1 - skill)), dk: Math.floor(rng() * 10 * (1 - skill)), au: au, ev: ev, cp: {}, bl: [], rh: { trio: 1, goodhart: rng() < 0.5 ? 1 : 0, overjust: 1, novelty: rng() < 0.7 ? 1 : 0 }, mi: ['learn', 'play', 'both'][Math.floor(rng() * 3)] });
+    }
+  }
+  var SK = {};
+  list.forEach(function (r) {
+    var sk = SK[r.s] = SK[r.s] || 0.3 + rng() * 0.65, cm = {}, cg = {}, reach = Math.min(CAMP.length, Math.floor(sk * 12));
+    CAMP.forEach(function (L, i) { if (i < reach) { cg[L.id] = 1 + (rng() < sk ? 1 : 0) + (rng() < sk ? 1 : 0); L.concepts.forEach(function (c) { var x = cm[c] = cm[c] || [0, 0, 0]; x[0]++; if (rng() < sk) x[1]++; else x[2]++; if (rng() < sk - 0.2) x[1]++; }); } });
+    var gi = parseInt(r.s.slice(-2), 10) % 3; r.gm = gi; r.gq = gi ? 'DEMO' : ''; r.gk = gi ? Math.round(reach * 2 * sk + 3) : 0; r.gp = gi ? Math.max(0, r.gk - Math.floor(rng() * 3)) : 0; r.go = r.gp;
+    var lo = 1 - sk; r.bs = [lo * 4, lo * 3, lo * 1.5, lo * 3, lo * 2, lo * 1.2, sk * 0.9, sk * 4, lo * 5, sk * 1.1].map(function (v) { return Math.max(0, Math.round(v * (0.5 + rng()))); });
+    var base = Date.UTC(2026, 10, 3), slx = SK[r.s + 'sl'] = SK[r.s + 'sl'] || CAMP.filter(function (L) { return !L.tut && cg[L.id] === 3 && rng() < sk - 0.1; }).map(function (L, k) { return [L.id, base + (parseInt(L.id.slice(1), 10) * 3 + rng() * 4) * 864e5]; });
+    r.sl = slx; r.mdl = HIDDEN.filter(function (H) { return H.levels.every(function (l) { return slx.some(function (x) { return x[0] === l; }); }); }).map(function (H) { var t = Math.max.apply(null, slx.filter(function (x) { return H.levels.indexOf(x[0]) >= 0; }).map(function (x) { return x[1]; })); return [H.id, t, 0, 0]; });
+    r.pq = {}; CAMP.forEach(function (L, i) { if (i && i < reach) r.pq[L.id] = [Math.min(3, Math.round(sk * 3 + rng() - 0.3)), 3, rng() < sk ? 2 : 1]; }); r.ty = {}; r.rv = Math.floor((1 - sk) * 4 * rng());
+    r.cm = cm; r.cg = cg; r.cr = CRISIS.filter(function () { return rng() < 0.3; }).map(function (q) { return [q.id, rng() < sk * (q.id === 'g3' || q.id === 'a4' ? 0.6 : 1) ? 1 : 0]; });
+  });
+  var dq = Object.keys(QP), SUGS = [[1, '第 4 关有点难，打了三次'], [0, '备战研读找线索很有意思'], [4, '希望能和同学一起打'], [2, '有张牌的说明看不懂'], [4, '想要更多小游戏'], [3, '手机上卡牌有点小']];
+  var firstOf = {}; list.forEach(function (r) { if (!firstOf[r.s]) firstOf[r.s] = r; });
+  Object.keys(firstOf).forEach(function (sid, i) { var r = firstOf[sid], sk = SK[sid] || 0.5; r.dcs = []; for (var k = 0; k < 5; k++) { if (rng() > 0.75) continue; var dk = '2026-11-' + (17 + k), q = QP[dq[(k * 7 + 3) % dq.length]], ok = rng() < sk; r.dcs.push([dk, q.id, ok ? q.a : (q.a + 1 + Math.floor(rng() * 2)) % 3, ok ? 1 : 0]); }
+    r.fg = { n: 4 + Math.floor(sk * 10), rv: Math.floor(sk * 12 * rng()), lv: Math.floor(sk * 15) }; if (i % 4 === 0) r.fb = [[Date.UTC(2026, 10, 18 + (i % 3)), SUGS[(i / 4) % SUGS.length][0], SUGS[(i / 4) % SUGS.length][1]]]; });
+  Object.keys(firstOf).forEach(function (sid, i) { var r = firstOf[sid], sk = SK[sid] || 0.5;
+    var ans = SQUAD[0].qs.map(function (q) { return rng() < sk + 0.15 ? q.a : (q.a + 1) % 3; }); r.sq = [[0, i % 3, '第' + (1 + Math.floor(i / 3)) + '队', ans.filter(function (x, k) { return x === SQUAD[0].qs[k].a; }).length, ans, Date.UTC(2026, 10, 20)]];
+    if (rng() < 0.8) r.rd = [[0, Math.round(350 + sk * 500 + rng() * 200), Math.floor(rng() * 3), Date.UTC(2026, 10, 20), 0]]; });
+  var WKD = [['意外点赞', 'need', 1, 6, 1, 0, 0, 0, 'comp', 0, 'c_ie', 'lepper', '事先不告诉，做得好时才出现，不会让人觉得是为了奖励才做。', [3], '每周最多两次，不能兑换任何东西。'],
+    ['楼栋进度条', 'elem', 1, 8, 0, 0, 0, 0, '', 0, 'c_goalgrad', 'carwash', '把全楼的分类进度做成进度条，快满时大家更愿意参与。', [1], '只显示集体进度，不公开个人。'],
+    ['学伴小队', 'need', 2, 6, 1, 0, 2, 0, 'rel', 0, 'c_sdt', 'foldit', '三人一队互相提醒，联结感让人更愿意坚持。', [1], '自由组队，落单的同学系统帮忙配对。'],
+    ['打卡奶茶券', 'elem', 1, 12, 0, 0, 0, 0, '', 1, 'c_pbl', 'stackov', '有奖励大家就会来打卡，短期参与会明显上升。', [0, 3], '只送一个月，之后换成意外奖励。'],
+    ['A/B 小实验', 'evid', 1, 0, 0, 8, 0, 1, '', 0, 'c_evidence', 'opower', '上线前随机分组测试，确认真的有效再推广。', [], '只比较页面版本，不收集个人敏感数据。']];
+  Object.keys(firstOf).forEach(function (sid, i) { var r = firstOf[sid], sk = SK[sid] || 0.5;
+    r.det = DETECT.slice(0, 4).filter(function () { return rng() < 0.75; }).map(function (D) { var pins = D.ev.map(function (e, k) { return k; }).sort(function () { return rng() - 0.5; }).slice(0, 3); if (rng() < sk) pins = D.ev.map(function (e, k) { return e.k ? k : -1; }).filter(function (k) { return k >= 0; }); var h = pins.filter(function (k) { return D.ev[k].k; }).length, dd = rng() < sk + 0.2 ? 1 : 0, ff = rng() < sk ? 1 : 0; return [D.id, h + dd * 2 + ff, h, dd, ff, pins, 5, Date.UTC(2026, 10, 21)]; });
+    if (rng() < 0.85) { var m = [50, 50, 50, 50], pk = [], g = 0, end = -1, n = 0; PM_CARDS.slice().sort(function () { return rng() - 0.5; }).slice(0, 10).forEach(function (C) { if (end >= 0) return; var key = rng() < sk + 0.1 ? C.g : (C.g === 'A' ? 'B' : 'A'); if (key === C.g) g++; pk.push([C.id, key]); n++; m = m.map(function (v, j) { return Math.max(0, Math.min(100, v + C[key].fx[j])); }); var z = m.indexOf(0); if (z >= 0) end = z; }); r.pm = [[m, end, n, g, 40, pk, Date.UTC(2026, 10, 21) + i]]; }
+    if (rng() < 0.6) { var w = WKD[i % WKD.length]; r.wk = [{ id: 1, n: w[0], cat: w[1], cost: w[2], ch: w[3], mo: w[4], ev: w[5], heal: w[6], draw: w[7], tag: w[8], rw: w[9], c: w[10], cs: w[11], cx: '', why: w[12], pl: i % 6, sc: 2, rk: w[13], fx: w[14], r: Math.round(wkRatio({ cost: w[2], ch: w[3], mo: w[4], ev: w[5], heal: w[6], draw: w[7], tag: w[8], rw: w[9] }) * 100) / 100, t: Date.UTC(2026, 10, 21) + i, tr: Math.floor(rng() * 3) }]; } });
+  list.forEach(function (r) { r.ck = repCheck(r); });
+  if (list[3]) list[3].ck = 'x';
+  return list;
+}
+var drop = document.getElementById('drop');
+['dragenter', 'dragover'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add('on'); }); });
+['dragleave', 'drop'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.remove('on'); }); });
+drop.addEventListener('drop', function (ev) { readFiles(ev.dataTransfer.files); });
+document.getElementById('file').onchange = function (e) { readFiles(e.target.files); e.target.value = ''; };
+document.getElementById('bImport').onclick = function () { var all = [], bad = 0; document.getElementById('codes').value.split(/\n+/).forEach(function (l) { try { var o = decode(l); if (o) all.push(o); } catch (e) { bad++; } }); msg(add(all), bad); document.getElementById('codes').value = ''; };
+document.getElementById('bDemo').onclick = function () { msg(add(demo()), 0); };
+document.getElementById('bClear').onclick = function () { REPS = []; SEL = null; try { localStorage.removeItem('jlj_dash'); } catch (e) {} render(); msg(0, 0); };
+document.getElementById('bCsv').onclick = csv;
+var GXA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function gxMake(mode) { for (;;) { var i = [0, 1, 2].map(function () { return Math.floor(Math.random() * 32); }); if ((i[0] + i[1] + i[2]) % 3 !== mode) continue; return GXA[i[0]] + GXA[i[1]] + GXA[i[2]] + GXA[(i[0] * 7 + i[1] * 13 + i[2] * 17 + 5) % 32]; } }
+function gxShow() {
+  var D = [['关闭（对照组）', '没有补给站，和现在的游戏一样。'], ['固定解锁', '学习得券，按固定顺序换奖励，每次都知道下一件是什么。'], ['抽卡', '学习得券，随机抽奖励；概率公开、10 次保底、每天最多 5 次、重复转碎片。']];
+  document.getElementById('gxc').innerHTML = D.map(function (d, m) { var c = gxMake(m); return '<div><span>' + d[0] + '</span><b>' + c + '</b><span>' + d[1] + '</span><br><button data-cp="' + c + '">复制</button></div>'; }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cp]'), function (b) { b.onclick = function () { var t = b.dataset.cp; try { navigator.clipboard.writeText(t).then(function () { b.textContent = '已复制'; }, function () { b.textContent = t; }); } catch (e) { b.textContent = t; } }; });
+}
+document.getElementById('bGx').onclick = gxShow; gxShow();
+try { REPS = JSON.parse(localStorage.getItem('jlj_dash') || '[]'); } catch (e) { REPS = []; }
+render();
+// ---------- 在线班级：学生加入班级后报告自动上传，这里定时拉取 ----------
+var DASH_LANG = 'zh';
+var ON = { api: /^https?:$/.test(location.protocol) ? '/api/jiliju/' : '', ok: null, list: [], st: {}, busy: 0, del: '' };
+function onSave() { try { localStorage.setItem('jlj_cls', JSON.stringify(ON.list)); } catch (e) {} }
+function onLoad() { try { ON.list = JSON.parse(localStorage.getItem('jlj_cls') || '[]') || []; } catch (e) { ON.list = []; } }
+function onBase() { return location.origin + location.pathname.replace(/[^\/]*$/, ''); }
+function onStudentLink(c) { return onBase() + (c.lang === 'en' ? 'en.html' : '') + '?c=' + c.code; }
+function onTeacherLink(c) { return location.origin + location.pathname + '#c=' + c.code + '&k=' + c.key; }
+function onJson(r) { return r.json().then(function (j) { j.status = r.status; return j; }, function () { return { status: r.status, error: 'bad' }; }); }
+function onProbe(cb) {
+  if (!ON.api) { ON.ok = false; return cb(); }
+  fetch(ON.api + 'class?c=PROBE0', { cache: 'no-store' }).then(onJson).then(function (j) {
+    ON.ok = j.status === 404 && j.error ? true : j.status === 503 ? 'off' : false; cb();
+  }, function () { ON.ok = false; cb(); });
+}
+function onPull(c, cb) {
+  fetch(ON.api + 'reports?c=' + c.code + '&after=' + (c.last || 0), { cache: 'no-store', headers: { Authorization: 'Bearer ' + c.key } }).then(onJson).then(function (j) {
+    if (j.status !== 200) { c.bad = j.status === 403; ON.st[c.code] = j.status === 403 ? '班级码或密钥不对，或班级已删除' : '同步失败（' + j.status + '）'; return cb(0); }
+    c.bad = false; c.name = j.name; c.lang = j.lang; c.last = j.last;
+    var n = j.reports.length ? add(j.reports) : 0;
+    c.n = (c.n || 0) + j.reports.length; onSave();
+    ON.st[c.code] = new Date().toTimeString().slice(0, 5) + ' 已同步' + (n ? '，新增 ' + n + ' 份' : '');
+    if (j.more) return onPull(c, function (m) { cb(n + m); });
+    cb(n);
+  }, function () { ON.st[c.code] = '连不上网站，稍后自动重试'; cb(0); });
+}
+function onSyncAll() {
+  if (ON.ok !== true || ON.busy || !ON.list.length) return;
+  ON.busy = ON.list.length; var tot = 0;
+  ON.list.slice().forEach(function (c) { onPull(c, function (n) { tot += n; if (--ON.busy === 0) { onShow(); if (tot) msg(tot, 0); } }); });
+}
+function onCopy(b, t) { try { navigator.clipboard.writeText(t).then(function () { b.textContent = '已复制'; }, function () { prompt('', t); }); } catch (e) { b.textContent = t; } }
+function onShow(fresh) {
+  var el = document.getElementById('online'); if (!el) return;
+  if (ON.ok === null) { el.innerHTML = '<h2>在线班级</h2><p class="note">正在检查在线同步…</p>'; return; }
+  if (ON.ok !== true) {
+    el.innerHTML = '<h2>在线班级</h2><p class="note" style="margin:0">' + (ON.ok === 'off' ? '网站的在线同步还没开通，现在可以照常导入学生交来的报告。' : '在线同步需要从游戏网站上打开这个看板（游戏地址后面加 teacher.html）。现在这个离线版可以照常导入学生交来的报告。') + '</p>';
+    return;
+  }
+  var h = '<h2>在线班级</h2><p class="note" style="margin-top:-6px">新建班级后，把「学生链接」或 6 位班级码发给学生。学生加入后，每局学习报告自动上传，这里每分钟自动刷新。教师密钥只保存在这个浏览器里，换电脑时用「教师链接」打开。</p>';
+  if (fresh) h += '<div class="card" style="margin:10px 0;border-color:var(--good)"><b>「' + esc(fresh.name) + '」已建好</b><div class="row" style="margin-top:6px">班级码<span class="bigcode">' + fresh.code + '</span>教师密钥<span class="bigcode" style="font-size:14px;letter-spacing:1px">' + fresh.key + '</span></div><p class="note">请把「教师链接」存到收藏夹或备忘录。密钥丢了就看不到这个班的数据。</p></div>';
+  h += ON.list.length ? '<div class="tw"><table style="min-width:640px"><thead><tr><th>班级</th><th>班级码</th><th class="n">报告</th><th>状态</th><th></th></tr></thead><tbody>' + ON.list.map(function (c, i) {
+    return '<tr style="cursor:default"><td>' + esc(c.name) + (c.lang === 'en' ? ' <span class="tag">EN</span>' : '') + '</td><td style="font-family:ui-monospace,Menlo,monospace;letter-spacing:2px"><b>' + c.code + '</b></td><td class="n">' + (c.n || 0) + '</td><td class="note">' + esc(ON.st[c.code] || '') + '</td><td><button data-ol="s' + i + '">学生链接</button> <button data-ol="t' + i + '">教师链接</button> <button data-ol="x' + i + '">' + (ON.del === c.code ? '再点一次删除全部数据' : '删除班级') + '</button></td></tr>';
+  }).join('') + '</tbody></table></div>' : '<div class="empty" style="padding:12px">还没有在线班级。</div>';
+  h += '<div class="row" style="margin-top:10px"><input id="olName" maxlength="40" placeholder="班级名称，例如 2026 秋 · 1 班" style="flex:1;min-width:180px;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)"><select id="olLang"><option value="zh">学生玩中文版</option><option value="en"' + (DASH_LANG === 'en' ? ' selected' : '') + '>学生玩英文版</option></select><button class="pri" id="olNew">新建班级</button><button id="olSync">立即同步</button><button id="olAdd">连接已有班级</button></div>';
+  el.innerHTML = h;
+  document.getElementById('olNew').onclick = function () {
+    var name = document.getElementById('olName').value.trim(); if (!name) { document.getElementById('olName').focus(); return; }
+    fetch(ON.api + 'class', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, lang: document.getElementById('olLang').value }) }).then(onJson).then(function (j) {
+      if (j.status !== 201) { alertNote(j.status === 429 ? '今天新建的班级太多了，明天再试' : '新建失败（' + j.status + '）'); return; }
+      var c = { code: j.code, key: j.key, name: j.name, lang: j.lang, last: 0, n: 0 }; ON.list.push(c); onSave(); onShow(c);
+    }, function () { alertNote('连不上网站，稍后再试'); });
+  };
+  document.getElementById('olSync').onclick = onSyncAll;
+  document.getElementById('olAdd').onclick = function () {
+    var code = (prompt('班级码（6 位）') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 6) return;
+    var key = (prompt('教师密钥') || '').replace(/[^A-Za-z0-9]/g, ''); if (!key) return;
+    onConnect(code, key);
+  };
+  Array.prototype.forEach.call(el.querySelectorAll('[data-ol]'), function (b) {
+    var k = b.dataset.ol[0], c = ON.list[+b.dataset.ol.slice(1)];
+    b.onclick = function () {
+      if (k === 's') onCopy(b, onStudentLink(c));
+      else if (k === 't') onCopy(b, onTeacherLink(c));
+      else if (ON.del !== c.code) { ON.del = c.code; onShow(); }
+      else fetch(ON.api + 'class?c=' + c.code, { method: 'DELETE', headers: { Authorization: 'Bearer ' + c.key } }).then(onJson).then(function (j) {
+        if (j.status === 200 || j.status === 403) { ON.list = ON.list.filter(function (x) { return x !== c; }); ON.del = ''; onSave(); onShow(); alertNote('已删除「' + c.name + '」在网站上的全部数据。已导入本看板的报告仍在，可用「清空」删除。'); }
+        else alertNote('删除失败（' + j.status + '）');
+      });
+    };
+  });
+}
+function alertNote(t) { document.getElementById('cnt').textContent = t; }
+function onConnect(code, key) {
+  var c = ON.list.filter(function (x) { return x.code === code; })[0];
+  if (c) c.key = key; else { c = { code: code, key: key, name: code, last: 0, n: 0 }; ON.list.push(c); }
+  onSave(); onPull(c, function (n) { if (c.bad && !c.n) { ON.list = ON.list.filter(function (x) { return x !== c; }); onSave(); alertNote(ON.st[c.code]); } onShow(); if (n) msg(n, 0); });
+}
+onLoad();
+(function () {
+  var m = /[#&]c=([A-Za-z0-9]{6})&k=([A-Za-z0-9]{16,64})/.exec(location.hash);
+  if (m) try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  onShow();
+  onProbe(function () { onShow(); if (ON.ok !== true) return; if (m) onConnect(m[1].toUpperCase(), m[2]); else onSyncAll(); });
+  setInterval(function () { if (!document.hidden) onSyncAll(); }, 60000);
+})();
+</script>
+</body></html>

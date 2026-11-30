@@ -4,8 +4,9 @@
 <title>激励局</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@700;900&family=ZCOOL+XiaoWei&display=swap" media="print" onload="this.media='all'">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="Victor Xingchi Zhou">
 <meta name="description" content="游戏化思维课程的卡牌冒险：选角色、养宠物、闯三幕地图，用参与×动机打败问题怪，最后通过审查委员会。">
-<script>window.LANG_ALT="";(function(){try{if(window.LANG_ALT||!/^https?:/.test(location.protocol))return;var L="zh",p=localStorage.getItem('jlj_lang');if(!p&&L==='zh'&&!/^zh/i.test(navigator.language||'zh'))p='en';if(!p||p===L)return;var u=L==='en'?'./':'en.html';fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)location.replace(u)}).catch(function(){})}catch(e){}})()</script>
+<script>window.LANG_ALT="";(function(){try{if(window.LANG_ALT||!/^https?:/.test(location.protocol))return;var L="zh",p=localStorage.getItem('jlj_lang');if(!p&&L==='zh'&&!/^zh/i.test(navigator.language||'zh'))p='en';if(!p||p===L)return;var u=L==='en'?'./':'en.html';fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)location.replace(u+location.search+location.hash)}).catch(function(){})}catch(e){}})()</script>
 </head><body class="hub">
 <style>/* ====== 激励局 · 暗金奇幻主题 ====== */
 :root{--ink:#f3e6c4;--ink2:#c9b98f;--mut:#9a8d72;--dark:#120c1f;--dark2:#1d1430;--line:#c79a45;--line2:#7a5a24;--gold1:#fff1b8;--gold2:#e7b04a;--gold3:#9a6418;--blue:#3d7fff;--red:#e2463f;--green:#3fbf72;--purple:#8b5cf6;--amber:#f5a524;--teal:#2bb3a3;--pink:#e874a8;--parch:#f3e6c6;--parch2:#dcc595;--pink2:#ff9ac7;--r:16px;--fh:"Noto Serif SC","Songti SC","STSong",serif;--fx:"ZCOOL XiaoWei","Noto Serif SC",serif;--fn:"Cinzel","Noto Serif SC",serif;--sh:0 6px 16px rgba(0,0,0,.55);color-scheme:dark}
@@ -1306,6 +1307,8 @@ body:has(#app .map) .sky .art::after{
   .fbox{height:36px;min-width:64px}.fbox small{font-size:10px}
   .bhud{margin-bottom:0}.bhud .iconbtn{width:36px;height:36px}
 }
+
+.byline{border:2px solid var(--ink,#1f1846);border-radius:14px;padding:10px 14px;margin:4px 0 12px;text-align:center;line-height:1.6}.byline>b{display:block;font-size:20px}.byline>span{font-size:12px;color:var(--ink2)}.byline p{margin:4px 0}.byline small{color:var(--ink2);font-size:11px}.byline a{color:inherit}
 </style>
 <div class="sky"><div class="art"></div><div class="sun"></div><div class="stars"></div><div class="hills"><svg viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 110 L30 70 L55 92 L90 40 L120 78 L150 60 L185 96 L220 50 L250 80 L290 34 L330 84 L360 62 L400 90 V200 H0z" style="fill:var(--m1)"/><path d="M0 150 Q50 118 100 138 T200 128 T300 140 T400 122 V200 H0z" style="fill:var(--m2)"/><path d="M0 180 Q80 160 160 176 T320 170 T400 168 V200 H0z" fill="#07050c" opacity=".85"/></svg></div><i class="ember" style="left:33%;animation-delay:-4.7s;animation-duration:5.7s"></i><i class="ember" style="left:80%;animation-delay:-3.8s;animation-duration:7.9s"></i><i class="ember" style="left:80%;animation-delay:-0.1s;animation-duration:9.2s"></i><i class="ember" style="left:36%;animation-delay:-4.4s;animation-duration:6.0s"></i><i class="ember" style="left:94%;animation-delay:-3.8s;animation-duration:9.2s"></i><i class="ember" style="left:63%;animation-delay:-3.2s;animation-duration:9.3s"></i><i class="ember" style="left:32%;animation-delay:-5.1s;animation-duration:9.3s"></i><i class="ember" style="left:69%;animation-delay:-3.1s;animation-duration:5.1s"></i><i class="ember" style="left:11%;animation-delay:-1.3s;animation-duration:9.8s"></i><i class="ember" style="left:8%;animation-delay:-2.4s;animation-duration:5.2s"></i><i class="ember" style="left:37%;animation-delay:-3.8s;animation-duration:8.6s"></i><i class="ember" style="left:52%;animation-delay:-5.7s;animation-duration:9.6s"></i><i class="ember" style="left:53%;animation-delay:-5.8s;animation-duration:7.9s"></i><i class="ember" style="left:20%;animation-delay:-7.0s;animation-duration:5.5s"></i><div class="vig"></div></div>
 <div id="app"></div>
@@ -3433,7 +3436,7 @@ function screenHub() {
     (gx().m ? '<div class="tile wide gx-tile" id="tGacha">' + ic('ticket', '#ffb020') + '<span>补给站<small>' + (gx().t ? '有 ' + gx().t + ' 张补给券可用' : '学习得券，换收藏卡和称号') + '</small></span>' + (gx().t && gx().dn < GX.DAILY ? '<span class="dot">' + gx().t + '</span>' : '') + '</div>' : '') +
     '<div class="tile wide" id="tMini">' + ic('cupcake', '#ffd36a') + '<span>休闲厅<small>三个放松小游戏，玩完揭晓一个知识点</small></span></div></div>' +
     (nu ? '<div class="unlockhint">账号 Lv' + nu[0] + ' 解锁 ' + nu[1] + '　·　打怪、通关都能涨经验</div>' : '') +
-    '<div class="foot"><button class="btn sm white" id="bProf">' + ic('person') + (hasProfile() ? esc(SAVE.profile.n) : '学习档案') + '</button><button class="btn sm white" id="bHelp">' + ic('info') + '玩法</button><button class="btn sm white" id="bCred">鸣谢与授权</button></div>';
+    '<div class="foot"><button class="btn sm white" id="bProf">' + ic('person') + (hasProfile() ? esc(SAVE.profile.n) : '学习档案') + '</button><button class="btn sm white" id="bHelp">' + ic('info') + '玩法</button><button class="btn sm white" id="bCred">关于与鸣谢</button></div>';
   on('#bCamp', function () { if (!campStars(0)) startCamp(0); else screenCamp(); });
   on('#bAdv', function () { if (!freeUnlocked()) { toast('先完成「入职第一天」，3 分钟就好', 'padlock'); return; } if (!SAVE.tut.intro) showHelp(function () { SAVE.tut.intro = 1; save(); startRun({}); }); else startRun({}); });
   on('#tChar', sheetChars); on('#tPet', sheetPet); on('#tDaily', sheetDaily); on('#tAch', sheetAch); on('#tCodex', function () { sheetCodex('concepts'); }); on('#tClass', sheetClass); on('#tMini', sheetMinis); on('#tGacha', sheetGacha);
@@ -3601,10 +3604,12 @@ function sheetClass() {
   on('[data-act]', function (el) { s.remove(); startRun({ act: +el.dataset.act, seed: 'ACT' + el.dataset.act + '-' + today() }); }, s);
 }
 function sheetCredits() {
-  sheet('<h2>鸣谢与授权</h2><div class="credits"><p>课程：游戏化思维与管理实践（参考 Werbach & Hunter《For the Win》）。</p>' +
+  sheet('<h2>关于与鸣谢</h2><div class="byline"><b>激励局</b><span>游戏化思维课程的学习游戏</span>' +
+    '<p>游戏设计、课程内容与开发：<b>Victor Xingchi Zhou</b></p><p>联系：<a href="mailto:xczhou@wtu.edu.cn">xczhou@wtu.edu.cn</a></p><small>© 2026 Victor Xingchi Zhou</small></div>' +
+    '<div class="credits"><p>课程：游戏化思维与管理实践（参考 Werbach & Hunter《For the Win》）。</p>' +
     '<p>图标：game-icons.net（Lorc、Delapouite 等作者，CC BY 3.0）。</p><p>角色、灵宠、问题怪与场景插画：课程组使用 AI 出图工具生成，仅供本课程教学使用。</p>' +
     '<p>灵宠、怪物造型、卡牌与关卡设计为本课程原创。游戏中的研究与案例出处，在每张卡牌和知识点里都能看到。</p>' +
-    '<p>存档只保存在这台设备的浏览器里。</p></div>' +
+    '<p>存档保存在这台设备的浏览器里。加入班级后，每局学习报告会上传给老师。</p></div>' +
     '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn white" data-close>好</button><button class="btn sm red" id="bReset">清空存档</button></div>', screenHub);
   on('#bReset', function () {
     var m = modal('<h2>真的清空？</h2><p>等级、灵宠、成就都会重来。</p><div class="row" style="justify-content:center"><button class="btn white" data-close>算了</button><button class="btn red" id="rsYes">清空</button></div>');
@@ -6337,6 +6342,116 @@ coach = function (steps, done) {
   t = setInterval(place, 200);
   next();
 };
+
+// 班级在线同步：学生加入老师的班级后，每局学习报告自动上传到网站，老师在在线看板里直接看到。
+// 只在网站上（http/https，且不是对话里的预览版）启用；离线文件版照旧用「下载报告 / 复制报告码」。
+// 上传失败的报告留在本机队列里，下次打开大厅或恢复联网时自动重试。
+var SYNC = {
+  api: (/^https?:$/.test(location.protocol) && !window.LANG_ALT) ? '/api/jiliju/' : '',
+  busy: false,
+  on: function () { return !!SYNC.api && typeof fetch === 'function'; },
+  joined: function () { return SAVE.cls && SAVE.cls.code ? SAVE.cls : null; }
+};
+if (!SAVE.upq) SAVE.upq = [];
+
+function syncCode(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function syncGetClass(code, cb) {
+  fetch(SYNC.api + 'class?c=' + encodeURIComponent(code), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : { err: r.status }; })
+    .then(function (j) { cb(j); }, function () { cb({ err: 0 }); });
+}
+function syncJoin(code, done) {
+  code = syncCode(code);
+  if (code.length !== 6) { toast('班级码是 6 位字母和数字'); return; }
+  syncGetClass(code, function (j) {
+    if (!j || j.err !== undefined) { toast(j && j.err === 404 ? '没有找到这个班级码，再核对一下' : '现在连不上网站，稍后再试'); return; }
+    SAVE.cls = { code: j.code, name: j.name }; save();
+    toast('已加入「' + esc(j.name) + '」，之后每局报告会自动交给老师', 'graduate-cap');
+    var after = function () { syncFlush(); done && done(); };
+    if (hasProfile()) after(); else sheetProfile(after, true);
+  });
+}
+function syncLeave() { SAVE.cls = null; save(); toast('已退出班级，报告只保存在这台设备上'); }
+
+// 每局报告进队列，有班级就上传
+function syncQueue(rep) {
+  if (!SYNC.on() || !SYNC.joined() || !rep) return;
+  SAVE.upq = SAVE.upq.concat([rep]).slice(-30); save(); syncFlush();
+}
+function syncFlush(cb) {
+  var cls = SYNC.joined();
+  if (!SYNC.on() || !cls || SYNC.busy || !SAVE.upq.length) { cb && cb(); return; }
+  var p = SAVE.profile || {};
+  var rep = SAVE.upq[0];
+  // 先玩后填姓名的同学：同一台设备上的报告补上当前档案
+  if (!rep.s && p.s) { rep.n = p.n; rep.s = p.s; }
+  if (!rep.s) { cb && cb(); return; }
+  SYNC.busy = true;
+  fetch(SYNC.api + 'report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ c: cls.code, r: rep }) })
+    .then(function (r) {
+      SYNC.busy = false;
+      // 400/404/413：这份报告或班级有问题，重试也没用，丢掉；429/5xx：留着下次再试
+      if (r.ok || r.status === 400 || r.status === 413 || r.status === 404) {
+        SAVE.upq.shift();
+        if (r.status === 404) { SAVE.cls = null; toast('老师已经关闭了这个班级'); }
+        else if (r.ok) { rep.up = 1; SAVE.lastUp = Date.now(); }
+        save(); syncStatus();
+        if (SAVE.upq.length && SYNC.joined()) return syncFlush(cb);
+      }
+      cb && cb();
+    }, function () { SYNC.busy = false; syncStatus(); cb && cb(); });
+}
+function syncStatusText() {
+  var cls = SYNC.joined();
+  if (!SYNC.on() || !cls) return '';
+  if (!SAVE.upq.length) return ic('graduate-cap') + '已自动交给「' + esc(cls.name) + '」的老师';
+  if (!hasProfile()) return ic('info') + '填好姓名学号后，报告会自动交给老师';
+  return ic('cycle') + SAVE.upq.length + ' 份报告等待上传，联网后自动补交';
+}
+function syncStatus() { var el = document.getElementById('rpSync'); if (el) el.innerHTML = syncStatusText(); }
+
+function sheetClass() {
+  var cls = SYNC.joined();
+  var s = sheet('<h2>我的班级</h2>' +
+    (cls ? '<p>已加入 <b>' + esc(cls.name) + '</b>（班级码 ' + esc(cls.code) + '）。每局结束后学习报告会自动交给老师。</p><p class="muted">' + (SAVE.upq.length ? SAVE.upq.length + ' 份报告等待上传。' : '报告都已上传。') + '老师只能看到你的姓名、学号和游戏里的学习记录。</p>' +
+      '<div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn white" id="clLeave">退出班级</button><button class="btn green" data-close>好</button></div>'
+    : '<p class="muted">输入老师给的 6 位班级码。加入后，每局的学习报告会自动交给老师，不用再下载或复制。老师只能看到你的姓名、学号和游戏里的学习记录。</p>' +
+      '<div class="seedrow"><input id="clIn" maxlength="8" placeholder="例如 K7QH2M" style="font-family:inherit;text-transform:uppercase" aria-label="班级码"><button class="btn green" id="clGo">加入</button></div>' +
+      '<div class="center" style="margin-top:10px"><button class="btn white" data-close>取消</button></div>'), screenHub);
+  on('#clGo', function () { syncJoin($('#clIn', s).value, function () { s.remove(); screenHub(); }); }, s);
+  on('#clLeave', function () { syncLeave(); s.remove(); screenHub(); }, s);
+}
+function syncBtn() {
+  if (!SYNC.on()) return;
+  var f = document.querySelector('.hub .foot');
+  if (!f || f.querySelector('#bCls')) return;
+  var cls = SYNC.joined(), b = document.createElement('button');
+  b.className = 'btn sm white'; b.id = 'bCls';
+  b.innerHTML = ic('graduate-cap') + (cls ? esc(cls.name.length > 8 ? cls.name.slice(0, 8) + '…' : cls.name) : '加入班级');
+  b.onclick = function () { SFX.tick(); sheetClass(); };
+  f.insertBefore(b, f.children[1] || null);
+}
+
+(function () {
+  if (!SYNC.on()) return;
+  var sr = storeReport;
+  storeReport = function () { var rep = sr.apply(this, arguments); try { syncQueue(rep); } catch (e) {} return rep; };
+  var mk = makeReport;
+  makeReport = function () { var o = mk.apply(this, arguments), c = SYNC.joined(); if (c) { o.cc = c.code; if (!o.c) o.c = c.name; } return o; };
+  var rp = reportPanel;
+  reportPanel = function () { return rp.apply(this, arguments) + (SYNC.joined() ? '<div class="muted" id="rpSync" style="margin-top:6px;display:flex;gap:6px;align-items:center">' + syncStatusText() + '</div>' : ''); };
+  var sh = screenHub;
+  screenHub = function () { var r = sh.apply(this, arguments); try { syncBtn(); syncFlush(); } catch (e) {} return r; };
+  window.addEventListener('online', function () { syncFlush(); });
+  try { syncBtn(); syncFlush(); } catch (e) {}
+  // 老师发的加入链接：…/games/jiliju/?c=K7QH2M
+  var m = /[?&#]c=([A-Za-z0-9]{6})\b/.exec(location.search + location.hash);
+  if (m) {
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    var code = syncCode(m[1]);
+    if (!SYNC.joined() || SYNC.joined().code !== code) setTimeout(function () { syncJoin(code, function () { screenHub(); }); }, 600);
+  }
+})();
 
 // 语言切换：中文版 index.html ↔ 英文版 en.html。选择记在本机（localStorage jlj_lang）。
 // 两个版本同源时共用存档（同一个 localStorage）。
