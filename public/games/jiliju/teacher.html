@@ -43,6 +43,7 @@ tr.sel td{background:var(--s1l)}
 tbody tr{cursor:pointer}
 .empty{color:var(--mut);text-align:center;padding:30px}
 .hidden{display:none}
+.langbtn{flex:none;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px}.langbtn:hover{border-color:var(--s1);color:var(--s1)}
 .note{font-size:12px;color:var(--mut)}
 .bigcode{font:900 26px/1.2 ui-monospace,Menlo,monospace;letter-spacing:4px;padding:2px 10px;border:2px solid var(--line);border-radius:8px;margin:0 10px}
 .raidbar{margin:12px 0}.raidbar .rbh{display:flex;justify-content:space-between;font-size:18px;margin-bottom:6px}
@@ -59,7 +60,7 @@ tbody tr{cursor:pointer}
 .gxc button{margin-top:6px}
 </style></head><body>
 <div class="wrap">
-<h1>激励局 · 教师看板</h1>
+<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h1>激励局 · 教师看板</h1><a id="bLang" class="langbtn" lang="en" hreflang="en" href="teacher_en" data-file="Teacher_Dashboard_EN.html">English</a></div>
 <p class="sub">学生加入在线班级后，学习报告会自动出现在这里；也可以把学生交来的报告（.json 文件或以 JLJ1 开头的报告码）导入。统计都在这个页面里计算。</p>
 <div class="card" id="online"></div>
 <div class="card">
@@ -1356,7 +1357,27 @@ var drop = document.getElementById('drop');
 drop.addEventListener('drop', function (ev) { readFiles(ev.dataTransfer.files); });
 document.getElementById('file').onchange = function (e) { readFiles(e.target.files); e.target.value = ''; };
 document.getElementById('bImport').onclick = function () { var all = [], bad = 0; document.getElementById('codes').value.split(/\n+/).forEach(function (l) { try { var o = decode(l); if (o) all.push(o); } catch (e) { bad++; } }); msg(add(all), bad); document.getElementById('codes').value = ''; };
-document.getElementById('bDemo').onclick = function () { msg(add(demo()), 0); };
+function hasDemo() { return REPS.some(function (r) { return r.demo; }); }
+function demoToggle() {
+  if (hasDemo()) { REPS = REPS.filter(function (r) { return !r.demo; }); SEL = null; try { localStorage.setItem('jlj_dash', JSON.stringify(REPS)); } catch (e) {} render(); alertNote('已移除模拟数据，真实报告都还在'); }
+  else { var L = demo(); L.forEach(function (r) { r.demo = 1; }); msg(add(L), 0); }
+  demoLabels();
+}
+function demoLabels() {
+  var on = hasDemo();
+  var t = on ? '移除模拟数据' : '载入模拟班级数据（虚构，仅演示）';
+  ['bDemo', 'olDemo'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = t; });
+}
+document.getElementById('bDemo').onclick = demoToggle;
+(function () {
+  var r0 = render;
+  render = function () {
+    r0.apply(this, arguments);
+    var out = document.getElementById('out');
+    if (out && hasDemo()) out.insertAdjacentHTML('afterbegin', '<div class="card" style="border-color:var(--warn);background:var(--chip)"><b>正在显示模拟班级数据</b><span class="note">　这些学生和成绩都是虚构的，用来演示看板的功能。真实报告会和它们一起显示；点「移除模拟数据」只删掉模拟部分。</span></div>');
+    demoLabels();
+  };
+})();
 document.getElementById('bClear').onclick = function () { REPS = []; SEL = null; try { localStorage.removeItem('jlj_dash'); } catch (e) {} render(); msg(0, 0); };
 document.getElementById('bCsv').onclick = csv;
 var GXA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1413,7 +1434,7 @@ function onShow(fresh) {
   h += ON.list.length ? '<div class="tw"><table style="min-width:640px"><thead><tr><th>班级</th><th>班级码</th><th class="n">报告</th><th>状态</th><th></th></tr></thead><tbody>' + ON.list.map(function (c, i) {
     return '<tr style="cursor:default"><td>' + esc(c.name) + (c.lang === 'en' ? ' <span class="tag">EN</span>' : '') + '</td><td style="font-family:ui-monospace,Menlo,monospace;letter-spacing:2px"><b>' + c.code + '</b></td><td class="n">' + (c.n || 0) + '</td><td class="note">' + esc(ON.st[c.code] || '') + '</td><td><button data-ol="s' + i + '">学生链接</button> <button data-ol="t' + i + '">教师链接</button> <button data-ol="x' + i + '">' + (ON.del === c.code ? '再点一次删除全部数据' : '删除班级') + '</button></td></tr>';
   }).join('') + '</tbody></table></div>' : '<div class="empty" style="padding:12px">还没有在线班级。</div>';
-  h += '<div class="row" style="margin-top:10px"><input id="olName" maxlength="40" placeholder="班级名称，例如 2026 秋 · 1 班" style="flex:1;min-width:180px;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)"><select id="olLang"><option value="zh">学生玩中文版</option><option value="en"' + (DASH_LANG === 'en' ? ' selected' : '') + '>学生玩英文版</option></select><button class="pri" id="olNew">新建班级</button><button id="olSync">立即同步</button><button id="olAdd">连接已有班级</button></div>';
+  h += '<div class="row" style="margin-top:10px"><input id="olName" maxlength="40" placeholder="班级名称，例如 2026 秋 · 1 班" style="flex:1;min-width:180px;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)"><select id="olLang"><option value="zh">学生玩中文版</option><option value="en"' + (DASH_LANG === 'en' ? ' selected' : '') + '>学生玩英文版</option></select><button class="pri" id="olNew">新建班级</button><button id="olSync">立即同步</button><button id="olAdd">连接已有班级</button><button id="olDemo"></button></div>';
   el.innerHTML = h;
   document.getElementById('olNew').onclick = function () {
     var name = document.getElementById('olName').value.trim(); if (!name) { document.getElementById('olName').focus(); return; }
@@ -1423,6 +1444,7 @@ function onShow(fresh) {
     }, function () { alertNote('连不上网站，稍后再试'); });
   };
   document.getElementById('olSync').onclick = onSyncAll;
+  document.getElementById('olDemo').onclick = demoToggle; demoLabels();
   document.getElementById('olAdd').onclick = function () {
     var code = (prompt('班级码（6 位）') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 6) return;
     var key = (prompt('教师密钥') || '').replace(/[^A-Za-z0-9]/g, ''); if (!key) return;
@@ -1447,6 +1469,18 @@ function onConnect(code, key) {
   if (c) c.key = key; else { c = { code: code, key: key, name: code, last: 0, n: 0 }; ON.list.push(c); }
   onSave(); onPull(c, function (n) { if (c.bad && !c.n) { ON.list = ON.list.filter(function (x) { return x !== c; }); onSave(); alertNote(ON.st[c.code]); } onShow(); if (n) msg(n, 0); });
 }
+(function () {
+  var b = document.getElementById('bLang'); if (!b) return;
+  var to = b.lang === 'en' ? 'en' : 'zh', me = to === 'en' ? 'zh' : 'en';
+  b.onclick = function () { try { localStorage.setItem('jlj_lang', to); } catch (e) {} };
+  if (/^file:/.test(location.protocol)) { b.href = b.dataset.file; return; }
+  var u = b.getAttribute('href'); b.style.visibility = 'hidden';
+  fetch(u, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+    if (!r.ok) return; b.style.visibility = '';
+    var p = null; try { p = localStorage.getItem('jlj_lang'); } catch (e) {}
+    if (p === to && !location.hash) location.replace(u);
+  }).catch(function () {});
+})();
 onLoad();
 (function () {
   var m = /[#&]c=([A-Za-z0-9]{6})&k=([A-Za-z0-9]{16,64})/.exec(location.hash);
