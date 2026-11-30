@@ -16,6 +16,9 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/.netlify/*", "/api/*"]
   },
+  // 《激励局》课堂同步（/api/jiliju/*）。No database_id: wrangler deploy provisions the
+  // database on first deploy; afterwards Wrangler records the id in this account.
+  "d1_databases": [{ "binding": "JLJ_DB", "database_name": "jiliju-class-sync" }],
   "observability": {
     "enabled": true,
     "head_sampling_rate": 0.1,

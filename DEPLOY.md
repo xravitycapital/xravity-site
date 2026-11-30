@@ -119,3 +119,11 @@ Node 22 is used by CI. The local dev server may choose the next port if 4321 is 
 Keep the canonical domain consistent in `astro.config.mjs`, `src/data/site.json`, structured data, robots, CMS, Netlify domain configuration, DNS, and the Identity endpoint. Sitemap: `https://xravity.xyz/sitemap-index.xml`.
 
 Use Google Search Console domain verification and submit that sitemap. If HTML-tag verification is needed, set `PUBLIC_GOOGLE_SITE_VERIFICATION` in the production build environment and rebuild. Review search queries, indexing, top pages, and broken links regularly.
+
+## 《激励局》课堂同步（/api/jiliju/*）
+
+- Code: `cloudflare/jiliju.mjs`, tests in `scripts/tests/jiliju.test.mjs`.
+- Storage: D1 database `jiliju-class-sync`, binding `JLJ_DB` in `wrangler.jsonc`. It has no `database_id`, so `wrangler deploy` provisions it on the first deploy. Tables are created by the Worker on first use.
+- Without the binding every route returns 503; the game and dashboard fall back to offline report export/import.
+- Teacher dashboard pages: `/games/jiliju/teacher` (中文) and `/games/jiliju/teacher_en` (English).
+- Stored per report: name, student ID, joined class and in-game learning record. No IP, email or device data. Teachers can delete a class and all its reports from the dashboard.
