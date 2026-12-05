@@ -14,7 +14,7 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/.netlify/*", "/api/*"]
+    "run_worker_first": ["/.netlify/*", "/api/*", "/film/xravity-vision-web.mp4"]
   },
   // 《激励局》课堂同步（/api/jiliju/*）。No database_id: wrangler deploy provisions the
   // database on first deploy; afterwards Wrangler records the id in this account.

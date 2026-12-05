@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["./worker.mjs", "./jiliju.mjs", "./worker-configuration.d.ts"]
+  "include": ["./worker.mjs", "./jiliju.mjs", "./film.mjs", "./worker-configuration.d.ts"]
 }

@@ -1,5 +1,12 @@
 ---
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { FILM_VERSION, FILM_SIZE } from '../../cloudflare/film-info.mjs';
 const principlesHref = Astro.url.pathname.startsWith('/vision/') ? '#principles' : '/vision/';
+// Same unchanged movie; a content version permits safe long browser caching.
+const filmBytes = await readFile(new URL('../../public/film/xravity-vision-web.mp4',import.meta.url));
+if (createHash('md5').update(filmBytes).digest('hex') !== FILM_VERSION || filmBytes.length !== FILM_SIZE) throw Error('Update film-info.mjs when intentionally replacing the approved film');
+const filmUrl = `/film/xravity-vision-web.mp4?v=${FILM_VERSION}`;
 ---
 <section id="vision" class="vision-section" data-field="gold" aria-labelledby="vision-title">
   <div class="container vision-layout">
@@ -11,8 +18,8 @@ const principlesHref = Astro.url.pathname.startsWith('/vision/') ? '#principles'
     </div>
     <div class="vision-player" data-brand-reveal>
       <video controls preload="none" playsinline poster="/film/xravity-vision-poster.jpg" aria-label="Xravity vision film" data-i18n-aria="vision_video_label">
-        <source src="/film/xravity-vision-web.mp4" type="video/mp4" />
-        <p><a href="/film/xravity-vision-web.mp4" data-i18n="vision_download">Open the vision film</a></p>
+        <source src={filmUrl} type="video/mp4" />
+        <p><a href={filmUrl} data-i18n="vision_download">Open the vision film</a></p>
       </video>
       <div class="film-caption"><span>XRAVITY / VISION FILM</span><span>2026 · 02:32</span></div>
       <p class="film-music">Music: ‘Patagonia’ by <a href="https://www.scottbuckley.com.au/library/patagonia/" target="_blank" rel="noopener noreferrer">Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
@@ -26,6 +33,7 @@ const principlesHref = Astro.url.pathname.startsWith('/vision/') ? '#principles'
 </section>
 
 <script>
+  import { initFilmPreload } from '../scripts/film-preload.mjs';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const revealItems = document.querySelectorAll<HTMLElement>('[data-brand-reveal]');
   if (!motion.matches && 'IntersectionObserver' in window) {
@@ -43,6 +51,7 @@ const principlesHref = Astro.url.pathname.startsWith('/vision/') ? '#principles'
     });
   }
   const film = document.querySelector<HTMLVideoElement>('#vision video');
+  initFilmPreload(film);
   // Never keep audio running when the visitor leaves the tab.
   document.addEventListener('visibilitychange', () => { if (document.hidden) film?.pause(); });
 </script>

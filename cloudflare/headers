@@ -15,6 +15,9 @@ https://:version.:subdomain.workers.dev/*
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
+/film/xravity-vision-poster.jpg
+  Cache-Control: public, max-age=604800, must-revalidate
+
 /admin
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: no-store

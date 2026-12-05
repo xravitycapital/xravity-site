@@ -1,4 +1,5 @@
 import { jiliju } from './jiliju.mjs';
+import { FILM_PATH, serveFilm } from './film.mjs';
 
 // Fixed upstream, never taken from a visitor-controlled URL or request header.
 const NETLIFY_ORIGIN = 'https://xravity.netlify.app';
@@ -105,6 +106,7 @@ async function contact(request, fetchUpstream) {
 export async function handle(request, env, fetchUpstream = fetch) {
   const url = new URL(request.url);
   try {
+    if (url.pathname === FILM_PATH) return await serveFilm(request, env);
     if (url.pathname === '/api/contact') return await contact(request, fetchUpstream);
     if (url.pathname.startsWith('/api/jiliju/')) return await jiliju(request, env, url, { fail, privateHeaders, sameOriginWrite });
     const route = classify(url.pathname);

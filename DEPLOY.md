@@ -18,6 +18,34 @@ Keep the Netlify project, `netlify.toml`, existing Identity users, Git Gateway, 
 
 Workers Builds deploys `main` with `npm run build` and `npx wrangler deploy`. Non-production builds use `npx wrangler versions upload`. The build script generates production assets only for `WORKERS_CI_BRANCH=main`; `cloudflare-preview` remains isolated, saves CMS changes to that branch only, and excludes previews from indexing. Local production-bundle checks can use `CLOUDFLARE_BUILD_MODE=production`. Preserve the existing encrypted Worker secrets; no new API token is needed in the public repository.
 
+## Vision film delivery
+
+The approved 720p H.264/AAC film is unchanged (13,751,157 bytes). Only
+`/film/xravity-vision-web.mp4` runs Worker-first to implement single byte ranges:
+`206`, exact `Content-Range` / `Content-Length`, suffix and open-ended ranges,
+`416` for unsatisfiable ranges, HEAD and conditional validators. Other static
+assets remain asset-first; Identity, contact and classroom routes are preserved.
+The handler streams the requested interval and cancels the remaining asset body,
+rather than buffering the whole movie for each small probe. Do not merely add an
+`Accept-Ranges` header to a whole-file 200 response.
+
+The page uses a content-versioned video URL with one-year immutable browser
+caching; the legacy unversioned URL revalidates after one hour. The poster has a
+one-week cache policy. `cloudflare/film-info.mjs` records the file's MD5 content
+version and length; builds verify both, so an intentional replacement must update
+this metadata as well. These hashes are cache identifiers, not security checks.
+
+The player starts with preload=none and warms metadata only within 400px of the
+viewport, when visible and not on a data-saving / 2G connection. It never
+autoplays or resets an already playing video. Existing animation is unchanged.
+
+No storage service, paid video product, Workers Caching subscription or plan
+upgrade is added. Video requests now share the existing Workers request/CPU
+allowance; on the Free plan, exceeding the allowance can limit service rather
+than silently create paid capacity. Do not widen Worker-first to all assets or
+upgrade a plan without owner approval. This improves delivery semantics, not the
+underlying international route available to a particular mobile carrier.
+
 ## Admin Publishing
 
 Open `https://xravity.xyz/admin/` and sign in with the existing invited Netlify Identity account. The maintenance overview provides content counts, analytics, build history, comments, and registration settings. Counts are generated at build time, not live visitor totals. No analytics run on Admin.
