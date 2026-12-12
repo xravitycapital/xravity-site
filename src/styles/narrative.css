@@ -90,11 +90,14 @@ html:lang(en) .narrative-page .join-people .xr-bi { font-size: clamp(26px,2.4vw,
   .narrative-page #hero { padding: 125px 20px 72px; min-height: 100svh; }
   .narrative-page .hero-layout { grid-template-columns: 1fr; gap: 52px; }
   .narrative-page .brand-proposition { font-size: clamp(36px,8.8vw,62px); }
-  .narrative-page .hero-commitments { grid-template-columns: 1fr; gap: 20px; }
+  .narrative-page .hero-commitments { grid-template-columns: 1fr; gap: 10px; }
   .narrative-page .hero-commitments .xr-bi { font-size: 26px; }
   .narrative-page .hero-context { font-size: 20px; }
   .narrative-page .brand-field { min-height: 345px; margin-top: 0; }
   .narrative-page .hero-actions { flex-direction: column; align-items: stretch; }
+  .narrative-page #hero .hero-actions { display: flex; min-block-size: 0; }
+  .narrative-page .brand-field { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+  .narrative-page .brand-field .brand-network { mask-image: radial-gradient(ellipse, black 38%, transparent 73%); }
   .narrative-page .story-section, .narrative-page #products { padding: 88px 20px; }
   .narrative-page .story-question { min-height: 78svh; }
   .narrative-page .story-center { gap: 28px; }

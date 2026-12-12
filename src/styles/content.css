@@ -1,10 +1,15 @@
 /* The journal and library share the brand's editorial rhythm, not the hero's scale. */
 :root { --font-cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
-.content-page { min-height: 80vh; padding: 9rem 3rem 6rem; }
-.content-page-heading { display: grid; grid-template-columns: 1fr .8fr; align-items: end; gap: 4rem; margin-bottom: 3.5rem; }
+.content-page { min-height: 80vh; padding: 10rem 3rem 6rem; }
+.content-page-heading { display: grid; grid-template-columns: 1fr .8fr; align-items: end; gap: 4rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--border-strong); padding-bottom: clamp(28px, 4vw, 56px); }
 .content-page-title { font: 700 clamp(2.75rem, 6vw, 5rem)/1.08 var(--font-sans); letter-spacing: -.065em; color: var(--text); text-wrap: balance; }
 .content-page-heading .section-tag { margin-bottom: 1.1rem; }
-.content-page-intro { max-width: 26rem; color: var(--text-muted); font-size: .95rem; line-height: 1.8; }
+.content-page-intro { max-width: 26rem; color: var(--text-muted); font-size: 1rem; line-height: 1.8; text-wrap: pretty; }
+.content-page .blog-tools { gap: 20px; border-top: 0; padding-top: 0; }
+.content-page .blog-search input { min-height: 48px; background: var(--bg); border-color: var(--border-strong); }
+.content-page .blog-filter { padding-inline: 16px; min-height: 44px; font-size: .86rem; }
+.content-page .resource-card { background: linear-gradient(145deg, #19191e, #111114); border-color: var(--border-strong); }
+.content-page .resource-card:hover, .content-page .resource-card:focus-within { border-color: var(--accent); }
 html:lang(zh-CN) .content-page-title { font-family: var(--font-cjk); letter-spacing: -.025em; line-height: 1.14; }
 html:lang(zh-CN) .content-page-intro { line-height: 1.9; }
 .content-page .blog-tools { margin-top: 0; }
@@ -59,5 +64,8 @@ html:lang(zh-CN) .content-page-intro { line-height: 1.9; }
   .blog-full-meta { font-size: .75rem; }
   .resource-card { padding: 1.4rem; }
   .blog-filters { justify-content: flex-start; }
+  .content-page .blog-filter { padding-inline: 10px; }
+  .content-page .blog-filters { gap: 6px; }
+  .content-page .blog-filter-label { display: none; }
   .blog-search input { font-size: 1rem; }
 }

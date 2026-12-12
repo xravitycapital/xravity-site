@@ -1,0 +1,30 @@
+---
+import { Picture } from 'astro:assets';
+import signal from '../assets/tiljot-signal.png';
+---
+<Picture
+  src={signal}
+  alt=""
+  formats={['avif']}
+  fallbackFormat="webp"
+  widths={[510, 840, 1080, 1440]}
+  sizes="(max-width: 760px) min(100vw, 600px), (max-width: 1300px) 55vw, 720px"
+  quality={58}
+  loading="eager"
+  fetchpriority="high"
+  decoding="async"
+/>
+
+<style>
+  picture {
+    display: block; pointer-events: none;
+    mask-image: linear-gradient(transparent, #000 11%, #000 87%, transparent);
+  }
+  picture :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Let the signal flow into the surrounding particle field, without a panel. */
+    mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+  }
+</style>

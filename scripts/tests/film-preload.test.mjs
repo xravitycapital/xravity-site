@@ -32,6 +32,23 @@ test('film metadata warms only once near the viewport, without autoplay', () => 
   assert.equal(s.loads,1);
 });
 
+test('poster is deferred until near the viewport even when video warming is disabled', () => {
+  const s = setup({saveData:true});
+  s.film.dataset = {poster:'/film/poster.jpg'};
+  s.near(false);
+  assert.equal(s.film.poster,undefined);
+  s.page.hidden = true;
+  s.near();
+  assert.equal(s.film.poster,undefined);
+  s.page.hidden = false;
+  s.page.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(s.film.poster,'/film/poster.jpg');
+  assert.equal(s.loads,0);
+  s.connection.saveData = false;
+  s.connection.dispatchEvent(new Event('change'));
+  assert.equal(s.loads,1);
+});
+
 test('film preloading respects data saving, slow networks and hidden pages', () => {
   for (const options of [{saveData:true},{effectiveType:'2g'},{effectiveType:'slow-2g'}]) {
     const s = setup(options);

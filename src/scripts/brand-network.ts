@@ -59,19 +59,26 @@ export function createBrandNetwork(canvas: HTMLCanvasElement, local = false) {
     ctx.beginPath();
     for (const [a, b] of links) { ctx.moveTo(nodes[a].x, nodes[a].y); ctx.lineTo(nodes[b].x, nodes[b].y); }
     ctx.stroke();
+    ctx.fillStyle = `rgba(${color},${local ? 0.8 : 0.45})`;
+    ctx.beginPath();
     for (const [a, b, offset] of links) {
       if (offset > 0.16) continue;
       const t = moving ? (time * 0.14 + offset * 5) % 1 : offset;
-      ctx.fillStyle = `rgba(${color},${local ? 0.8 : 0.45})`;
-      ctx.beginPath(); ctx.arc(nodes[a].x + (nodes[b].x - nodes[a].x) * t, nodes[a].y + (nodes[b].y - nodes[a].y) * t, 1.6, 0, Math.PI * 2); ctx.fill();
+      const x = nodes[a].x + (nodes[b].x - nodes[a].x) * t;
+      const y = nodes[a].y + (nodes[b].y - nodes[a].y) * t;
+      ctx.moveTo(x + 1.6, y);
+      ctx.arc(x, y, 1.6, 0, Math.PI * 2);
     }
+    ctx.fill();
+    ctx.fillStyle = `rgb(${color})`;
     for (const n of nodes) {
       const a = (local ? 0.6 : 0.32) + (moving ? Math.sin(time * 0.8 + n.phase) * 0.12 : 0);
-      ctx.fillStyle = `rgba(${color},${a * 0.1})`;
+      ctx.globalAlpha = a * .1;
       ctx.beginPath(); ctx.arc(n.x, n.y, n.size * 4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = `rgba(${color},${a})`;
+      ctx.globalAlpha = a;
       ctx.beginPath(); ctx.arc(n.x, n.y, n.size, 0, Math.PI * 2); ctx.fill();
     }
+    ctx.globalAlpha = 1;
   }
   function tick(now: number) {
     frame = 0;
@@ -86,7 +93,7 @@ export function createBrandNetwork(canvas: HTMLCanvasElement, local = false) {
     else if (motion.matches) draw();
   }
   function move(event: PointerEvent) {
-    if (event.pointerType === 'touch') return;
+    if (!visible || motion.matches || event.pointerType === 'touch') return;
     const r = canvas.getBoundingClientRect();
     pointer.x = event.clientX - r.left; pointer.y = event.clientY - r.top;
     pointer.active = pointer.x >= 0 && pointer.y >= 0 && pointer.x <= width && pointer.y <= height;
@@ -99,6 +106,13 @@ export function createBrandNetwork(canvas: HTMLCanvasElement, local = false) {
   motion.addEventListener('change', sync);
   new ResizeObserver(resize).observe(canvas);
   new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }).observe(canvas);
+  // Only the hero exposes the fixed field on the home page. A fixed canvas
+  // itself never leaves the viewport, even behind opaque sections.
+  const region = local ? canvas : document.querySelector('.home-page #hero') ?? canvas;
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    if (!visible) pointer.active = false;
+    sync();
+  }).observe(region);
   // Astro tears down this static document on navigation; no persistent global listeners.
 }

@@ -1,12 +1,19 @@
 ---
 import siteData from '../data/site.json';
-const inVision = Astro.url.pathname.startsWith('/vision/');
+import StoryText from './StoryText.astro';
+import copy from '../../public/data/translations.json';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const items = [
+  ['/#hero','nav_home'], ['/vision/','nav_vision'], ['/tiljot/','tiljot_name'],
+  ['/blog/','nav_blog'], ['/resources/','nav_resources'], ['/#gallery','nav_gallery'],
+  ['/#about','nav_about'], ['/#contact','nav_contact']
+] as const;
 const showGallery = siteData.gallery.photos.some(photo => photo.caption?.toLowerCase() !== 'avatar');
 ---
 <nav id="nav">
   <div class="nav-brand">
     <a href="/#hero" class="nav-logo" aria-label="Xravity"><img src="/brand/xravity-lockup-horizontal.svg" width="438" height="100" alt="Xravity" /></a>
-    <span class="nav-context" data-i18n="nav_context">Independent by design</span>
+    <span class="nav-context"><StoryText zh={copy.zh.nav_context} en={copy.nav_context} /></span>
   </div>
 
   <!-- Hamburger toggle (mobile only) -->
@@ -25,14 +32,11 @@ const showGallery = siteData.gallery.photos.some(photo => photo.caption?.toLower
   </button>
 
   <ul class="nav-links" id="navLinks">
-    <li><a href="/#hero" class:list={{active: !inVision}} data-i18n="nav_home">Home</a></li>
-    <li><a href="/vision/" class:list={{active: inVision}} data-i18n="nav_vision">Vision</a></li>
-    <li><a href="/tiljot/" data-i18n="tiljot_name">TilJot</a></li>
-    <li><a href="/blog" data-i18n="nav_blog">Blog</a></li>
-    <li><a href="/resources" data-i18n="nav_resources">Resources</a></li>
-    {showGallery && <li><a href="/#gallery" data-i18n="nav_gallery">Gallery</a></li>}
-    <li><a href="/#about" data-i18n="nav_about">About</a></li>
-    <li><a href="/#contact" data-i18n="nav_contact">Contact</a></li>
+    {items.filter(([,key]) => key !== 'nav_gallery' || showGallery).map(([href,key]) =>
+      <li><a href={href} class:list={{ active: href === '/#hero' ? path === '/' : href === path + '/' }}>
+        <StoryText zh={copy.zh[key]} en={copy[key]} />
+      </a></li>
+    )}
     <li class="nav-lang-item">
       <button class="lang-toggle" id="langToggle" title="Switch language" data-i18n-title="switch_lang">EN | 中文</button>
     </li>
@@ -48,40 +52,41 @@ const showGallery = siteData.gallery.photos.some(photo => photo.caption?.toLower
 </style>
 
 <script>
-  // Nav scroll effect
   const nav = document.getElementById('nav')!;
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 80);
-  });
-
   // Hamburger toggle
   const hamburger = document.getElementById('navHamburger')!;
   const navLinks = document.getElementById('navLinks')!;
-  hamburger.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
+  const mobile = matchMedia('(max-width: 900px)');
+  function setOpen(open: boolean) {
+    navLinks.classList.toggle('open', open);
     hamburger.classList.toggle('open', open);
     hamburger.setAttribute('aria-expanded', String(open));
-    const labelKey = open ? 'menu_close' : 'menu_open';
-    const labelFallback = open ? 'Close menu' : 'Open menu';
-    const label = (window as any).xravityT?.(labelKey, labelFallback) || labelFallback;
+    const key = open ? 'menu_close' : 'menu_open';
+    const label = (window as any).xravityT?.(key) || (open ? 'Close menu' : 'Open menu');
     hamburger.setAttribute('aria-label', label);
-    hamburger.setAttribute('title', label);
+    hamburger.title = label;
+  }
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.add('drawer-ready');
+    setOpen(!navLinks.classList.contains('open'));
   });
-
-  // Close nav when a link is clicked (mobile)
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      const label = (window as any).xravityT?.('menu_open', 'Open menu') || 'Open menu';
-      hamburger.setAttribute('aria-label', label);
-      hamburger.setAttribute('title', label);
-    });
+  navLinks.addEventListener('click', e => {
+    if ((e.target as Element).closest('a')) setOpen(false);
   });
-  document.addEventListener('xravity:i18n', () => {
-    const open = hamburger.getAttribute('aria-expanded') === 'true';
-    const label = (window as any).xravityT?.(open ? 'menu_close' : 'menu_open', open ? 'Close menu' : 'Open menu');
-    if (label) { hamburger.setAttribute('aria-label', label); hamburger.setAttribute('title', label); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+      setOpen(false);
+      hamburger.focus();
+    }
   });
+  function closeOutside(event: Event) {
+    if (navLinks.classList.contains('open') && !nav.contains(event.target as Node)) setOpen(false);
+  }
+  document.addEventListener('pointerdown', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  mobile.addEventListener('change', () => {
+    navLinks.classList.remove('drawer-ready');
+    setOpen(false);
+  });
+  document.addEventListener('xravity:i18n', () => setOpen(navLinks.classList.contains('open')));
 </script>

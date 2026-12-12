@@ -17,10 +17,13 @@ const filmUrl = `/film/xravity-vision-web.mp4?v=${FILM_VERSION}`;
       <a href={principlesHref} class="vision-link" data-i18n="vision_link">Discover our principles</a>
     </div>
     <div class="vision-player" data-brand-reveal>
-      <video controls preload="none" playsinline poster="/film/xravity-vision-poster.jpg" aria-label="Xravity vision film" data-i18n-aria="vision_video_label">
+      <video controls preload="none" playsinline data-poster="/film/xravity-vision-poster.jpg" aria-label="Xravity vision film" data-i18n-aria="vision_video_label">
         <source src={filmUrl} type="video/mp4" />
         <p><a href={filmUrl} data-i18n="vision_download">Open the vision film</a></p>
       </video>
+      <noscript>
+        <style is:inline>#vision video { background: #0b0b0e url('/film/xravity-vision-poster.jpg') center / cover; }</style>
+      </noscript>
       <div class="film-caption"><span>XRAVITY / VISION FILM</span><span>2026 · 02:32</span></div>
       <p class="film-music">Music: ‘Patagonia’ by <a href="https://www.scottbuckley.com.au/library/patagonia/" target="_blank" rel="noopener noreferrer">Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
       <details class="film-credits">

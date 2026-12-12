@@ -1,0 +1,85 @@
+/* A small, standalone product surface. No remote fonts or animation runtime. */
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/xravity-inter-variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+html { background: #0b0b0e; color: #f1f2f5; color-scheme: dark; --rule: 1px solid #ffffff21; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 16px/1.8 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
+html:lang(en) body { font-family: Inter, system-ui, sans-serif; }
+a { color: #efd9a8; text-decoration: none; text-underline-offset: 5px; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid #efd9a8; outline-offset: 5px; }
+header, main, footer { width: min(1200px, 100% - 96px); margin-inline: auto; }
+header, nav, .actions, footer { display: flex; gap: 24px; align-items: center; font-size: 14px; }
+header { min-height: 82px; justify-content: space-between; border-bottom: var(--rule); }
+.wordmark img { display: block; width: 154px; height: auto; margin-left: -5px; }
+nav a { color: #c3c8d4; }
+#tiljotLangToggle {
+  background: none; color: #a2a5ae; border: var(--rule); border-radius: 5px;
+  padding: 6px 12px; font: 12px/1.4 system-ui; cursor: pointer; white-space: nowrap;
+}
+html:lang(zh) button [lang="zh-CN"], html:lang(en) button [lang="en"] { font-weight: 650; color: white; }
+section { display: grid; align-items: center; gap: clamp(38px, 7vw, 100px); grid-template-columns: repeat(2,minmax(0,1fr)); }
+.hero { padding-block: clamp(64px, 10vh, 132px); gap: 24px; grid-template-columns: .95fr 1.05fr; }
+.hero figure { width: 118%; margin-left: -11%; }
+main { overflow: clip; overflow-clip-margin: 36px; }
+.hero figcaption { color: #a2a5ae; text-align: center; margin-top: 14px; font-size: 12px; letter-spacing: .08em; }
+.status { color: #efd9a8; font-size: 13px; letter-spacing: .06em; }
+h1 { font-size: clamp(60px, 7vw, 96px); font-weight: 800; line-height: 1.17; letter-spacing: -.045em; margin: 22px 0 10px; }
+.tagline { font-size: clamp(22px, 2.45vw, 34px); letter-spacing: -.025em; font-weight: 500; text-wrap: balance; }
+html:lang(zh) .tagline { white-space: pre-wrap; letter-spacing: .06em; }
+.intro, article p, .details p, dd { color: #c3c8d4; text-wrap: pretty; }
+.intro { max-width: 25em; margin-block: 24px 32px; }
+html:lang(zh) .intro { max-width: 30em; text-wrap: balance; }
+html:lang(zh) .intro > span { display: block; }
+.actions { flex-wrap: wrap; gap: 10px 22px; }
+.actions a { display: inline-flex; align-items: center; min-height: 48px; }
+.download { background: #f1f2f5; padding: 0 18px; border-radius: 5px; color: #101014; font-weight: 650; }
+.download:hover { background: #efd9a8; text-decoration: none; }
+.availability { color: #a8adba; font-size: 13px; max-width: 34em; margin-top: 16px; text-wrap: pretty; }
+.features, .details { border-top: var(--rule); padding-block: clamp(60px, 7vw, 106px); }
+h2 { font-size: 23px; line-height: 1.4; font-weight: 650; margin-bottom: 10px; text-wrap: balance; }
+small { margin-right: 16px; color: #d9b36c; font: 13px ui-monospace, monospace; }
+article + article { margin-top: 32px; }
+article p, dd { font-size: 15px; }
+.details { align-items: start; }
+.details h2 { font-size: clamp(28px, 3.5vw, 46px); letter-spacing: -.025em; }
+.details p { margin: 20px 0; }
+dt { font-weight: 650; margin-bottom: 4px; }
+dd + dt { margin-top: 22px; }
+footer { border-top: var(--rule); padding: 28px 0 48px; flex-wrap: wrap; color: #a8adba; font-size: 13px; }
+footer > span { margin-right: auto; }
+@media (max-width: 960px) {
+  header, main, footer { width: calc(100% - 48px); }
+  .hero figure { margin-left: -7%; width: 107%; }
+  .intro { font-size: 15px; }
+  html:lang(zh) .intro > span { display: inline; }
+  .actions { font-size: 13px; }
+}
+@media (max-width: 760px) {
+  header, main, footer { width: min(540px, 100% - 40px); }
+  header { min-height: 70px; gap: 10px; }
+  .wordmark img { width: 128px; }
+  nav { gap: 14px; font-size: 13px; }
+  nav .back { display: none; }
+  #tiljotLangToggle { min-height: 44px; border: none; padding-inline: 0; }
+  section, .hero { grid-template-columns: minmax(0,1fr); }
+  .hero { padding: 42px 0 36px; }
+  h1 { margin-top: 18px; }
+  .intro { margin: 16px 0 22px; }
+  html:lang(zh) .intro > span { display: block; }
+  .availability { margin-top: 12px; }
+  .actions { gap: 8px 18px; }
+  .actions .download { padding-inline: 12px; }
+  .hero figure { margin-inline: -5%; width: 110%; }
+  .hero figcaption { margin-top: 6px; }
+  footer { gap: 12px 24px; }
+  footer > span { flex-basis: 100%; }
+}
+@media (max-width: 365px) {
+  nav a { display: none; }
+  .actions { gap: 6px 10px; }
+}

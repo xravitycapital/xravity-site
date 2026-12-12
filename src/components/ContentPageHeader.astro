@@ -1,14 +1,16 @@
 ---
+import StoryText from './StoryText.astro';
+import copy from '../../public/data/translations.json';
 interface Props { kind: 'blog' | 'resources'; }
 const { kind } = Astro.props;
-const copy = kind === 'blog'
-  ? { tag: 'The journal', title: 'Notes & ideas', intro: 'Product experiments, AI workflows, and notes on building independently. Practical lessons worth carrying into your next project.' }
-  : { tag: 'The library', title: 'Tools & references', intro: 'A considered collection of tools, documentation, and references. Less noise, more things you can actually use.' };
+const tag = `${kind}_page_tag` as const;
+const title = `${kind}_page_title` as const;
+const intro = `${kind}_page_intro` as const;
 ---
 <header class="content-page-heading">
   <div>
-    <p class="section-tag" data-i18n={`${kind}_page_tag`}>{copy.tag}</p>
-    <h1 class="content-page-title" data-i18n={`${kind}_page_title`}>{copy.title}</h1>
+    <p class="section-tag"><StoryText zh={copy.zh[tag]} en={copy[tag]} /></p>
+    <h1 class="content-page-title"><StoryText zh={copy.zh[title]} en={copy[title]} /></h1>
   </div>
-  <p class="content-page-intro" data-i18n={`${kind}_page_intro`}>{copy.intro}</p>
+  <p class="content-page-intro"><StoryText zh={copy.zh[intro]} en={copy[intro]} /></p>
 </header>

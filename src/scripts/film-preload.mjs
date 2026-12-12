@@ -8,7 +8,13 @@ export function initFilmPreload(film, {
   page = globalThis.document, connection = globalThis.navigator?.connection,
   Observer = globalThis.IntersectionObserver,
 } = {}) {
-  if (!film || !Observer) return () => {};
+  if (!film) return () => {};
+  function showPoster() {
+    if (film.dataset?.poster && !film.poster && film.paused && film.readyState === 0) {
+      film.poster = film.dataset.poster;
+    }
+  }
+  if (!Observer) { showPoster(); return () => {}; }
   let near = false, prepared = false;
   const cleanup = () => {
     prepared = true;
@@ -18,7 +24,9 @@ export function initFilmPreload(film, {
     film.removeEventListener('play',cleanup);
   };
   function prepare() {
-    if (prepared || !near || !shouldPreloadFilm({
+    if (prepared || !near || page.hidden) return;
+    showPoster();
+    if (!shouldPreloadFilm({
       saveData:connection?.saveData, effectiveType:connection?.effectiveType, hidden:page.hidden,
     })) return;
     prepared = true;

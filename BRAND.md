@@ -10,7 +10,7 @@ deployment instructions or a reason to remove existing functionality.
 - First visits use Chinese. No theme switch or remembered light preference is
   applied on public pages, including TilJot. Historical light assets are inactive.
 - Home is a working-studio entrance: retain its large three-line commitments,
-  show a clearly labeled Watch → Mac workflow illustration, direct visitors to
+  show a clearly labeled Watch → Mac workflow illustration and sample, direct visitors to
   products, writing and resources. Keep the pointer-attraction network, but not
   the vision hero's large gold orbital panel. Use restrained white actions and
   fine rules rather than the vision page's cinematic gold buttons.
@@ -46,11 +46,20 @@ deployment instructions or a reason to remove existing functionality.
 - `public/fonts/xravity-story-sans-900.ttf` and `xravity-principle-serif-600.ttf`:
   official Google Fonts Noto subsets, self-hosted with swap and OFL licenses.
 - `src/components/Vision.astro`: on-demand native video and film credits.
+- `src/assets/tiljot-signal.png`: source artwork only. The home and TilJot
+  share one responsive AVIF/WebP picture, not the source PNG. This is a product
+  illustration, not an app screenshot. Dictation samples are preset text only.
+- Navigation and above-the-fold page headings use build-time bilingual text.
+  Other UI labels are extracted per page from the public translations file.
+  Include new dynamically selected message keys in BaseLayout's allowlist.
+  Chinese body text uses native fonts; display subsets stay self-hosted.
 - `public/brand/`: supplied logos and favicons.
 - `public/images/brand/`: web images, not the large PNG masters.
 - `public/film/`: poster and 720p H.264/AAC fast-start web encode (~14 MB).
   Do not replace this with the 67 MB master. Nothing preloads or autoplays the
-  movie. For frequent film revisions, move media to owner-approved object storage
+  movie on initial page entry away from the film. Within 400px, prepare the
+  original poster and allow metadata warming on suitable connections.
+  For frequent film revisions, move media to owner-approved object storage
   or a video CDN instead of accumulating binaries in Git history.
 
 The complete supplied film is preserved, only resized/recompressed for web use.
