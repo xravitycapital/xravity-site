@@ -2,6 +2,7 @@
 import { tiljotCopy } from '../../data/tiljot-copy';
 import Analytics from '../../components/Analytics.astro';
 import '../../styles/locale.css';
+import '../../styles/cobalt.css';
 import '../../styles/tiljot.css';
 import SignalImage from '../../components/SignalImage.astro';
 import DictationSample from '../../components/DictationSample.astro';
@@ -23,7 +24,7 @@ const labels = ({ title, description, navigation, capabilities, language }: type
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dark" data-palette="cobalt">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,6 +1,7 @@
 ---
 import Bilingual from './Bilingual.astro';
 import StoryText from './StoryText.astro';
+import Ribbon from './Ribbon.astro';
 ---
 <section id="hero" data-field="gold">
   <div class="container hero-layout">
@@ -21,6 +22,7 @@ import StoryText from './StoryText.astro';
 
     <div class="hero-signal brand-field" aria-hidden="true">
       <canvas class="brand-network"></canvas>
+      <Ribbon kind="orbit" />
       <div class="field-heading"><span>XR / 001</span><span data-i18n="field_heading">A field of possibility</span></div>
       <img class="field-mark field-mark-dark" src="/brand/xravity-mark.svg" alt="" width="220" height="210" fetchpriority="high" />
       <span class="field-coordinate">X — RAVITY</span>

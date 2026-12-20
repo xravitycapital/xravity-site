@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Ribbon from '../components/Ribbon.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 ---
@@ -8,7 +9,7 @@ import Footer from '../components/Footer.astro';
   <Nav />
   <section id="hero" style="min-height:60vh;">
     <div class="hero-content">
-      <p class="hero-tag">404</p>
+      <p class="hero-tag">404<Ribbon /></p>
       <h1 class="hero-name" style="font-size:clamp(2.5rem, 6vw, 5rem);" data-i18n="not_found_title">
         Lost in Space
       </h1>

@@ -1,5 +1,6 @@
 ---
 import StoryText from './StoryText.astro';
+import Ribbon from './Ribbon.astro';
 import copy from '../../public/data/translations.json';
 interface Props { kind: 'blog' | 'resources'; }
 const { kind } = Astro.props;
@@ -9,7 +10,7 @@ const intro = `${kind}_page_intro` as const;
 ---
 <header class="content-page-heading">
   <div>
-    <p class="section-tag"><StoryText zh={copy.zh[tag]} en={copy[tag]} /></p>
+    <p class="section-tag"><StoryText zh={copy.zh[tag]} en={copy[tag]} /><Ribbon /></p>
     <h1 class="content-page-title"><StoryText zh={copy.zh[title]} en={copy[title]} /></h1>
   </div>
   <p class="content-page-intro"><StoryText zh={copy.zh[intro]} en={copy[intro]} /></p>

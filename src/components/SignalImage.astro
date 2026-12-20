@@ -1,30 +1,36 @@
 ---
 import { Picture } from 'astro:assets';
 import signal from '../assets/tiljot-signal.png';
+import Ribbon from './Ribbon.astro';
 ---
-<Picture
-  src={signal}
-  alt=""
-  formats={['avif']}
-  fallbackFormat="webp"
-  widths={[510, 840, 1080, 1440]}
-  sizes="(max-width: 760px) min(100vw, 600px), (max-width: 1300px) 55vw, 720px"
-  quality={58}
-  loading="eager"
-  fetchpriority="high"
-  decoding="async"
-/>
+<div class="signal-stage">
+  <Picture
+    src={signal}
+    alt=""
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={[510, 840, 1080, 1440]}
+    sizes="(max-width: 760px) min(100vw, 600px), (max-width: 1300px) 55vw, 720px"
+    quality={58}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <Ribbon kind="watch" />
+</div>
 
 <style>
-  picture {
-    display: block; pointer-events: none;
-    mask-image: linear-gradient(transparent, #000 11%, #000 87%, transparent);
+  .signal-stage {
+    position: relative; isolation: isolate; pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent),
+      linear-gradient(transparent, black 10%, black 86%, transparent);
+    mask-composite: intersect;
   }
+  picture { display: block; }
+  :global([data-palette="cobalt"]) picture { filter: hue-rotate(188deg) saturate(1.3); }
   picture :global(img) {
     display: block;
     width: 100%;
     height: auto;
-    /* Let the signal flow into the surrounding particle field, without a panel. */
-    mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
   }
 </style>

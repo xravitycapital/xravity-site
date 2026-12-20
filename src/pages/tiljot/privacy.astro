@@ -1,10 +1,12 @@
 ---
+import '../../styles/cobalt.css';
+import Ribbon from '../../components/Ribbon.astro';
 // Owner approved the simplified policy for publication when needed for distribution.
 const contact = 'xravityai@outlook.com';
 ---
 
 <!doctype html>
-<html lang="zh-Hans" data-theme="dark">
+<html lang="zh-Hans" data-theme="dark" data-palette="cobalt">
   <head>
     <meta charset="UTF-8" />
     <meta name="theme-color" content="#0B0B0E" />
@@ -19,7 +21,7 @@ const contact = 'xravityai@outlook.com';
       <a href="#english" lang="en">English</a>
     </header>
     <main>
-      <p class="eyebrow">PRIVACY &amp; SUPPORT</p>
+      <p class="eyebrow">PRIVACY &amp; SUPPORT<Ribbon /></p>
       <h1>提腕记隐私政策与支持</h1>
       <p class="meta">生效：2026 年 10 月 2 日 · 修订：2026 年 10 月 15 日 · 适用版本：0.1.0 系列（含构建 1.4.1）</p>
       <p class="intro">从手腕，到光标，也可以记录灵感。输入模式在 Mac 本地识别；灵感保留原音，可在配对设备之间传送并在支持的手机或 Mac 上本地转写。是否同步或发送文字，由你决定。</p>
@@ -80,7 +82,7 @@ const contact = 'xravityai@outlook.com';
       </section>
 
       <section id="english" lang="en">
-        <p class="eyebrow">ENGLISH SUMMARY</p>
+        <p class="eyebrow">ENGLISH SUMMARY<Ribbon /></p>
         <h2>TilJot privacy and support</h2>
         <p class="meta">Effective October 2, 2026 · Revised October 15, 2026 · Version 0.1.0 series, including build 1.4.1</p>
         <p>TilJot is maintained by an individual developer. This policy covers its Mac, iPhone and Apple Watch apps. In Input mode, you start recording on Apple Watch; encrypted Bluetooth delivers audio to your paired Mac for local recognition and input. iPhone handles installation, pairing and configuration. Input-session duration limits are separate from Ideas recording limits.</p>
@@ -108,8 +110,8 @@ const contact = 'xravityai@outlook.com';
   :global(*) { box-sizing: border-box; }
   :global(html) { scroll-behavior: smooth; scroll-padding-top: 24px; color-scheme: dark; }
   :global(body) { margin: 0; background: #0b0b0e; color: #e5e6ed; font: 16px/1.85 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  :global(a) { color: #efd9a8; text-underline-offset: 4px; overflow-wrap: anywhere; }
-  :global(a:focus-visible) { outline: 3px solid #d9b36c; outline-offset: 5px; border-radius: 3px; }
+  :global(a) { color: var(--accent-soft); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  :global(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 3px; }
   header, main, footer { width: min(100% - 48px, 820px); margin-inline: auto; }
   header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 28px; }
   .brand { color: #e5e6ed; text-decoration: none; font-weight: 700; }
@@ -117,12 +119,12 @@ const contact = 'xravityai@outlook.com';
   main { border-top: 1px solid #ffffff21; padding-block: 44px; }
   .draft { background: #fff7e8; border: 1px solid #e7c982; border-radius: 12px; padding: 16px 20px; color: #664807; margin-bottom: 32px; }
   .draft p { margin: 6px 0 0; font-size: 14px; }
-  .eyebrow { color: #d9b36c; font-size: 12px; letter-spacing: .16em; font-weight: 700; }
+  .eyebrow { color: var(--accent); font-size: 12px; letter-spacing: .16em; font-weight: 700; }
   h1, h2 { text-wrap: balance; }
   h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.35; letter-spacing: -.025em; margin: 10px 0; }
   h2 { font-size: 21px; line-height: 1.5; margin: 0 0 18px; }
   .meta { color: #adb1bf; font-size: 13px; }
-  .intro { font-size: 18px; margin-block: 25px; }
+  .intro { font-size: 18px; margin-block: 25px; text-wrap: balance; }
   nav { display: flex; flex-wrap: wrap; gap: 12px 22px; padding-block: 20px; border-block: 1px solid #ffffff21; font-size: 14px; }
   section { padding-top: 36px; }
   section + section { margin-top: 30px; border-top: 1px solid #ffffff21; }

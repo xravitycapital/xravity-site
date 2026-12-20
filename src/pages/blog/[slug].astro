@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Ribbon from '../../components/Ribbon.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import GiscusComment from '../../components/GiscusComment.astro';
@@ -54,6 +55,7 @@ const contentLanguage = post.data.lang === 'zh' ? 'zh-CN' : 'en';
     <div class="container">
       <article class="blog-full" lang={contentLanguage}>
         <a class="article-back" href="/blog/" data-i18n="back_to_blog">Back to the journal</a>
+        <Ribbon />
         <div class="blog-full-header">
           <h1>{post.data.title}</h1>
           <div class="blog-full-meta">

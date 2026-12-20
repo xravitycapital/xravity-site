@@ -69,3 +69,6 @@ html:lang(zh-CN) .content-page-intro { line-height: 1.9; }
   .content-page .blog-filter-label { display: none; }
   .blog-search input { font-size: 1rem; }
 }
+@media (max-width: 360px) {
+  .blog-full:lang(zh) .blog-full-header h1 { text-wrap: pretty; }
+}

@@ -49,6 +49,12 @@ deployment instructions or a reason to remove existing functionality.
 - `src/assets/tiljot-signal.png`: source artwork only. The home and TilJot
   share one responsive AVIF/WebP picture, not the source PNG. This is a product
   illustration, not an app screenshot. Dictation samples are preset text only.
+- `Ribbon.astro` uses the owner’s TilJot B waveform. Keep the uncut 3:2 image
+  registered to its canvas during resizing/hover. If the watch artwork changes,
+  update the case mask and screen projection in `src/scripts/ribbon.mjs` together.
+  Default is champagne, including the homepage product link and sample. Only
+  the three TilJot pages set `data-palette="cobalt"`. No sound or microphone;
+  freeze outside the viewport, on hidden tabs and for reduced motion.
 - Navigation and above-the-fold page headings use build-time bilingual text.
   Other UI labels are extracted per page from the public translations file.
   Include new dynamically selected message keys in BaseLayout's allowlist.

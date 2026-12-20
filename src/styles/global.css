@@ -805,6 +805,7 @@ body { background-image: none; }
 .hero-tag, .section-tag { font-size: 0.68rem; letter-spacing: 0.2em; }
 .hero-tag { line-height: 1.5rem; }
 .hero-tag::after, .section-tag::after { content: ""; display: inline-block; width: 2.2rem; height: 1px; margin: 0 0 0.22rem 0.75rem; background: currentColor; opacity: 0.7; }
+.hero-tag:has([data-ribbon])::after, .section-tag:has([data-ribbon])::after { content: none; }
 .hero-headline { display: flex; flex-direction: column; justify-content: space-between; min-block-size: calc(var(--hero-type-size) * 4.8); max-width: 740px; margin: 1.25rem 0 1.7rem; color: var(--text); font-family: var(--font-sans); font-size: var(--hero-type-size); font-weight: 700; letter-spacing: -0.075em; line-height: 0.98; }
 .hero-headline span { display: block; }
 .hero-headline .hero-accent { color: var(--accent); }

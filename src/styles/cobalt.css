@@ -1,0 +1,11 @@
+/* Product-only palette. Keep the Xravity wordmark and supplied icons intact. */
+html[data-palette="cobalt"] {
+  --accent: #9eb7ff;
+  --accent-soft: #b4ceff;
+  --spark: #d3e7ff;
+  --ink: #071128;
+  --rule: 1px solid #aac1ff2b;
+  --sample-surface: linear-gradient(134deg, #192440, #101628 52%, #10121c);
+  --sample-edge: #8cb8ff42;
+}
+html[data-palette="cobalt"] ::selection { background: #40589e; color: white; }
