@@ -1,4 +1,5 @@
 ---
+import { pad } from '../data/control-pad';
 import DictationSample from './DictationSample.astro';
 import StoryText from './StoryText.astro';
 import copy from '../../public/data/translations.json';
@@ -18,6 +19,13 @@ import copy from '../../public/data/translations.json';
     </div>
     <DictationSample />
   </div>
+  <a class="container companion" href={`/${pad.slug}/`}>
+    <img src="/images/control-pad/icon.png" width="74" height="74" alt="" loading="lazy" />
+    <span class="companion-text"><strong>{pad.fullName}</strong>
+      <span><StoryText zh="小令，Mac 菜单栏遥控器。按工作空间整理，随时运行和分享。" en="Tinymand. Tiny commands, one tap. Organize, run and share your tools by workspace." /></span>
+    </span>
+    <span class="visit"><StoryText zh="体验遥控器" en="Try the demo" /> ↗</span>
+  </a>
 </section>
 <style>
   #products { scroll-margin-top: 60px; background: var(--bg-alt); }
@@ -29,4 +37,12 @@ import copy from '../../public/data/translations.json';
   a:hover { color: var(--text); }
   .status { margin-top: 20px; color: var(--text-muted); font-size: 13px; }
   @media (max-width: 760px) { .product-spread { grid-template-columns: minmax(0, 1fr); } h2 img { width: 44px; height: auto; } }
+  .companion {display:flex;align-items:center;gap:22px;margin:clamp(54px,7vw,88px) auto 0;padding:32px 0 0;border-top:1px solid var(--border-strong);border-bottom:0;color:var(--text);justify-content:flex-start}
+  .companion img{flex-shrink:0}
+  .companion-text{display:flex;flex-direction:column;gap:3px}
+  .companion-text strong{font:650 26px/1.32 var(--font-sans);letter-spacing:-.04em}
+  .companion-text>span{color:var(--text-muted);font-size:15px;font-weight:400}
+  .companion .visit{margin-left:auto;color:var(--accent-soft);font-size:14px;white-space:nowrap}
+  .companion:hover .visit{color:white}
+  @media(max-width:760px){.companion{display:grid;grid-template-columns:48px 1fr;gap:10px 14px;align-items:start}.companion img{width:48px;height:48px}.companion .visit{grid-column:2;margin:0}.companion-text strong{font-size:21px}.companion-text>span{font-size:14px}}
 </style>

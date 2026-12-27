@@ -1,0 +1,103 @@
+---
+import StoryText from './StoryText.astro';
+const symbols = {
+  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c6 5 6 15 0 20-6-5-6-15 0-20Z',
+  chart:'M3 3v18h18M6 15l5-6 4 3 6-7M17 5h4v4',
+  folder:'M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 11h20',
+  doc:'M6 2h8l5 5v15H5V2h1m8 0v6h5M9 12h6m-6 4h4',
+  compute:'M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3m6-3v3M2 9h3m-3 6h3m14 0h3m-3-6h3M9 19v3m6-3v3',
+  sync:'M20 9a8.5 8.5 0 0 0-15-3L3 9m0-6v6h6M4 15a8.5 8.5 0 0 0 15 3l2-3m0 6v-6h-6',
+  book:'M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14',
+  spark:'M12 2c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z',
+};
+const sets = [
+  [['本地工作台','Workbench','globe',1],['本周周报','Weekly report','chart',0],['资料同步','Sync files','sync',0],
+   ['本地模型','Local model','compute',1],['写作素材','Writing files','folder',0],['新建项目','New project','doc',0]],
+  [['课堂看板','Class board','globe',1],['课程资料','Course notes','folder',0],['点名表','Attendance','chart',0],
+   ['互动练习','Practice','spark',1],['备份课件','Back up','sync',0],['教学笔记','Lesson plan','book',0]],
+  [['研究中枢','Research hub','globe',1],['文献清单','Reading list','book',0],['数据分析','Analysis','chart',0],
+   ['本地模型','Local model','compute',1],['整理文件','Organize','folder',0],['实验记录','Lab notes','doc',0]]
+];
+---
+<div class="demo" id="pad-demo">
+  <div class="deck">
+    <div class="space-list">
+      {['创作','教学','研究'].map((zh,i)=><button type="button" data-space={i} aria-pressed={i===0}><StoryText zh={zh} en={['Create','Teach','Research'][i]}/></button>)}
+    </div>
+    {sets.map((items,i)=>
+      <div class="key-grid" data-panel={i} hidden={i!==0}>
+        {items.map(([zh,en,symbol,service],n)=>
+          <button class="key" data-command={String(en)} data-service={service} aria-pressed={service ? n===0 : undefined}>
+            <span class="key-top"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={symbols[symbol as keyof typeof symbols]} /></svg></i>
+              {service===1 && <span class="live"><StoryText zh="运行中" en="On"/></span>}
+            </span>
+            <b><StoryText zh={String(zh)} en={String(en)}/></b>
+            <span class="key-action">
+              {service===1 ? <><span class="start"><StoryText zh="启动服务" en="Start"/></span><span class="stop"><StoryText zh="关闭服务" en="Stop"/></span></> :
+              <><span class="once"><StoryText zh="打开" en="Open"/></span><span class="done"><StoryText zh="已完成" en="Done"/></span></>}
+            </span>
+          </button>)}
+      </div>
+    )}
+    <div class="feedback" aria-live="polite"><span class="light"></span><span id="demo-message"><StoryText zh="试着切换空间，或点一个按键" en="Choose a space or try a key"/></span></div>
+  </div>
+  <div class="caption"><StoryText zh="交互演示 · 不会操作你的电脑" en="Interactive demo · Nothing runs on your Mac"/></div>
+</div>
+<script>
+  const demo = document.querySelector<HTMLElement>('#pad-demo')!;
+  const message = document.querySelector<HTMLElement>('#demo-message')!;
+  const initial = message.innerHTML;
+  const lang = () => document.documentElement.lang==='en' ? 'en' : 'zh';
+  const label = (el:HTMLElement) => el.querySelector('[data-story-locale="'+lang()+'"]')?.textContent;
+  const spaces = [...demo.querySelectorAll<HTMLButtonElement>('[data-space]')];
+  const panels = [...demo.querySelectorAll<HTMLElement>('[data-panel]')];
+  function counts() {
+    const n = new Set([...demo.querySelectorAll<HTMLElement>('[data-command][aria-pressed=true]')].map(b=>b.dataset.command)).size;
+    return lang()==='zh'?n+' 个示例服务运行中':n+' demo service'+(n===1?'':'s')+' running';
+  }
+  spaces.forEach((tab,i)=>tab.addEventListener('click',()=>{
+    spaces.forEach((s,j)=>s.setAttribute('aria-pressed',String(i===j)));
+    panels.forEach((p,j)=>p.hidden=i!==j);
+    message.textContent=label(tab)+'  ·  '+counts();
+  }));
+  demo.querySelectorAll<HTMLButtonElement>('.key').forEach(key=>key.addEventListener('click',()=>{
+    const name=label(key.querySelector('b')!);
+    if (key.dataset.service==='1') {
+      const run=key.getAttribute('aria-pressed')!=='true';
+      demo.querySelectorAll<HTMLButtonElement>('.key').forEach(b=>{ if(b.dataset.command===key.dataset.command)b.setAttribute('aria-pressed',String(run)) });
+      message.textContent=name+(lang()==='zh'?(run?'已启动':'已关闭'):(run?' started':' stopped'))+'  ·  '+counts();
+    } else {
+      key.classList.add('complete');
+      message.textContent=lang()==='zh'?'已模拟打开「'+name+'」':'Simulated opening '+name;
+      window.setTimeout(()=>key.classList.remove('complete'),1800);
+    }
+  }));
+  document.addEventListener('xravity:i18n',()=>{message.innerHTML=initial});
+</script>
+<style>
+  .demo {width:min(100%,394px);position:relative;z-index:2}
+  .deck {background:linear-gradient(130deg,rgba(38,38,41,.98),rgba(21,21,24,.99));padding:15px 14px 12px;border-radius:21px;border:1px solid #ffffff29;box-shadow:0 34px 76px #000b,0 1px 0 #ffffff12 inset}
+  button {font:inherit;color:inherit;appearance:none;border:0;background:transparent;cursor:pointer;letter-spacing:0}
+  button:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+  .space-list {display:flex;align-items:center;gap:4px;padding:4px;border-radius:11px;background:#101012;margin:0 0 14px}
+  .space-list button {flex:1;min-height:35px;font-size:13px;color:#b8b8be;border-radius:8px;transition:background .2s}
+  .space-list button[aria-pressed=true] {background:#39393d;color:#fafafa;font-weight:600}
+  .key-grid:not([hidden]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .key {display:flex;align-items:flex-start;flex-direction:column;background:#323235;border-radius:14px;min-width:0;min-height:111px;padding:11px 10px;color:#f7f7f8;text-align:left;transition:background .2s,transform .14s}
+  .key:hover {background:#404044}
+  .key:active {transform:scale(.957)}
+  .key-top {display:flex;align-items:center;justify-content:space-between;width:100%;padding-bottom:12px}
+  .key i {width:29px;height:29px;border-radius:50%;background:#48484c;color:white;display:grid;place-items:center}
+  .key b {font-size:13.5px;letter-spacing:-.01em;line-height:1.35;overflow-wrap:anywhere}
+  .key-action {font-size:12px;font-weight:460;color:#bebec5;line-height:1.5;margin-top:3px}
+  .key[aria-pressed=true] {background:#f1f1f3;color:#17171a}
+  .key[aria-pressed=true] i {background:#e6bd79;color:#17171a}
+  .live {color:#76501b;font-size:11px;font-weight:650}
+  .stop {color:#49494e}
+  .done {color:var(--accent-soft)}
+  .key:not([aria-pressed=true]) :is(.live,.stop),.key[aria-pressed=true] .start,.key:not(.complete) .done,.complete .once {display:none}
+  .feedback {border-top:1px solid #ffffff17;margin-top:14px;display:flex;align-items:center;gap:8px;padding:12px 5px 1px;color:#c5c5cb;font-weight:400;font-size:12px;min-height:36px}
+  .light {height:6px;width:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px #e9be6b6b}
+  .caption {color:#a0a0a8;text-align:center;font-size:12px;letter-spacing:.04em;margin-top:20px}
+  @media(max-width:415px){.deck{padding:11px 10px}.key-grid:not([hidden]){gap:6px}.key{padding:9px 7px;min-height:98px}.key b{font-size:12px}.key i{width:25px;height:25px}.live{font-size:10px}.key-action,.feedback{font-size:11px}}
+</style>

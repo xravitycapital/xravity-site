@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import T from '../../components/StoryText.astro';
+import PadDemo from '../../components/PadDemo.astro';
+import {pad} from '../../data/control-pad';
+const {repo, release} = pad;
+const art='/images/control-pad/';
+const shots = [
+  ['library','找回工具','Find a tool','还记得“上周用来写周报的那个”？输入用途、时间或助手名字，查看工具来自哪个项目。','Remember “that report tool from last week”? Search by purpose, date or assistant, and see which project it belongs to.'],
+  ['spaces','切换空间','Switch workspaces','给写作、研究、教学各排一套按键。同一个工具可以放进多个空间，切换时服务继续运行。','Arrange separate keys for writing, research and teaching. Reuse a tool across workspaces without interrupting it.'],
+  ['import','分享工具包','Share a toolkit','把一套按键和步骤交给同事。默认只分享按键。脚本要单独勾选，接收人可以选择自己的文件，重复导入时可直接打开已有空间。','Share a set of keys and workflows. Script source is opt-in. Recipients can choose their own files, and new tools require review before use.'],
+] as const;
+const questions=[
+  ['不懂终端也能用吗？','Do I need to know Terminal?','已有工具可以直接放到按键上。适合后台运行的脚本会给出建议。只问一次名称的部分脚本可以改用输入框，需要对话或密码的仍留在终端。','Add your existing tools as keys. Get suggestions for running quietly or using a simple name field. Keep Terminal for interactive commands and passwords.'],
+  ['它会自动运行找到的文件吗？','Will it run files it finds?','不会。查找、导入和首次确认都不会执行脚本。请只运行了解来源的工具。脚本拥有你的账户权限，内容更改后需要再确认。','No. Discovery, import and approval do not execute scripts. Only run tools you trust. Scripts have your account permissions and changes require another review.'],
+  ['它会读取我的 AI 对话吗？','Does it read AI chats?','默认不读取。只有你同意后，才会在本机匹配工具来历，保存短摘要。可以关闭并删除保存的来历。排错说明由你检查、复制和发送。','Off by default. With your permission, it matches local records and saves short excerpts. Turning the feature off removes those matches. You review, copy and send any support request.'],
+  ['分享时会带上项目和私人数据吗？','What travels with a toolkit?','工具包保留名称、分组、按键和工作流关系，不包含原始路径绑定、对话、日志和信任。可选脚本和手写说明可能含私人信息，请先预览。外部项目、环境和依赖需要另行准备。','Names, groups, keys and workflow links travel together. Path bindings, chats, logs and trust stay local. Check optional scripts and notes for private data. Project files and dependencies are separate.'],
+  ['为什么只有源代码？','How do I install this release?','本次提供 MIT 许可的源代码。使用装有完整 Xcode 的 Mac 按仓库里的步骤构建。目前没有提供安装包。请保留 macOS 的安全设置。','This release provides MIT-licensed source. Build locally on a Mac with full Xcode using the repository instructions. No installer is distributed. Leave macOS security settings enabled.']
+] as const;
+---
+<BaseLayout title={pad.fullName+' · Mac 菜单栏遥控器 | Xravity'} description="小令，Mac 菜单栏遥控器。Tinymand. Tiny commands, one tap." image={'https://xravity.xyz'+art+'social.jpg'}>
+  <Nav />
+  <main class="pad-page">
+    <section id="control">
+      <div class="stage">
+        <div class="pad-copy">
+          <div class="name"><img src={art+'icon.png'} width="54" height="54" alt="" />{pad.fullName}<small>v{release}</small></div>
+          <h1><T zh="小令，Mac " en="Tinymand. "/><br/><em><span data-story-locale="zh" lang="zh-CN">菜单栏遥控器。</span><span data-story-locale="en" lang="en">Tiny commands, <span class="phrase">one tap.</span></span></em></h1>
+          <p class="intro"><T zh="把散落的脚本、应用和本地服务放进 Mac 菜单栏。点一下就能运行，随时看哪些还开着。" en="Keep scripts, apps and local services in your Mac menu bar. Launch a tool and see what’s still running."/></p>
+          <div class="buttons"><a class="primary" href={repo}><T zh="在 GitHub 查看" en="View on GitHub"/> <span aria-hidden="true">↗</span></a><a class="line" href="#install"><T zh="如何从源码构建" en="Build from source"/> ↓</a></div>
+          <p class="spec">macOS 15+ &nbsp;·&nbsp; MIT &nbsp;·&nbsp; <T zh="仅提供源码" en="Source only"/></p>
+        </div>
+        <div class="showroom">
+          <svg class="waves" viewBox="0 0 840 420" fill="none" aria-hidden="true">
+            <defs><linearGradient id="thread"><stop stop-color="#d9b36c" stop-opacity="0"/><stop offset=".23" stop-color="#efcf90" stop-opacity=".72"/><stop offset=".85" stop-color="#b89056" stop-opacity=".7"/><stop offset="1" stop-color="#d9b36c" stop-opacity="0"/></linearGradient></defs>
+            {Array.from({length:35},(_,n)=> {
+              const d=Array.from({length:169},(_,i)=>{
+                const t=i/168, f=n/34;
+                return (i===0?'M':'L')+(i*5)+' '+(222+Math.sin(13*t+f*1.9)*54+Math.sin(t*24-f*1.4)*18+(f-.5)*40).toFixed(1)
+              }).join(' ');
+              return <path d={d} stroke="url(#thread)" stroke-width=".74" opacity={n===0||n===34?0.9:0.42}/>
+            })}
+          </svg>
+          <PadDemo />
+        </div>
+      </div>
+    </section>
+    <section id="workflow">
+      <div class="rail">
+        <div class="cap"><T zh="真实界面 · 示例数据" en="App screens · Sample data"/></div>
+        <h2><T zh="从一次对话，到每天都用" en="From one conversation to everyday use"/></h2>
+        <div class="features">
+          <div class="pick">
+            {shots.map((s,i)=><button aria-pressed={i===0} aria-controls={'screen-'+i} data-view={i}>
+              <span class="no">0{i+1}</span><span><b><T zh={s[1]} en={s[2]}/></b><span class="explain"><T zh={s[3]} en={s[4]}/></span></span>
+            </button>)}
+          </div>
+          <div class="glass">
+            {shots.map((s,i)=><figure id={'screen-'+i} hidden={i!==0}>
+              {['zh-Hans','en'].map(lang=><a class="shot" data-story-locale={lang==='en'?'en':'zh'} href={art+s[0]+'-'+lang+'.webp'} target="_blank" rel="noopener">
+                <img src={art+s[0]+'-'+lang+'.webp'} loading="lazy" alt={lang==='en'?s[2]:s[1]}/>
+                <span>{lang==='en'?'Open full size ↗':'查看大图 ↗'}</span>
+              </a>)}
+            </figure>)}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="install"><div class="rail install-grid">
+      <div>
+        <div class="cap"><T zh="获取源码" en="Get the source"/></div>
+        <h2><T zh="在你的 Mac 上构建" en="Build on your Mac"/></h2>
+        <p><T zh="本版仅提供源代码，暂无安装包。请在运行 macOS 15 或更高版本的 Mac 上使用完整 Xcode 构建。已在 Apple 芯片上测试。" en="Source only. No installer is available. Build locally with Xcode on macOS 15 or later. Tested on Apple silicon."/></p>
+        <div class="buttons"><a class="primary" href={repo+'/releases/tag/v'+release}><T zh={'获取 '+release+' 源码'} en={'Get '+release+' source'}/> ↗</a><a class="line" href={repo+'#build'}><T zh="构建指南" en="Build guide"/> ↗</a></div>
+      </div>
+      <div class="faq">
+        {questions.map(q=><details><summary><T zh={q[0]} en={q[1]}/></summary><p><T zh={q[2]} en={q[3]}/></p></details>)}
+        <div class="more"><a href={repo+'/blob/main/Docs/Privacy.md'}><T zh="应用隐私说明" en="App privacy"/> ↗</a><a href={repo+'/issues'}><T zh="反馈问题" en="Report an issue"/> ↗</a></div>
+      </div>
+    </div></section>
+  </main>
+  <Footer />
+</BaseLayout>
+<script>
+  const names = [...document.querySelectorAll<HTMLButtonElement>('button[data-view]')];
+  names.forEach((button,i)=>button.addEventListener('click',()=>names.forEach((s,j)=>{
+    s.setAttribute('aria-pressed',String(i===j));
+    document.getElementById('screen-'+j)!.hidden = i!==j;
+  })));
+</script>
+<style>
+  .pad-page{overflow:clip}
+  #control {background:radial-gradient(ellipse at 78% 49%,#9677441a,transparent 46%);padding:clamp(144px,20svh,206px) 5vw clamp(76px,12svh,142px)}
+  .stage,.rail{width:min(1170px,100%);margin:0 auto}
+  .stage{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center}
+  .name{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:23px;letter-spacing:-.045em;font-weight:590}
+  .name img{margin-left:-5px}
+  .name small{font:12px var(--font-mono);color:var(--text-light);letter-spacing:.02em}
+  .pad-copy{position:relative;z-index:2}
+  h1{font-family:var(--font-sans);font-size:clamp(43px,5.05vw,73px);line-height:1.13;letter-spacing:-.045em;font-weight:790;margin:32px 0 26px}
+  :global(html:lang(en)) h1{font-size:clamp(42px,4.75vw,68px);letter-spacing:-.064em;line-height:1.03;font-weight:680}
+  h1 em{font-style:normal;color:var(--accent)}
+  .phrase{white-space:nowrap}
+  .intro,#install p{color:var(--text-muted);font-size:17px;line-height:1.87;max-width:26em;text-wrap:pretty}
+  .buttons{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin:34px 0 19px}
+  .primary,.line{font-size:14px;font-weight:600;letter-spacing:.015em;text-decoration:none}
+  .primary{padding:0 21px;min-height:50px;display:inline-flex;align-items:center;gap:16px;border-radius:5px;background:var(--text);color:var(--bg)}
+  .primary:hover{background:var(--accent-soft)}
+  .line{color:var(--text);border-bottom:1px solid #ffffff38;padding:5px 0}
+  .line:hover,.more a:hover{color:var(--accent)}
+  .spec{color:var(--text-light);font-size:12px;font-family:var(--font-mono);letter-spacing:.02em}
+  .showroom{position:relative;display:grid;place-items:center}
+  .waves{position:absolute;width:166%;max-width:none;top:42%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+  #workflow,#install{padding:110px 5vw}
+  #workflow{background:var(--bg-alt)}
+  #install{background:var(--bg);scroll-margin-top:42px}
+  .cap{font-size:12px;letter-spacing:.15em;font-weight:600;color:var(--accent-soft);display:flex;align-items:center;gap:14px}
+  .cap::after{content:"";width:48px;height:1px;background:var(--accent);opacity:.68}
+  h2{margin:18px 0 35px;font-size:clamp(31px,3.65vw,51px);font-weight:665;line-height:1.23;letter-spacing:-.045em;text-wrap:balance}
+  .features{display:grid;grid-template-columns:.78fr 1.65fr;align-items:center;gap:6%}
+  .pick{align-self:center}
+  .pick button{display:flex;align-items:baseline;gap:20px;width:100%;border:0;background:none;border-top:1px solid var(--border-strong);text-align:left;padding:26px 0;font-family:inherit;color:var(--text-light)}
+  .pick button:last-child{border-bottom:1px solid var(--border-strong)}
+  .no{color:var(--text-light);font:13px var(--font-mono)}
+  b{display:block;font-size:23px;font-weight:590;letter-spacing:-.025em}
+  .pick button:is([aria-pressed=true],:hover) b{color:var(--text)}
+  .pick button[aria-pressed=true] .no{color:var(--accent)}
+  .explain{display:none}
+  .pick button[aria-pressed=true] .explain{margin-top:12px;display:block;font-size:15px;line-height:1.85;color:var(--text-muted)}
+  .glass{min-width:0;display:grid;place-items:center;height:clamp(380px,43vw,540px);border:1px solid var(--border-strong);border-radius:16px;background:radial-gradient(ellipse at 58% 40%,#453929,#141417 80%);padding:22px}
+  figure{width:100%;height:100%;min-height:0;position:relative}
+  .shot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-decoration:none;font-size:12px;color:var(--text-muted)}
+  .shot img{width:auto;max-height:calc(100% - 38px);height:auto;max-width:100%;border-radius:10px;box-shadow:0 22px 45px #0008;object-fit:contain}
+  .install-grid{display:grid;grid-template-columns:.93fr 1fr;gap:9%}
+  .install-grid h2{margin-bottom:20px}
+  .faq details{border-top:1px solid var(--border-strong)}
+  .faq summary{list-style:none;display:flex;justify-content:space-between;gap:15px;align-items:center;padding:20px 0;font-weight:550;cursor:pointer}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-weight:350;font-size:22px;color:var(--accent)}
+  .faq details[open] summary::after{content:"−"}
+  #install .faq p{font-size:14px;padding:0 0 22px;max-width:100%}
+  .more{display:flex;gap:24px;padding-top:20px;font-size:14px;border-top:1px solid var(--border-strong)}
+  .more a{color:var(--text);text-decoration:none}
+  .pad-page :is(button,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  @media(max-width:960px){.stage{gap:6%}.intro{font-size:15px}.showroom{width:100%}.features{grid-template-columns:.85fr 1.4fr;gap:4%}.pick button{gap:12px}.install-grid{gap:5%}.buttons{gap:16px}}
+  @media(max-width:800px){#control{padding:117px 6vw 54px}.stage,.features,.install-grid{grid-template-columns:1fr;gap:36px}.stage{max-width:540px}.waves{width:160%}h1,:global(html:lang(en)) h1{font-size:clamp(40px,8vw,61px);margin:19px 0}.name{font-size:21px}.name img{width:46px;height:46px}.buttons{margin:24px 0 12px}.primary{min-height:46px;padding:0 15px}.spec{font-size:11px}.glass{height:clamp(285px,65vw,435px);padding:13px}#workflow,#install{padding:70px 6vw}.pick button{padding:15px 0}b{font-size:19px}.install-grid .buttons{gap:12px}.intro,#install p{font-size:15px}.install-grid{gap:22px}}
+  @media(max-width:380px){:global(html:lang(en)) h1{font-size:9.2vw}#control{padding-top:100px}.primary,.line{font-size:13px}.spec{font-size:10px}.name small{font-size:11px}.intro{font-size:14px}.buttons{gap:13px}}
+</style>

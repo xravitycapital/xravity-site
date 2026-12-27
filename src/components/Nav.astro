@@ -1,4 +1,5 @@
 ---
+import { pad } from '../data/control-pad';
 import siteData from '../data/site.json';
 import StoryText from './StoryText.astro';
 import copy from '../../public/data/translations.json';
@@ -33,9 +34,10 @@ const showGallery = siteData.gallery.photos.some(photo => photo.caption?.toLower
 
   <ul class="nav-links" id="navLinks">
     {items.filter(([,key]) => key !== 'nav_gallery' || showGallery).map(([href,key]) =>
-      <li><a href={href} class:list={{ active: href === '/#hero' ? path === '/' : href === path + '/' }}>
+      <><li><a href={href} class:list={{ active: href === '/#hero' ? path === '/' : href === path + '/' }}>
         <StoryText zh={copy.zh[key]} en={copy[key]} />
       </a></li>
+      {key === 'tiljot_name' && <li><a class:list={{ active: path === '/'+pad.slug }} href={`/${pad.slug}/`}><StoryText zh={pad.nameZh} en={pad.name} /></a></li>}</>
     )}
     <li class="nav-lang-item">
       <button class="lang-toggle" id="langToggle" title="Switch language" data-i18n-title="switch_lang">EN | 中文</button>
@@ -45,6 +47,15 @@ const showGallery = siteData.gallery.photos.some(photo => photo.caption?.toLower
 </nav>
 
 <style>
+  @media (min-width:901px) and (max-width:1200px) {
+    #nav .nav-context {display:none}
+    #nav .nav-links{gap:clamp(12px,1.6vw,20px)}
+  }
+  @media (min-width:901px) and (max-width:1020px) {
+    #nav .nav-links{gap:12px}
+    #nav .nav-links a{font-size:12px}
+    #nav .nav-logo img{width:122px}
+  }
   @media (min-width: 901px) and (max-width: 1100px) {
     .nav-links { gap: 1.2rem; }
     .lang-toggle { margin-left: 0; }
