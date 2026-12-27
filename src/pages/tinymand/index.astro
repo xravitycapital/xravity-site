@@ -5,11 +5,13 @@ import Footer from '../../components/Footer.astro';
 import T from '../../components/StoryText.astro';
 import PadDemo from '../../components/PadDemo.astro';
 import {pad} from '../../data/control-pad';
-const {repo, release} = pad;
+const {repo, release, appleSilicon, campaign} = pad;
+const releaseURL = repo + '/releases/tag/v' + release;
+const download = repo + '/releases/download/v' + release + '/' + appleSilicon.file;
 const art='/images/control-pad/';
 const shots = [
   ['start','选好第一个按键','Set up your first key','选择一个项目文件夹，只留意里面的新脚本。也能只查找一次，或者稍后再说。','Choose one project folder to watch, search your Mac once or skip setup until later.'],
-  ['assistant','接住助手做好的工具','Review a tool from your assistant','Codex 或 Claude 可以建议网页、结果位置和工作空间。先核对，再放上按键。确认不会运行脚本。','Codex or Claude can suggest a local page, output folder and workspace. Review the script and settings before you run anything.'],
+  ['assistant','核对助手做好的工具','Review a tool from your assistant','Codex 或 Claude 可以建议网页、结果位置和工作空间。先核对，再放上按键。确认不会运行脚本。','Codex or Claude can suggest a local page, output folder and workspace. Review the script and settings before you run anything.'],
   ['ready','一键进入本地网页','Start and open a local page','服务就绪后再打开网页。再次点按就能回来，关闭服务需要单独确认。工作流也能等服务就绪。','Wait for the service to be ready, then open its page. Tap again to return. Stopping is separate and requires confirmation. Workflows can wait for readiness too.'],
   ['report','找到这次的报表','Find this run’s report','结果提示直接带你去访达。文件名每天都变也没关系，工具可报告本次文件名，由小令核对。','Go straight to Finder. Even if the file name changes daily, a tool can report it and Tinymand will check for a new or updated file.'],
   ['maintenance','备份与修复','Back up and repair','在本机保存按键和空间。项目搬家后，先核对路径再批量修复，原来的按键和历史都会保留。','Save your keys and workspaces locally. After moving a project, preview path matches and repair multiple keys without losing their history.'],
@@ -21,10 +23,13 @@ const questions=[
   ['怎样接入 Codex 或 Claude？','How do I connect Codex or Claude?','在小令的设置中复制助手规则，贴到项目说明里。助手登记完成后，你可以在遥控器上核对文件。无需登录小令。','Copy the assistant instructions in Settings into your project instructions. Review each registered tool on the pad. No Tinymand account is required.'],
   ['它会读取我的 AI 对话吗？','Does it read AI chats?','默认不读取。只有你同意后，才会在本机匹配工具来历，保存短摘要。可以关闭并删除保存的来历。排错说明由你检查、复制和发送。','Off by default. With your permission, it matches local records and saves short excerpts. Turning the feature off removes those matches. You review, copy and send any support request.'],
   ['分享时会带上项目和私人数据吗？','What travels with a toolkit?','工具包保留名称、分组、按键和工作流关系，不包含原始路径绑定、对话、日志和信任。可选脚本和手写说明可能含私人信息，请先预览。外部项目、环境和依赖需要另行准备。','Names, groups, keys and workflow links travel together. Path bindings, chats, logs and trust stay local. Check optional scripts and notes for private data. Project files and dependencies are separate.'],
-  ['为什么只有源代码？','How do I install this release?','本次提供 MIT 许可的源代码。使用装有完整 Xcode 的 Mac 按仓库里的步骤构建。目前没有提供安装包。请保留 macOS 的安全设置。升级前先退出旧版。','This release provides MIT-licensed source. Build locally on a Mac with full Xcode using the repository instructions. No installer is distributed. Keep macOS security protections enabled. Quit the old version before upgrading.']
+  ['我的 Mac 能安装吗？','Will it work on my Mac?','点左上角苹果菜单，选择「关于本机」。芯片显示 Apple M 系列，系统为 macOS 15 或更新版本，就可以下载。Intel Mac 目前可从源码构建。','Choose About This Mac from the Apple menu. The DMG is for Macs with an Apple M-series chip and macOS 15 or later. Intel users can build from source.'],
+  ['需要付费或注册吗？','Do I need an account or payment method?','1.2.0 免费下载，无需注册或绑定支付方式。推广结束不会自动扣费，已下载的版本没有使用期限。源码采用 MIT 许可。','Version 1.2.0 is free to download. No account or payment details are required. Your copy has no expiry date or automatic charges. The source is available under the MIT license.'],
+  ['升级会丢掉原来的按键吗？','Will upgrading keep my keys?','会保留原资料库。请先退出旧版，再把新版拖到「应用程序」并替换旧版。不要同时启动两个版本。需要回退时请先备份资料库。','Upgrades keep your library. Quit the old app, then replace it in Applications. Avoid running two versions at the same time. Back up your library before downgrading.'],
+  ['下载或安装失败怎么办？','What if installation fails?','请核对芯片和系统版本，从这里重新下载。如果 macOS 报告文件损坏，请停止安装并核对下方的 SHA256 或反馈问题。请保留系统安全设置。','Check the chip and macOS version and download a fresh copy here. If macOS reports a damaged file, stop and compare the SHA256 below or report the issue. Keep system protections enabled.']
 ] as const;
 ---
-<BaseLayout title={pad.fullName+' · Mac 菜单栏遥控器 | Xravity'} description="小令，Mac 菜单栏遥控器。Tinymand. Tiny commands, one tap." image={'https://xravity.xyz'+art+'social.jpg'}>
+<BaseLayout title={pad.fullName+' · Mac 菜单栏遥控器 | Xravity'} description="小令，Mac 菜单栏遥控器。免费下载 Apple 芯片版，支持 macOS 15 及以上。Tinymand. Tiny commands, one tap. Free download for Apple silicon." image={'https://xravity.xyz'+art+'social.jpg'}>
   <Nav />
   <main class="pad-page">
     <section id="control">
@@ -33,8 +38,18 @@ const questions=[
           <div class="name"><img src={art+'icon.png'} width="54" height="54" alt="" />{pad.fullName}<small>v{release}</small></div>
           <h1><T zh="小令，Mac " en="Tinymand. "/><br/><em><span data-story-locale="zh" lang="zh-CN">菜单栏遥控器。</span><span data-story-locale="en" lang="en">Tiny commands, <span class="phrase">one tap.</span></span></em></h1>
           <p class="intro"><T zh="把散落的脚本、应用和本地服务放进 Mac 菜单栏。点一次打开工作台，任务完成后直接找到报表。" en="Keep scripts, apps and local services in your Mac menu bar. Open your dashboard in one tap and find the report when it’s done."/></p>
-          <div class="buttons"><a class="primary" href={repo}><T zh="在 GitHub 查看" en="View on GitHub"/> <span aria-hidden="true">↗</span></a><a class="line" href="#install"><T zh="如何从源码构建" en="Build from source"/> ↓</a></div>
-          <p class="spec">macOS 15+ &nbsp;·&nbsp; MIT &nbsp;·&nbsp; <T zh="仅提供源码" en="Source only"/></p>
+          <div class="buttons">
+            <a class="primary" href={download} data-analytics-id="tinymand-120-hero">
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+              <T zh="免费下载 · Apple 芯片版" en="Free download for Apple silicon"/>
+            </a>
+            <a class="line" href="#install"><T zh="如何安装" en="How to install"/> ↓</a>
+          </div>
+          <p class="spec">macOS 15+ &nbsp;·&nbsp; DMG {appleSilicon.size} &nbsp;·&nbsp; <T zh="已通过 Apple 公证" en="Notarized by Apple"/></p>
+          <p class="campaign" data-launch-start={campaign.start} data-launch-end={campaign.end} hidden>
+            <T zh="首月免费推广至 2027 年 1 月 27 日" en="Free launch campaign until January 27, 2027"/>
+          </p>
+          <a class="source" href={repo}><T zh="在 GitHub 查看 MIT 源码" en="View MIT source on GitHub"/> ↗</a>
         </div>
         <div class="showroom">
           <svg class="waves" viewBox="0 0 840 420" fill="none" aria-hidden="true">
@@ -74,20 +89,43 @@ const questions=[
     </section>
     <section id="install"><div class="rail install-grid">
       <div>
-        <div class="cap"><T zh="获取源码" en="Get the source"/></div>
-        <h2><T zh="在你的 Mac 上构建" en="Build on your Mac"/></h2>
-        <p><T zh="本版仅提供源代码，暂无安装包。请在运行 macOS 15 或更高版本的 Mac 上使用完整 Xcode 构建。已在 Apple 芯片上测试。" en="Source only. No installer is available. Build locally with Xcode on macOS 15 or later. Tested on Apple silicon."/></p>
-        <div class="buttons"><a class="primary" href={repo+'/releases/tag/v'+release}><T zh={'获取 '+release+' 源码'} en={'Get '+release+' source'}/> ↗</a><a class="line" href={repo+'#build'}><T zh="构建指南" en="Build guide"/> ↗</a></div>
+        <div class="cap"><T zh="下载与安装" en="Download and install"/></div>
+        <h2><T zh="三步装好小令" en="Install in three steps"/></h2>
+        <p><T zh="适用于 Apple M 系列芯片的 Mac。需要 macOS 15 或更高版本，无需 Xcode。升级前请先退出旧版。" en="For Apple M-series Macs on macOS 15 or later. No Xcode needed. Quit any older version before upgrading."/></p>
+        <ol class="install-steps">
+          <li><T zh="下载并打开 DMG 文件。" en="Download and open the DMG."/></li>
+          <li><T zh="把小令拖入「应用程序」，再弹出磁盘映像。" en="Drag Tinymand into Applications, then eject the disk image."/></li>
+          <li><T zh="从「应用程序」打开小令，点菜单栏星芒，选一个项目文件夹或直接添加文件。" en="Open Tinymand from Applications. Click the star in the menu bar, then choose a folder or add a file."/></li>
+        </ol>
+        <div class="buttons">
+          <a class="primary" href={download} data-analytics-id="tinymand-120-install"><T zh="下载 Apple 芯片版" en="Download for Apple silicon"/> ↓</a>
+          <a class="line" href={releaseURL}><T zh="查看发行说明" en="Release notes"/> ↗</a>
+        </div>
+        <div class="build-links"><T zh="使用 Intel Mac？" en="Using an Intel Mac?"/> <a href={repo+'#build'}><T zh="从源码构建" en="Build from source"/> ↗</a></div>
+        <details class="verify"><summary><T zh="核对安装包 SHA256" en="Verify the DMG checksum"/></summary>
+          <code>{appleSilicon.sha256}</code>
+        </details>
       </div>
       <div class="faq">
         {questions.map(q=><details><summary><T zh={q[0]} en={q[1]}/></summary><p><T zh={q[2]} en={q[3]}/></p></details>)}
-        <div class="more"><a href={repo+'/blob/main/Docs/AGENTS.md'}><T zh="助手接入指南" en="Assistant setup"/></a><a href={repo+'/blob/main/Docs/Privacy.md'}><T zh="应用隐私说明" en="App privacy"/> ↗</a><a href={repo+'/issues'}><T zh="反馈问题" en="Report an issue"/> ↗</a></div>
+        <div class="more"><a href={repo+'/blob/main/Docs/AGENTS.md'}><T zh="助手接入指南" en="Assistant setup"/></a><a href={repo+'/blob/main/Docs/Privacy.md'}><T zh="应用隐私说明" en="App privacy"/> ↗</a><a href={repo+'/issues/new/choose'}><T zh="反馈问题" en="Report an issue"/> ↗</a></div>
       </div>
     </div></section>
   </main>
   <Footer />
 </BaseLayout>
 <script>
+  const promo = document.querySelector<HTMLElement>('[data-launch-end]');
+  if (promo) {
+    const start = Date.parse(promo.dataset.launchStart!);
+    const end = Date.parse(promo.dataset.launchEnd!);
+    function syncCampaign() {
+      const now = Date.now();
+      promo!.hidden = !(now >= start && now < end);
+      if (now < end) window.setTimeout(syncCampaign, Math.min(end - now, 86400000));
+    }
+    syncCampaign();
+  }
   const names = [...document.querySelectorAll<HTMLButtonElement>('button[data-view]')];
   names.forEach((button,i)=>button.addEventListener('click',()=>names.forEach((s,j)=>{
     s.setAttribute('aria-pressed',String(i===j));
@@ -115,6 +153,18 @@ const questions=[
   .line{color:var(--text);border-bottom:1px solid #ffffff38;padding:5px 0}
   .line:hover,.more a:hover{color:var(--accent)}
   .spec{color:var(--text-light);font-size:12px;font-family:var(--font-mono);letter-spacing:.02em}
+  .campaign{font-size:13px;color:var(--accent-soft);margin:12px 0 0;line-height:1.6}
+  .source,.build-links,.verify summary{font-size:14px;color:var(--text-muted);line-height:1.6}
+  .source{display:inline-block;margin-top:15px;text-underline-offset:4px}
+  .build-links a,.source:hover,.verify summary:hover{color:var(--text)}
+  .verify{margin-top:14px}
+  .verify summary{cursor:pointer}
+  .verify code{display:block;overflow-wrap:anywhere;max-width:100%;font-size:13px;color:var(--text-muted);line-height:1.6;padding:10px 0;user-select:all}
+  .install-grid>div{min-width:0}
+  .install-steps{padding:0 0 0 1.4em;margin:1.4em 0;font-size:16px;color:var(--text);line-height:1.65}
+  .install-steps li{padding-left:6px;margin:10px 0}
+  .install-steps li::marker{color:var(--accent);font-family:var(--font-mono);font-size:13px}
+  .primary svg{flex:none}
   .showroom{position:relative;display:grid;place-items:center}
   .waves{position:absolute;width:166%;max-width:none;top:42%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
   #workflow,#install{padding:110px 5vw}
@@ -150,5 +200,6 @@ const questions=[
   .pad-page :is(button,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
   @media(max-width:960px){.stage{gap:6%}.intro{font-size:15px}.showroom{width:100%}.features{grid-template-columns:.85fr 1.4fr;gap:4%}.pick button{gap:12px}.install-grid{gap:5%}.buttons{gap:16px}}
   @media(max-width:800px){#control{padding:117px 6vw 54px}.stage,.features,.install-grid{grid-template-columns:1fr;gap:36px}.stage{max-width:540px}.waves{width:160%}h1,:global(html:lang(en)) h1{font-size:clamp(40px,8vw,61px);margin:19px 0}.name{font-size:21px}.name img{width:46px;height:46px}.buttons{margin:24px 0 12px}.primary{min-height:46px;padding:0 15px}.spec{font-size:11px}.glass{height:clamp(285px,65vw,435px);padding:13px}#workflow,#install{padding:70px 6vw}.pick button{padding:15px 0}b{font-size:19px}.install-grid .buttons{gap:12px}.intro,#install p{font-size:15px}.install-grid{gap:22px}}
+  @media(max-width:440px){.pad-copy .primary{gap:8px;min-width:0;padding:0 12px}.install-steps{font-size:15px}.spec{line-height:1.8}.pad-copy .buttons{row-gap:10px}.pad-copy .primary{font-size:13px}}
   @media(max-width:380px){:global(html:lang(en)) h1{font-size:9.2vw}#control{padding-top:100px}.primary,.line{font-size:13px}.spec{font-size:10px}.name small{font-size:11px}.intro{font-size:14px}.buttons{gap:13px}}
 </style>
