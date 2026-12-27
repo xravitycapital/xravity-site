@@ -29,7 +29,7 @@ const questions=[
   ['下载或安装失败怎么办？','What if installation fails?','请核对芯片和系统版本，从这里重新下载。如果 macOS 报告文件损坏，请停止安装并核对下方的 SHA256 或反馈问题。请保留系统安全设置。','Check the chip and macOS version and download a fresh copy here. If macOS reports a damaged file, stop and compare the SHA256 below or report the issue. Keep system protections enabled.']
 ] as const;
 ---
-<BaseLayout title={pad.fullName+' · Mac 菜单栏遥控器 | Xravity'} description="小令，Mac 菜单栏遥控器。免费下载 Apple 芯片版，支持 macOS 15 及以上。Tinymand. Tiny commands, one tap. Free download for Apple silicon." image={'https://xravity.xyz'+art+'social.jpg'}>
+<BaseLayout title={pad.fullName+' · Mac 菜单栏遥控器 | Xravity'} description="小令，Mac 菜单栏遥控器。免费下载 Apple 芯片版，支持 macOS 15 及以上。Tinymand. Tiny commands, one tap. Free download for Apple silicon." image={'https://xravity.xyz'+art+'social-120.jpg'}>
   <Nav />
   <main class="pad-page">
     <section id="control">
@@ -49,7 +49,13 @@ const questions=[
           <p class="campaign" data-launch-start={campaign.start} data-launch-end={campaign.end} hidden>
             <T zh="首月免费推广至 2027 年 1 月 27 日" en="Free launch campaign until January 27, 2027"/>
           </p>
-          <a class="source" href={repo}><T zh="在 GitHub 查看 MIT 源码" en="View MIT source on GitHub"/> ↗</a>
+          <div class="support">
+            <button class="watch" type="button" aria-haspopup="dialog" aria-controls="demo-film">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M8 6.5 13.5 10 8 13.5Z" fill="currentColor" stroke="none"/></svg>
+              <T zh="看 30 秒演示" en="Watch the 30s demo"/>
+            </button>
+            <a class="source" href={repo}><T zh="在 GitHub 查看 MIT 源码" en="MIT source on GitHub"/> ↗</a>
+          </div>
         </div>
         <div class="showroom">
           <svg class="waves" viewBox="0 0 840 420" fill="none" aria-hidden="true">
@@ -66,6 +72,14 @@ const questions=[
         </div>
       </div>
     </section>
+    <dialog id="demo-film" aria-labelledby="demo-title">
+      <div class="film-head">
+        <strong id="demo-title"><T zh="小令操作演示" en="Tinymand walkthrough"/></strong>
+        <button class="dismiss" type="button"><T zh="关闭" en="Close"/> ×</button>
+      </div>
+      <video muted playsinline controls preload="none" aria-labelledby="demo-title" aria-describedby="demo-summary"></video>
+      <p id="demo-summary"><T zh="使用示例工具演示。先核对助手登记的脚本，再点「启动并打开」。生成报表后，点「在访达中显示」找到文件。" en="Sample tools. Review a script from your assistant, then use Start & Open. After a report runs, select Show in Finder to locate the file."/></p>
+    </dialog>
     <section id="workflow">
       <div class="rail">
         <div class="cap"><T zh="1.2 真实界面 · 示例数据" en="1.2 app screens · Sample data"/></div>
@@ -115,6 +129,28 @@ const questions=[
   <Footer />
 </BaseLayout>
 <script>
+  const viewer = document.querySelector<HTMLDialogElement>('#demo-film')!;
+  const video = viewer.querySelector('video')!;
+  const trigger = document.querySelector<HTMLButtonElement>('.pad-copy .watch')!;
+  trigger.addEventListener('click', () => {
+    const locale = document.documentElement.lang === 'en' ? 'en' : 'zh-Hans';
+    const source = '/film/tinymand-1.2.0-' + locale + '.mp4';
+    if (typeof viewer.showModal !== 'function') {
+      window.location.assign(source);
+      return;
+    }
+    video.src = source;
+    viewer.showModal();
+    video.play().catch(() => { /* Native playback controls remain available. */ });
+  });
+  viewer.querySelector('.dismiss')!.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    trigger.focus({preventScroll:true});
+  });
   const promo = document.querySelector<HTMLElement>('[data-launch-end]');
   if (promo) {
     const start = Date.parse(promo.dataset.launchStart!);
@@ -155,7 +191,16 @@ const questions=[
   .spec{color:var(--text-light);font-size:12px;font-family:var(--font-mono);letter-spacing:.02em}
   .campaign{font-size:13px;color:var(--accent-soft);margin:12px 0 0;line-height:1.6}
   .source,.build-links,.verify summary{font-size:14px;color:var(--text-muted);line-height:1.6}
-  .source{display:inline-block;margin-top:15px;text-underline-offset:4px}
+  .support{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:18px}
+  .source{display:inline-block;text-underline-offset:4px}
+  .watch,.dismiss{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;font-weight:520;color:var(--text);background:none;padding:3px 0;border:0;cursor:pointer}
+  .watch svg{color:var(--accent-soft)}
+  .watch:hover,.dismiss:hover{color:var(--accent-soft)}
+  #demo-film{width:min(94vw,1040px);max-height:92dvh;margin:auto;padding:0;overflow:auto;background:#151518;color:var(--text);border:1px solid var(--border-strong);border-radius:18px;box-shadow:0 24px 80px #000a}
+  #demo-film::backdrop{background:#030305dc}
+  #demo-film video{display:block;width:100%;max-height:68dvh;aspect-ratio:16/9;background:#0b0b0e}
+  .film-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:15px}
+  #demo-summary{margin:0;padding:14px 20px;font-size:14px;line-height:1.55;color:var(--text-muted)}
   .build-links a,.source:hover,.verify summary:hover{color:var(--text)}
   .verify{margin-top:14px}
   .verify summary{cursor:pointer}
