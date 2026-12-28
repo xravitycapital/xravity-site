@@ -5,9 +5,11 @@ import Footer from '../../components/Footer.astro';
 import T from '../../components/StoryText.astro';
 import PadDemo from '../../components/PadDemo.astro';
 import {pad} from '../../data/control-pad';
-const {repo, release, appleSilicon, campaign} = pad;
+const {repo, release, appleSilicon, windows, campaign} = pad;
 const releaseURL = repo + '/releases/tag/v' + release;
 const download = repo + '/releases/download/v' + release + '/' + appleSilicon.file;
+const winRelease = windows.repo + '/releases/tag/v' + windows.release;
+const winDownload = windows.repo + '/releases/download/v' + windows.release + '/' + windows.file;
 const art='/images/control-pad/';
 const shots = [
   ['start','选好第一个按键','Set up your first key','选择一个项目文件夹，只留意里面的新脚本。也能只查找一次，或者稍后再说。','Choose one project folder to watch, search your Mac once or skip setup until later.'],
@@ -29,32 +31,40 @@ const questions=[
   ['下载或安装失败怎么办？','What if installation fails?','请核对芯片和系统版本，从这里重新下载。如果 macOS 报告文件损坏，请停止安装并核对下方的 SHA256 或反馈问题。请保留系统安全设置。','Check the chip and macOS version and download a fresh copy here. If macOS reports a damaged file, stop and compare the SHA256 below or report the issue. Keep system protections enabled.']
 ] as const;
 ---
-<BaseLayout title={pad.fullName+' · Mac 菜单栏遥控器 | Xravity'} description="小令，Mac 菜单栏遥控器。免费下载 Apple 芯片版，支持 macOS 15 及以上。Tinymand. Tiny commands, one tap. Free download for Apple silicon." image={'https://xravity.xyz'+art+'social-120.jpg'}>
+<BaseLayout title={pad.fullName+' · Mac 和 Windows 工具遥控器 | Xravity'} description="小令 Tinymand，把常用工具放进 Mac 菜单栏或 Windows 系统托盘。免费下载 macOS 15+ Apple 芯片版和 Windows 11 x64 便携版。Free downloads for Mac and Windows." image={'https://xravity.xyz'+art+'social-120.jpg'}>
   <Nav />
   <main class="pad-page">
     <section id="control">
       <div class="stage">
         <div class="pad-copy">
-          <div class="name"><img src={art+'icon.png'} width="54" height="54" alt="" />{pad.fullName}<small>v{release}</small></div>
-          <h1><T zh="小令，Mac " en="Tinymand. "/><br/><em><span data-story-locale="zh" lang="zh-CN">菜单栏遥控器。</span><span data-story-locale="en" lang="en">Tiny commands, <span class="phrase">one tap.</span></span></em></h1>
-          <p class="intro"><T zh="把散落的脚本、应用和本地服务放进 Mac 菜单栏。点一次打开工作台，任务完成后直接找到报表。" en="Keep scripts, apps and local services in your Mac menu bar. Open your dashboard in one tap and find the report when it’s done."/></p>
-          <div class="buttons">
-            <a class="primary" href={download} data-analytics-id="tinymand-120-hero">
-              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
-              <T zh="免费下载 · Apple 芯片版" en="Free download for Apple silicon"/>
-            </a>
-            <a class="line" href="#install"><T zh="如何安装" en="How to install"/> ↓</a>
+          <div class="name"><img src={art+'icon.png'} width="54" height="54" alt="" />{pad.fullName}</div>
+          <h1><T zh="常用工具，" en="Tinymand. "/><br/><em><span data-story-locale="zh" lang="zh-CN">一键启动。</span><span data-story-locale="en" lang="en">Tiny commands, <span class="phrase">one tap.</span></span></em></h1>
+          <p class="intro"><T zh="把脚本、应用和本地服务放进 Mac 菜单栏或 Windows 系统托盘。一键打开工作台，运行后直达报表。" en="Keep scripts, apps and local services in the Mac menu bar or Windows system tray. Open your dashboard in one tap and find the report when it’s done."/></p>
+          <div class="downloads">
+            <div>
+              <a class="primary" href={download} data-analytics-id="tinymand-120-hero">
+                <T zh="下载 Mac 版" en="Download for Mac"/> ↓
+              </a>
+              <p class="spec">macOS 15+ · Apple <T zh="芯片" en="silicon"/></p>
+              <a class="line" href="#install"><T zh="Mac 安装说明" en="Mac setup"/></a>
+            </div>
+            <div>
+              <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-010-hero">
+                <T zh="下载 Windows 版" en="Download for Windows"/> ↓
+              </a>
+              <p class="spec">Windows 11 x64 · <T zh="未签名" en="Unsigned"/></p>
+              <a class="line" href="#windows"><T zh="Windows 安装说明" en="Windows setup"/></a>
+            </div>
           </div>
-          <p class="spec">macOS 15+ &nbsp;·&nbsp; DMG {appleSilicon.size} &nbsp;·&nbsp; <T zh="已通过 Apple 公证" en="Notarized by Apple"/></p>
           <p class="campaign" data-launch-start={campaign.start} data-launch-end={campaign.end} hidden>
-            <T zh="首月免费推广至 2027 年 1 月 27 日" en="Free launch campaign until January 27, 2027"/>
+            <T zh="Mac 版首月免费推广至 2027 年 1 月 27 日" en="Mac launch offer until January 27, 2027"/>
           </p>
           <div class="support">
             <button class="watch" type="button" aria-haspopup="dialog" aria-controls="demo-film">
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M8 6.5 13.5 10 8 13.5Z" fill="currentColor" stroke="none"/></svg>
-              <T zh="看 30 秒演示" en="Watch the 30s demo"/>
+              <T zh="看 30 秒 Mac 演示" en="Watch the 30s Mac demo"/>
             </button>
-            <a class="source" href={repo}><T zh="在 GitHub 查看 MIT 源码" en="MIT source on GitHub"/> ↗</a>
+            <a class="source" href={repo}><T zh="查看 Mac 版源码" en="Mac source on GitHub"/> ↗</a>
           </div>
         </div>
         <div class="showroom">
@@ -80,9 +90,36 @@ const questions=[
       <video muted playsinline controls preload="none" aria-labelledby="demo-title" aria-describedby="demo-summary"></video>
       <p id="demo-summary"><T zh="使用示例工具演示。先核对助手登记的脚本，再点「启动并打开」。生成报表后，点「在访达中显示」找到文件。" en="Sample tools. Review a script from your assistant, then use Start & Open. After a report runs, select Show in Finder to locate the file."/></p>
     </dialog>
+    <section id="windows" aria-labelledby="win-heading">
+      <div class="rail win-grid">
+        <div>
+          <div class="cap">Windows {windows.release} · ZIP {windows.size}</div>
+          <h2 id="win-heading"><T zh="在 Windows 上使用" en="Get started on Windows"/></h2>
+          <p class="intro"><T zh="适用于 Windows 11 x64，简体中文界面。便携版自带运行库，支持 .bat、.cmd 和 PowerShell 脚本。" en="For Windows 11 x64. The portable app includes its runtime and supports .bat, .cmd and PowerShell scripts. The interface is in Simplified Chinese."/></p>
+          <ol class="install-steps">
+            <li><T zh="下载 ZIP，右键选择「全部解压」，保留文件夹中的所有文件。" en="Download the ZIP and choose Extract All. Keep the files together."/></li>
+            <li><T zh="双击 Tinymand.exe，在任务栏通知区域找到星芒图标。" en="Open Tinymand.exe and find the star in the system tray."/></li>
+            <li><T zh="点击星芒或按 Ctrl + Alt + T，选择项目文件夹。首次确认只保存审核结果，再点一次才会运行。" en="Click the star or press Ctrl + Alt + T and choose a project folder. Review a tool first, then click again to run it."/></li>
+          </ol>
+          <p class="win-note"><T zh="此版本未做 Windows 代码签名。请核对 ZIP 校验值，只运行可信脚本。若系统拦截，请保留安全设置。" en="This build is unsigned. Verify the ZIP checksum and run only trusted scripts. Keep Windows protections enabled if the app is blocked."/></p>
+          <div class="buttons">
+            <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-010-install"><T zh="免费下载 Windows 版" en="Free Windows download"/> ↓</a>
+            <a class="line" href={winRelease}><T zh="发行说明" en="Release notes"/> ↗</a>
+          </div>
+          <details class="verify"><summary><T zh="核对 Windows 压缩包 SHA-256" en="Verify the Windows ZIP checksum"/></summary>
+            <code>{windows.sha256}</code>
+          </details>
+          <div class="build-links"><a href={windows.repo+'/issues/new'}><T zh="反馈 Windows 版问题" en="Report a Windows issue"/> ↗</a></div>
+        </div>
+        <div class="win-shot">
+          <img src={art+'windows-010.png'} width="360" height="418" loading="lazy" alt="Tinymand · Windows"/>
+          <p><T zh="Windows 版遥控器 · 示例数据" en="Windows remote · Sample data"/></p>
+        </div>
+      </div>
+    </section>
     <section id="workflow">
       <div class="rail">
-        <div class="cap"><T zh="1.2 真实界面 · 示例数据" en="1.2 app screens · Sample data"/></div>
+        <div class="cap"><T zh="Mac 1.2 真实界面 · 示例数据" en="Mac 1.2 app screens · Sample data"/></div>
         <h2><T zh="从一次对话，到每天都用" en="From one conversation to everyday use"/></h2>
         <div class="features">
           <div class="pick">
@@ -103,8 +140,8 @@ const questions=[
     </section>
     <section id="install"><div class="rail install-grid">
       <div>
-        <div class="cap"><T zh="下载与安装" en="Download and install"/></div>
-        <h2><T zh="三步装好小令" en="Install in three steps"/></h2>
+        <div class="cap"><T zh={`Mac 版 ${release} · DMG ${appleSilicon.size} · 已通过 Apple 公证`} en={`Mac ${release} · DMG ${appleSilicon.size} · Notarized by Apple`}/></div>
+        <h2><T zh="在 Mac 上安装" en="Install on Mac"/></h2>
         <p><T zh="适用于 Apple M 系列芯片的 Mac。需要 macOS 15 或更高版本，无需 Xcode。升级前请先退出旧版。" en="For Apple M-series Macs on macOS 15 or later. No Xcode needed. Quit any older version before upgrading."/></p>
         <ol class="install-steps">
           <li><T zh="下载并打开 DMG 文件。" en="Download and open the DMG."/></li>
@@ -121,6 +158,7 @@ const questions=[
         </details>
       </div>
       <div class="faq">
+        <h3><T zh="Mac 版常见问题" en="Mac FAQ"/></h3>
         {questions.map(q=><details><summary><T zh={q[0]} en={q[1]}/></summary><p><T zh={q[2]} en={q[3]}/></p></details>)}
         <div class="more"><a href={repo+'/blob/main/Docs/AGENTS.md'}><T zh="助手接入指南" en="Assistant setup"/></a><a href={repo+'/blob/main/Docs/Privacy.md'}><T zh="应用隐私说明" en="App privacy"/> ↗</a><a href={repo+'/issues/new/choose'}><T zh="反馈问题" en="Report an issue"/> ↗</a></div>
       </div>
@@ -212,6 +250,26 @@ const questions=[
   .primary svg{flex:none}
   .showroom{position:relative;display:grid;place-items:center}
   .waves{position:absolute;width:166%;max-width:none;top:42%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+  .downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:490px;gap:14px;margin:28px 0 18px}
+  .downloads .primary{width:100%;padding:0 10px;justify-content:center;gap:9px}
+  .downloads .spec{font-family:inherit;font-size:13px;margin:10px 0 4px;line-height:1.4}
+  .downloads .line{display:inline-block;font-size:13px;color:var(--accent-soft)}
+  .downloads .line:hover{color:var(--text)}
+  #windows{padding:88px 5vw;scroll-margin-top:50px;border-top:1px solid var(--border-strong)}
+  .win-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:5%}
+  .win-grid>div{min-width:0}
+  .win-grid .intro{max-width:33em}
+  .win-grid h2{margin-bottom:18px}
+  .win-grid .buttons{margin:22px 0 16px;gap:12px 24px}
+  .win-note{font-size:14px;line-height:1.65;color:var(--text-muted)}
+  .win-shot{text-align:center;font-size:13px;color:var(--text-muted)}
+  .win-shot img{display:block;margin:0 auto 22px;max-width:100%;height:auto;border-radius:14px;box-shadow:0 18px 50px #0006}
+  .verify{margin-bottom:16px}
+  .faq h3{margin:0 0 16px;font-size:20px}
+  @media(max-width:800px){#windows{padding:64px 6vw}.win-grid{grid-template-columns:1fr;gap:38px}.win-grid .intro{font-size:15px}}
+  @media(max-width:540px),(min-width:801px) and (max-width:1040px){.downloads{gap:12px}.downloads .primary{font-size:13px;line-height:1.28;text-align:center;gap:5px}.downloads .spec{font-size:12px}}
+  @media(max-width:540px){:global(html:lang(en)) .downloads{grid-template-columns:1fr;gap:18px}:global(html:lang(en)) .downloads .spec{display:inline-block;margin-right:10px}}
+  @media(max-width:360px){.downloads{grid-template-columns:1fr}}
   #workflow,#install{padding:110px 5vw}
   #workflow{background:var(--bg-alt)}
   #install{background:var(--bg);scroll-margin-top:42px}

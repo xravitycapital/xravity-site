@@ -19,13 +19,17 @@ import copy from '../../public/data/translations.json';
     </div>
     <DictationSample />
   </div>
-  <a class="container companion" href={`/${pad.slug}/`}>
+  <div class="container companion">
     <img src="/images/control-pad/icon.png" width="74" height="74" alt="" loading="lazy" />
-    <span class="companion-text"><strong>{pad.fullName}</strong>
-      <span><StoryText zh="小令，Mac 菜单栏遥控器。把 AI 做好的工具放进菜单栏，点一下就能用。" en="Tinymand. Tiny commands, one tap. Keep tools built with AI in your menu bar." /></span>
-    </span>
-    <span class="visit"><StoryText zh="免费下载" en="Free download" /> ↗</span>
-  </a>
+    <div class="companion-text">
+      <strong><a href={`/${pad.slug}/`}>{pad.fullName}</a></strong>
+      <span><StoryText zh="从 Mac 菜单栏或 Windows 系统托盘，一键打开常用工具。" en="Launch your tools from the Mac menu bar or Windows system tray." /></span>
+    </div>
+    <div class="visit">
+      <a href={`/${pad.slug}/#install`}><StoryText zh="Mac 版" en="For Mac" /> ↗</a>
+      <a href={`/${pad.slug}/#windows`}><StoryText zh="Windows 版" en="For Windows" /> ↗</a>
+    </div>
+  </div>
 </section>
 <style>
   #products { scroll-margin-top: 60px; background: var(--bg-alt); }
@@ -42,7 +46,9 @@ import copy from '../../public/data/translations.json';
   .companion-text{display:flex;flex-direction:column;gap:3px}
   .companion-text strong{font:650 26px/1.32 var(--font-sans);letter-spacing:-.04em}
   .companion-text>span{color:var(--text-muted);font-size:15px;font-weight:400}
-  .companion .visit{margin-left:auto;color:var(--accent-soft);font-size:14px;white-space:nowrap}
-  .companion:hover .visit{color:white}
-  @media(max-width:760px){.companion{display:grid;grid-template-columns:48px 1fr;gap:10px 14px;align-items:start}.companion img{width:48px;height:48px}.companion .visit{grid-column:2;margin:0}.companion-text strong{font-size:21px}.companion-text>span{font-size:14px}}
+  .companion strong a{border:0;font:inherit;min-height:0;color:inherit}
+  .companion strong a:hover{color:var(--accent-soft)}
+  .companion .visit{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;margin-left:auto;color:var(--accent-soft);font-size:14px;white-space:nowrap}
+  .companion .visit a{gap:5px;white-space:nowrap}
+  @media(max-width:760px){.companion{display:grid;grid-template-columns:48px 1fr;gap:10px 14px;align-items:start}.companion img{width:48px;height:48px}.companion .visit{grid-column:2;margin:0;gap:4px 18px}.companion-text strong{font-size:21px}.companion-text>span{font-size:14px}}
 </style>
