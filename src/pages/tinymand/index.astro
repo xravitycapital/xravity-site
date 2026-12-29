@@ -52,7 +52,7 @@ const questions=[
               <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-011-hero">
                 <T zh="下载 Windows 版" en="Download for Windows"/> ↓
               </a>
-              <p class="spec">Windows 11 x64 · <T zh="未签名" en="Unsigned"/></p>
+              <p class="spec">Windows 11 x64 · <T zh="未签名 ZIP" en="Unsigned ZIP"/></p>
               <a class="line" href="#windows"><T zh="Windows 安装说明" en="Windows setup"/></a>
             </div>
           </div>
@@ -120,13 +120,21 @@ const questions=[
             <li><T zh="双击 Tinymand.exe，在任务栏通知区域找到星芒图标。" en="Open Tinymand.exe and find the star in the system tray."/></li>
             <li><T zh="点击星芒或按 Ctrl + Alt + T，选择项目文件夹。首次确认只保存审核结果，再点一次才会运行。" en="Click the star or press Ctrl + Alt + T and choose a project folder. Review a tool first, then click again to run it."/></li>
           </ol>
-          <p class="win-note"><T zh="此版本未做 Windows 代码签名。请核对 ZIP 校验值，只运行可信脚本。若系统拦截，请保留安全设置。" en="This build is unsigned. Verify the ZIP checksum and run only trusted scripts. Keep Windows protections enabled if the app is blocked."/></p>
+          <p class="win-note"><T zh="目前免费提供 ZIP 便携版，程序未签名。Microsoft Store 版尚未上架，商店签名不适用于这里或 GitHub 下载的 ZIP。" en="The free portable ZIP contains an unsigned app. Tinymand is not yet on Microsoft Store. Store signing does not cover ZIP downloads here or on GitHub."/></p>
           <div class="buttons">
             <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-011-install"><T zh="免费下载 Windows 版" en="Free Windows download"/> ↓</a>
             <a class="line" href={winRelease}><T zh="发行说明" en="Release notes"/> ↗</a>
           </div>
           <details class="verify"><summary><T zh="核对 Windows 压缩包 SHA-256" en="Verify the Windows ZIP checksum"/></summary>
-            <code>{windows.sha256}</code>
+            <p class="win-note"><T zh="在下载目录打开 PowerShell，运行下方命令。结果应与这里的校验值一致，不一致请勿运行。" en="Open PowerShell in the download folder. Run the command below and compare the result with this hash. If they differ, do not run the app."/></p>
+            <code>Get-FileHash .\{windows.file} -Algorithm SHA256</code>
+            <code class="checksum">{windows.sha256}</code>
+          </details>
+          <details class="verify" id="windows-signing">
+            <summary><T zh="为什么会看到“未知发布者”？" en="Why might Windows show “Unknown publisher”?"/></summary>
+            <p class="win-note"><T zh="我们正在准备 Microsoft Store 版，计划使用微软提供的免费 MSIX 签名。商店审核通过后，微软会为商店分发的安装包签名。" en="We are preparing a Microsoft Store edition. If certified, the Store will sign its MSIX package at no charge."/></p>
+            <p class="win-note"><T zh="直接下载的便携版没有代码签名，SmartScreen 可能会提醒你。请先核对下载来源和上面的 SHA-256。校验值只能确认文件是否一致，不能证明安全。如果 Defender 报告威胁或隔离，请停止运行并查看“保护历史记录”，不要关闭防护或添加排除项。" en="SmartScreen may warn about the unsigned app. Verify the download source and SHA-256 above. A matching hash checks file integrity, not safety. If Defender detects or quarantines a threat, stop and check Protection History. Keep protection enabled and do not add exclusions."/></p>
+            <div class="build-links"><a href="https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options"><T zh="微软签名说明" en="Microsoft signing guide"/> ↗</a></div>
           </details>
           <div class="build-links"><a href={windows.repo+'/issues/new'}><T zh="反馈 Windows 版问题" en="Report a Windows issue"/> ↗</a></div>
         </div>
@@ -291,6 +299,7 @@ const questions=[
   .win-grid .intro{max-width:33em}
   .win-grid h2{margin-bottom:18px}
   .win-grid .buttons{margin:22px 0 16px;gap:12px 24px}
+  #windows .verify[open] .win-note{margin-top:10px}
   .win-note{font-size:14px;line-height:1.65;color:var(--text-muted)}
   .win-shot{text-align:center;font-size:13px;color:var(--text-muted)}
   .win-shot img{display:block;margin:0 auto 22px;max-width:100%;height:auto;border-radius:14px;box-shadow:0 18px 50px #0006}
