@@ -11,11 +11,11 @@ export const pad = {
     size: '5.4 MB',
   },
   windows: {
-    release: '0.1.1',
+    release: '0.2.0',
     repo: 'https://github.com/xravitycapital/Tinymand-Windows-Releases',
-    file: 'Tinymand-0.1.1-Windows-x64.zip',
-    sha256: 'f0a4e6bd39500269ce0e8c6e92b50b098fda94e79df3499a6cfdbcb55136b901',
-    size: '76.5 MB',
+    file: 'Tinymand-0.2.0-Windows-x64.zip',
+    sha256: '1f899e25d1ba53262d77dc9fcdca4684ed6743a875ecfc28901cd7ad5bdaa2dd',
+    size: '76.7 MB',
   },
   languages: [
     { code: 'zh-Hans', name: '简体中文' },
