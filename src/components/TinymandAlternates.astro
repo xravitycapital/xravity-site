@@ -1,0 +1,6 @@
+---
+import {pad} from '../data/control-pad';
+const base=new URL('/tinymand/',Astro.site);
+---
+<link rel="alternate" hreflang="x-default" href={base} />
+{pad.languages.map(({code})=><link rel="alternate" hreflang={code} href={new URL(code.toLowerCase()+'/',base)}/>)}

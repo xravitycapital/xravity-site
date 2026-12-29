@@ -9,6 +9,7 @@ interface Props {
   title?: string;
   description?: string;
   lang?: string;
+  lockLanguage?: boolean;
   image?: string;
   type?: string;
   narrative?: boolean;
@@ -42,11 +43,11 @@ const select = (dictionary: Record<string,string>) =>
 const labels = JSON.stringify({ zh: select(zh), en: select(en) }).replaceAll('<', '\\u003c');
 ---
 <!DOCTYPE html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'} data-theme="dark">
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'} data-theme="dark" data-fixed-language={Astro.props.lockLanguage ? lang : undefined}>
 <head>
   <script is:inline>
     // Match the site's remembered language before the first paint.
-    try { document.documentElement.lang = localStorage.getItem('xravity_lang') === 'en' ? 'en' : 'zh-CN'; } catch {}
+    if (!document.documentElement.dataset.fixedLanguage) try { document.documentElement.lang = localStorage.getItem('xravity_lang') === 'en' ? 'en' : 'zh-CN'; } catch {}
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -80,6 +81,7 @@ const labels = JSON.stringify({ zh: select(zh), en: select(en) }).replaceAll('<'
 
   <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
   <link rel="apple-touch-icon" href="/brand/favicon-180.png" />
+  <slot name="head" />
   <Analytics />
 </head>
 <body class:list={{'narrative-page': narrative, 'home-page': home}} data-narrative={narrative ? 'true' : undefined}>
@@ -209,8 +211,9 @@ const labels = JSON.stringify({ zh: select(zh), en: select(en) }).replaceAll('<'
 
     // ─── Language Toggle ───
     // Chinese is the first-visit default; an explicit English choice is remembered.
-    let curLang = 'zh';
-    try { curLang = localStorage.getItem('xravity_lang') === 'en' ? 'en' : 'zh'; } catch {}
+    const fixedLang = document.documentElement.dataset.fixedLanguage;
+    let curLang = fixedLang || 'zh';
+    if (!fixedLang) try { curLang = localStorage.getItem('xravity_lang') === 'en' ? 'en' : 'zh'; } catch {}
     const langBtn = document.getElementById('langToggle');
     const updateLangBtn = () => {
       if (langBtn) langBtn.innerHTML = curLang === 'zh' ? 'EN | <strong>中文</strong>' : '<strong>EN</strong> | 中文';
@@ -270,6 +273,7 @@ const labels = JSON.stringify({ zh: select(zh), en: select(en) }).replaceAll('<'
     }
 
     function restoreLanguage() {
+      if (fixedLang) return;
       let next = curLang;
       try { next = localStorage.getItem('xravity_lang') === 'en' ? 'en' : 'zh'; } catch {}
       if (next === curLang) return;

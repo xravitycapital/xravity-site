@@ -1,0 +1,34 @@
+---
+import {pad} from '../data/control-pad';
+const {active = 'zh-Hans', label = 'Language'} = Astro.props;
+---
+<label class="tm-locale">
+  <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="10" cy="10" r="8.3"/><ellipse cx="10" cy="10" rx="3.7" ry="8.3"/><path d="M2 10h16"/></svg>
+  <select aria-label={label} data-tinymand-locale>
+    {pad.languages.map(({code,name})=><option value={code.toLowerCase()} lang={code} dir="auto" selected={active===code}>{name}</option>)}
+  </select>
+</label>
+<script>
+  const menu = document.querySelector<HTMLSelectElement>('[data-tinymand-locale]');
+  if(menu){
+    const sync = () => {
+      const path = location.pathname.split('/')[2];
+      menu.value = path || (document.documentElement.lang === 'en' ? 'en' : 'zh-hans');
+    };
+    window.addEventListener('pageshow', sync);
+    sync();
+    menu.addEventListener('change', () => {
+      const next = menu.value;
+      try { localStorage.setItem('tinymand_language',next); } catch {}
+      const target = new URL(location.href);
+      target.pathname = '/tinymand/' + next + '/';
+      location.assign(target);
+    });
+  }
+</script>
+<style>
+  .tm-locale{display:inline-flex;align-items:center;gap:5px;color:#e9ca94;border:1px solid #89704588;border-radius:9px;padding-inline:10px 6px;background:#171719;max-width:100%;vertical-align:middle}
+  .tm-locale:focus-within{outline:2px solid #e8bd7f;outline-offset:3px}
+  .tm-locale select{font:500 14px/1.3 system-ui,sans-serif;background:#171719;color:#faf7f1;border:0;outline:0;min-height:39px;max-width:9rem;cursor:pointer;color-scheme:dark}
+  :global(#nav) select{max-width:6.6rem}
+</style>

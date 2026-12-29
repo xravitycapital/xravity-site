@@ -1,0 +1,168 @@
+---
+import {pad} from '../data/control-pad';
+import dictionary from '../data/tinymand-locales.json';
+import Analytics from './Analytics.astro';
+import Languages from './TinymandLanguages.astro';
+import Alternates from './TinymandAlternates.astro';
+import {existsSync} from 'node:fs';
+import {join} from 'node:path';
+
+interface Props {code:string; name:string}
+const {code,name}=Astro.props;
+const t=dictionary[code as keyof typeof dictionary];
+if(!t || Object.values(t).some(text=>!text.trim())) throw Error('Missing Tinymand copy for '+code);
+const {release,repo,windows,appleSilicon:mac,campaign}=pad;
+const zip=windows.repo+'/releases/download/v'+windows.release+'/'+windows.file;
+const dmg=repo+'/releases/download/v'+release+'/'+mac.file;
+const path='/images/control-pad/locales/';
+const hasWindows=existsSync(join(process.cwd(),'public',path,'windows','pad-'+code+'.png'));
+const winImage=path+'windows/pad-'+(hasWindows?code:'en')+'.png';
+const macImage=path+'Pad-'+code+'.png';
+const macSetup=path+'First-'+code+'.png';
+const title='Tinymand · '+t.headline+' | Xravity';
+const canonical=new URL(Astro.url.pathname,Astro.site);
+const rtl=code==='ar'||code==='he';
+const deadline=new Intl.DateTimeFormat(code,{dateStyle:'long',timeZone:'UTC'}).format(new Date(campaign.end));
+const guide='/tinymand/en/';
+const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$1\u2069');
+---
+<!DOCTYPE html>
+<html lang={code} dir={rtl?'rtl':'ltr'}>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={t.summary}/>
+  <link rel="canonical" href={canonical}/>
+  <Alternates/>
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={t.summary}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content={new URL(macImage,Astro.site)}/>
+  <meta name="twitter:card" content="summary"/>
+  <Analytics/>
+</head>
+<body>
+  <header>
+    <a href="/"><img width="130" height="30" src="/brand/xravity-lockup-horizontal.svg" alt="Xravity"/></a>
+    <Languages active={code} label={name+' · Language'}/>
+  </header>
+  <main>
+    <section id="control">
+      <div class="intro">
+        <div class="brand"><img width="48" height="48" src="/images/control-pad/icon.png" alt=""/>{code==='zh-Hant'?pad.fullName:pad.name}</div>
+        <h1>{t.headline}</h1>
+        <p>{t.summary}</p>
+        <div class="actions">
+          <div><a class="button" data-analytics-id="tinymand-windows-011-hero" href={zip}><span><bdi>Windows</bdi> {t.download}</span></a>
+            <a class="spec" href="#windows"><bdi>Windows 11 x64</bdi><br/>{t.free} · {t.unsigned} ↓</a></div>
+          <div><a class="button" data-analytics-id="tinymand-121-hero" href={dmg}><span><bdi>Mac</bdi> {t.download}</span></a>
+            <a class="spec" href="#install"><bdi>macOS 15+</bdi><br/><bdi>Apple silicon · DMG ↓</bdi></a></div>
+        </div>
+      </div>
+      <figure class="art">
+        <svg viewBox="0 0 820 370" aria-hidden="true">
+          {Array.from({length:28},(_,i)=><path d={'M0 '+(130+i*4)+' C 214 '+(-90+i*10)+' 525 '+(500-i*10)+' 820 '+(120+i*4)}/>)}
+        </svg>
+        <a href={macImage}><img src={macImage} alt={'Tinymand · Mac · '+name} width="360" height="381" fetchpriority="high"/></a>
+        <figcaption dir="ltr">Mac {release}　·　<bdi>{name}</bdi></figcaption>
+      </figure>
+    </section>
+    <section id="workflow">
+      <div class="tray"><span dir="ltr">.bat　.cmd　.ps1</span><bdi>Windows · Ctrl + Alt + T</bdi></div>
+      <p>{t.review}</p>
+    </section>
+    <section id="windows" class="grid">
+      <div>
+        <div class="eyebrow"><bdi>Windows 11 x64 · ZIP · {windows.size}</bdi></div>
+        <h2>Windows <small>{windows.release}</small></h2>
+        <p id="windows-signing"><strong>{t.unsigned}</strong><br/> {winSteps}</p>
+        <details><summary>SHA-256</summary><code dir="ltr">Get-FileHash .\{windows.file} -Algorithm SHA256</code><code dir="ltr">{windows.sha256}</code></details>
+        <div class="links"><a href={zip} data-analytics-id="tinymand-windows-011-install">{t.download} ↓</a>
+        <a href={windows.repo+'/releases/tag/v'+windows.release}>GitHub ↗</a></div>
+      </div>
+      <figure><a href={winImage}><img src={winImage} alt={'Tinymand · Windows · '+(hasWindows?name:'English')} loading="lazy"/></a>
+        <figcaption dir="ltr">Windows {windows.release}　·　<bdi>{hasWindows?name:'English'}</bdi></figcaption></figure>
+    </section>
+    <section id="install" class="grid">
+      <div>
+        <div class="eyebrow"><bdi>macOS 15+ · Apple silicon · DMG · {mac.size}</bdi></div>
+        <h2>Mac <small>{release}</small></h2>
+        <p>{t.mac}</p>
+        <details><summary>SHA-256</summary><code dir="ltr">{mac.sha256}</code></details>
+        <div class="links"><a href={dmg} data-analytics-id="tinymand-121-install">{t.download} ↓</a>
+        <a href={repo}>GitHub · MIT ↗</a></div>
+        <p data-offer data-start={campaign.start} data-end={campaign.end} hidden>Mac · {t.free}　→　<time datetime={campaign.end}>{deadline}</time></p>
+      </div>
+      <figure><a href={macSetup}><img src={macSetup} alt={'Tinymand · Mac · '+name} loading="lazy"/></a><figcaption dir="ltr">Mac {release}　·　<bdi>{name}</bdi></figcaption></figure>
+    </section>
+    <section id="languages">
+      <h2>{pad.languages.length} · {name}</h2>
+      <p>{t.language}</p>
+      <div class="paths"><bdi>Mac · ✦ → ⋯ → ⚙</bdi><bdi>Windows · ✦ → Language</bdi></div>
+      <div class="locales">{pad.languages.map(l=><a href={'/tinymand/'+l.code.toLowerCase()+'/'} dir="auto" lang={l.code} aria-current={l.code===code?'page':undefined}>{l.name}</a>)}</div>
+    </section>
+  </main>
+  <footer><b>{t.guide}</b><a lang="en" href={guide}>English ↗</a><a href="/tinymand/zh-hans/" lang="zh-Hans">简体中文 ↗</a><a href="/">Xravity ↗</a></footer>
+  <script>
+    const offer=document.querySelector<HTMLElement>('[data-offer]');
+    if(offer) offer.hidden=!(Date.now()>=Date.parse(offer.dataset.start!) && Date.now()<Date.parse(offer.dataset.end!));
+  </script>
+</body>
+</html>
+<style>
+  :global(html){background:#0b0b0e;color:#f5f3ef;color-scheme:dark;scroll-padding-top:20px}
+  body{font:17px/1.7 system-ui,sans-serif;margin:auto;max-width:1160px;padding:0 clamp(16px,5vw,72px);overflow-wrap:anywhere}
+  header,footer,.actions,.links,.brand,.tray,.locales,.paths{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+  header{justify-content:space-between;min-height:78px;padding-block:8px}
+  a{color:#eed298;text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:.26em}
+  a:focus-visible,summary:focus-visible{outline:2px solid #efcf90;outline-offset:5px}
+  img{display:block;max-width:100%;height:auto}
+  p{color:#c3c4ce;margin:0;max-width:62ch;text-wrap:pretty}
+  .brand{font-size:23px;letter-spacing:-.02em;font-weight:620;gap:10px}
+  h1,h2{margin:20px 0;line-height:1.14;letter-spacing:-.04em;text-wrap:balance}
+  h1{font-size:clamp(40px,4.3vw,68px);font-weight:680;color:#f2d39a}
+  h2{font-size:clamp(30px,3vw,44px)}
+  :is(h1,h2):is(:lang(ar),:lang(he),:lang(hi),:lang(th)){letter-spacing:normal;line-height:1.35}
+  small{font-size:.6em;color:#acaeb8;letter-spacing:0;font-weight:450}
+  section,footer{border-top:1px solid #ffffff1c;padding-block:clamp(38px,6vw,88px)}
+  #control,.grid,#workflow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6%;align-items:center}
+  #control{padding-block:clamp(36px,6.4vw,108px);isolation:isolate}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:28px;align-items:stretch}
+  .actions>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;max-width:100%}
+  .button{display:grid;place-content:center;text-align:center;text-wrap:balance;font-size:16px;line-height:1.4;padding:14px 8px;border-radius:12px;background:#efcd8f;color:#17130b;font-weight:680}
+  .button span::after{content:"\00a0↓"}
+  .button:hover{background:#ffe0a6;text-decoration:none}
+  .spec{font-size:14px;display:block;color:#c5c4cb;margin-top:0}
+  .art{position:relative;isolation:isolate}
+  .art::before{content:'';position:absolute;inset:-8%;z-index:-2;background:radial-gradient(ellipse,#c8984838,transparent 70%)}
+  .art svg{position:absolute;width:120%;height:100%;inset-inline-start:-10%;top:0;z-index:-1;stroke:#dcad6375;fill:none;stroke-width:0.8}
+  figure{margin:0 auto;text-align:center;max-width:100%;min-width:0}
+  figure img{border-radius:18px;outline:1px solid #ffffff21;box-shadow:0 22px 55px #0006;width:min(100%,360px)}
+  .grid figure img{width:min(100%,300px)}
+  figcaption,.eyebrow,.paths,[data-offer]{font-size:14px;color:#b5b3bc;margin-top:16px}
+  #workflow{padding-block:36px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .tray{gap:12px;font:15px ui-monospace,monospace;color:#dec697}
+  .tray bdi{background:#202024;border:1px solid #ffffff28;border-radius:7px;padding:9px 12px;box-shadow:0 3px #383638}
+  strong,.eyebrow{color:#edcc92}
+  summary{cursor:pointer}
+  details{margin:18px 0;color:#c4c2c7;font-size:15px}
+  code{display:block;background:#19191e;padding:10px;margin-top:7px;border-radius:8px;word-break:break-all;text-align:left}
+  .links,footer{gap:12px 24px}
+  .locales{gap:10px 22px;font-size:16px;margin-top:26px}
+  .locales a{color:#c3c4ce}
+  .locales a[aria-current]{color:#f5d28f;text-decoration:underline;text-underline-offset:.3em}
+  footer{padding-block:32px}
+  @media(max-width:930px){.art svg{width:100%;inset-inline-start:0}.art::before{inset:0}}
+  @media(max-width:820px){
+    #control,.grid,#workflow{grid-template-columns:minmax(0,1fr);gap:32px}
+    header img{width:100px}
+    .button{font-size:14px}
+    .spec{font-size:13px}
+    .actions{gap:12px}
+    header{gap:8px}
+  }
+</style>
