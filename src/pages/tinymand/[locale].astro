@@ -1,0 +1,10 @@
+---
+import Guide from '../../components/TinymandGuide.astro';
+import LocalPage from '../../components/TinymandLocalPage.astro';
+import {pad} from '../../data/control-pad';
+export function getStaticPaths(){
+  return pad.languages.map(({code,name}) => ({params:{locale:code.toLowerCase()},props:{code,name}}));
+}
+const {code,name} = Astro.props;
+---
+{code === 'zh-Hans' || code === 'en' ? <Guide lang={code}/> : <LocalPage code={code} name={name}/>}

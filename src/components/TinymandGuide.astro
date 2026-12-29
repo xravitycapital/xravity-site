@@ -1,0 +1,380 @@
+---
+import Languages from './TinymandLanguages.astro';
+import Alternates from './TinymandAlternates.astro';
+interface Props {lang?: string}
+const {lang} = Astro.props;
+const english = lang === 'en';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import T from './StoryText.astro';
+import PadDemo from './PadDemo.astro';
+import {pad} from '../data/control-pad';
+const {repo, release, appleSilicon, windows, campaign} = pad;
+const releaseURL = repo + '/releases/tag/v' + release;
+const download = repo + '/releases/download/v' + release + '/' + appleSilicon.file;
+const winRelease = windows.repo + '/releases/tag/v' + windows.release;
+const winDownload = windows.repo + '/releases/download/v' + windows.release + '/' + windows.file;
+const art='/images/control-pad/';
+const shots = [
+  ['start','选好第一个按键','Set up your first key','选择一个项目文件夹，只留意里面的新脚本。也能只查找一次，或者稍后再说。','Choose one project folder to watch, search your Mac once or skip setup until later.'],
+  ['assistant','核对助手做好的工具','Review a tool from your assistant','Codex 或 Claude 可以建议网页、结果位置和工作空间。先核对，再放上按键。确认不会运行脚本。','Codex or Claude can suggest a local page, output folder and workspace. Review the script and settings before you run anything.'],
+  ['ready','一键进入本地网页','Start and open a local page','服务就绪后再打开网页。再次点按就能回来，关闭服务需要单独确认。工作流也能等服务就绪。','Wait for the service to be ready, then open its page. Tap again to return. Stopping is separate and requires confirmation. Workflows can wait for readiness too.'],
+  ['report','找到这次的报表','Find this run’s report','结果提示直接带你去访达。文件名每天都变也没关系，工具可报告本次文件名，由小令核对。','Go straight to Finder. Even if the file name changes daily, a tool can report it and Tinymand will check for a new or updated file.'],
+  ['maintenance','备份与修复','Back up and repair','在本机保存按键和空间。项目搬家后，先核对路径再批量修复，原来的按键和历史都会保留。','Save your keys and workspaces locally. After moving a project, preview path matches and repair multiple keys without losing their history.'],
+  ['import','分享工具包','Share a toolkit','把一套按键和步骤交给同事。默认只分享按键。脚本要单独勾选，接收人可以选择自己的文件，重复导入时可直接打开已有空间。','Share a set of keys and workflows. Script source is opt-in. Recipients can choose their own files, and new tools require review before use.'],
+] as const;
+const questions=[
+  ['不懂终端也能用吗？','Do I need to know Terminal?','已有工具可以直接放到按键上。适合后台运行的脚本会给出建议。只问一次名称的部分脚本可以改用输入框，需要对话或密码的仍留在终端。','Add your existing tools as keys. Get suggestions for running quietly or using a simple name field. Keep Terminal for interactive commands and passwords.'],
+  ['它会自动运行找到的文件吗？','Will it run files it finds?','不会。查找、导入和首次确认都不会执行脚本。请只运行了解来源的工具。脚本拥有你的账户权限，内容更改后需要再确认。','No. Discovery, import and approval do not execute scripts. Only run tools you trust. Scripts have your account permissions and changes require another review.'],
+  ['怎样接入 Codex 或 Claude？','How do I connect Codex or Claude?','在小令的设置中复制助手规则，贴到项目说明里。助手登记完成后，你可以在遥控器上核对文件。无需登录小令。','Copy the assistant instructions in Settings into your project instructions. Review each registered tool on the pad. No Tinymand account is required.'],
+  ['它会读取我的 AI 对话吗？','Does it read AI chats?','默认不读取。只有你同意后，才会在本机匹配工具来历，保存短摘要。可以关闭并删除保存的来历。排错说明由你检查、复制和发送。','Off by default. With your permission, it matches local records and saves short excerpts. Turning the feature off removes those matches. You review, copy and send any support request.'],
+  ['分享时会带上项目和私人数据吗？','What travels with a toolkit?','工具包保留名称、分组、按键和工作流关系，不包含原始路径绑定、对话、日志和信任。可选脚本和手写说明可能含私人信息，请先预览。外部项目、环境和依赖需要另行准备。','Names, groups, keys and workflow links travel together. Path bindings, chats, logs and trust stay local. Check optional scripts and notes for private data. Project files and dependencies are separate.'],
+  ['我的 Mac 能安装吗？','Will it work on my Mac?','点左上角苹果菜单，选择「关于本机」。芯片显示 Apple M 系列，系统为 macOS 15 或更新版本，就可以下载。Intel Mac 目前可从源码构建。','Choose About This Mac from the Apple menu. The DMG is for Macs with an Apple M-series chip and macOS 15 or later. Intel users can build from source.'],
+  ['需要付费或注册吗？','Do I need an account or payment method?','1.2.1 免费下载，无需注册或绑定支付方式。推广结束不会自动扣费，已下载的版本没有使用期限。源码采用 MIT 许可。','Version 1.2.1 is free to download. No account or payment details are required. Your copy has no expiry date or automatic charges. The source is available under the MIT license.'],
+  ['升级会丢掉原来的按键吗？','Will upgrading keep my keys?','会保留原资料库。请先退出旧版，再把新版拖到「应用程序」并替换旧版。不要同时启动两个版本。需要回退时请先备份资料库。','Upgrades keep your library. Quit the old app, then replace it in Applications. Avoid running two versions at the same time. Back up your library before downgrading.'],
+  ['下载或安装失败怎么办？','What if installation fails?','请核对芯片和系统版本，从这里重新下载。如果 macOS 报告文件损坏，请停止安装并核对下方的 SHA256 或反馈问题。请保留系统安全设置。','Check the chip and macOS version and download a fresh copy here. If macOS reports a damaged file, stop and compare the SHA256 below or report the issue. Keep system protections enabled.']
+] as const;
+---
+<BaseLayout lang={english?'en':'zh'} lockLanguage={!!lang}
+  title={english?'Tinymand. Tiny commands, one tap. | Xravity':pad.fullName+' · Mac 和 Windows 工具遥控器 | Xravity'}
+  description={english?'Launch scripts, apps and local services from the Mac menu bar or Windows system tray. Setup for Apple silicon Macs and Windows 11 x64.':'小令 Tinymand，把常用工具放进 Mac 菜单栏或 Windows 系统托盘。下载 macOS 15+ Apple 芯片版和 Windows 11 x64 便携版。'}
+  image={'https://xravity.xyz'+art+'social-120.jpg'}>
+  <Fragment slot="head">
+    <Alternates/>
+    {!lang && <script is:inline define:vars={{choices:pad.languages.map(l=>l.code.toLowerCase())}}>
+      (() => {
+        const url = new URL(location.href);
+        if (/access_token|invite_token|recovery_token|confirmation_token/.test(url.hash)) return;
+        let saved, site;
+        try { saved = localStorage.getItem('tinymand_language'); site = localStorage.getItem('xravity_lang'); } catch {}
+        function match(input) {
+          const tag = input.toLowerCase().replaceAll('_','-');
+          const base = tag.split('-')[0];
+          if (choices.includes(tag)) return tag;
+          if (base === 'zh') return /-hant|-tw|-hk|-mo/.test(tag) && !tag.includes('-hans') ? 'zh-hant' : 'zh-hans';
+          if (base === 'pt') return tag.includes('-br') ? 'pt-br' : 'pt-pt';
+          if (base === 'no') return 'nb';
+          return choices.includes(base) ? base : null;
+        }
+        if (!choices.includes(saved) && site==='zh') return;
+        const target = choices.includes(saved) ? saved : site==='en' ? 'en' : (navigator.languages || [navigator.language]).map(match).find(Boolean) || 'en';
+        if (target==='zh-hans' && site!=='en') return;
+        url.pathname = '/tinymand/' + target + '/';
+        location.replace(url);
+      })();
+    </script>}
+  </Fragment>
+  <Nav><Languages slot="language" active={english?'en':'zh-Hans'} label="语言 / Language"/></Nav>
+  <main class="pad-page">
+    <section id="control">
+      <div class="stage">
+        <div class="pad-copy">
+          <div class="name"><img src={art+'icon.png'} width="54" height="54" alt="" />{pad.fullName}</div>
+          <h1><T zh="常用工具，" en="Tinymand. "/><br/><em><span data-story-locale="zh" lang="zh-CN">一键启动。</span><span data-story-locale="en" lang="en">Tiny commands, <span class="phrase">one tap.</span></span></em></h1>
+          <p class="intro"><T zh="把脚本、应用和本地服务放进 Mac 菜单栏或 Windows 系统托盘。一键打开工作台，运行后直达报表。" en="Keep scripts, apps and local services in the Mac menu bar or Windows system tray. Open your dashboard in one tap and find the report when it’s done."/></p>
+          <div class="downloads">
+            <div>
+              <a class="primary" href={download} data-analytics-id="tinymand-121-hero">
+                <T zh="下载 Mac 版" en="Download for Mac"/> ↓
+              </a>
+              <p class="spec">macOS 15+ · Apple <T zh="芯片" en="silicon"/></p>
+              <a class="line" href="#install"><T zh="Mac 安装说明" en="Mac setup"/></a>
+            </div>
+            <div>
+              <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-011-hero">
+                <T zh="下载 Windows 版" en="Download for Windows"/> ↓
+              </a>
+              <p class="spec">Windows 11 x64 · <T zh="未签名 ZIP" en="Unsigned ZIP"/></p>
+              <a class="line" href="#windows"><T zh="Windows 安装说明" en="Windows setup"/></a>
+            </div>
+          </div>
+          <a class="languages-link" href="#languages">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.4"><circle cx="10" cy="10" r="8.3"/><ellipse cx="10" cy="10" rx="3.7" ry="8.3"/><path d="M2 10h16"/></svg>
+            <T zh="两端均支持 34 种语言 · 如何切换" en="34 languages on both platforms · How to switch"/> ↓
+          </a>
+          <p class="campaign" data-launch-start={campaign.start} data-launch-end={campaign.end} hidden>
+            <T zh="Mac 版首月免费推广至 2027 年 1 月 27 日" en="Mac launch offer until January 27, 2027"/>
+          </p>
+          <div class="support">
+            <button class="watch" type="button" aria-haspopup="dialog" aria-controls="demo-film">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M8 6.5 13.5 10 8 13.5Z" fill="currentColor" stroke="none"/></svg>
+              <T zh="看 30 秒 Mac 演示" en="Watch the 30s Mac demo"/>
+            </button>
+            <a class="source" href={repo}><T zh="查看 Mac 版源码" en="Mac source on GitHub"/> ↗</a>
+          </div>
+        </div>
+        <div class="showroom">
+          <svg class="waves" viewBox="0 0 840 420" fill="none" aria-hidden="true">
+            <defs><linearGradient id="thread"><stop stop-color="#d9b36c" stop-opacity="0"/><stop offset=".23" stop-color="#efcf90" stop-opacity=".72"/><stop offset=".85" stop-color="#b89056" stop-opacity=".7"/><stop offset="1" stop-color="#d9b36c" stop-opacity="0"/></linearGradient></defs>
+            {Array.from({length:35},(_,n)=> {
+              const d=Array.from({length:169},(_,i)=>{
+                const t=i/168, f=n/34;
+                return (i===0?'M':'L')+(i*5)+' '+(222+Math.sin(13*t+f*1.9)*54+Math.sin(t*24-f*1.4)*18+(f-.5)*40).toFixed(1)
+              }).join(' ');
+              return <path d={d} stroke="url(#thread)" stroke-width=".74" opacity={n===0||n===34?0.9:0.42}/>
+            })}
+          </svg>
+          <PadDemo />
+        </div>
+      </div>
+    </section>
+    <dialog id="demo-film" aria-labelledby="demo-title">
+      <div class="film-head">
+        <strong id="demo-title"><T zh="小令操作演示" en="Tinymand walkthrough"/></strong>
+        <button class="dismiss" type="button"><T zh="关闭" en="Close"/> ×</button>
+      </div>
+      <video muted playsinline controls preload="none" aria-labelledby="demo-title" aria-describedby="demo-summary"></video>
+      <p id="demo-summary"><T zh="使用示例工具演示。先核对助手登记的脚本，再点「启动并打开」。生成报表后，点「在访达中显示」找到文件。" en="Sample tools. Review a script from your assistant, then use Start & Open. After a report runs, select Show in Finder to locate the file."/></p>
+    </dialog>
+    <section id="languages" aria-labelledby="language-heading">
+      <div class="rail">
+        <div class="cap">Mac {release}　·　Windows {windows.release}</div>
+        <h2 id="language-heading"><T zh="用熟悉的语言打开小令" en="Use Tinymand in your language"/></h2>
+        <div class="language-grid">
+          <p><b>Mac</b><T zh="首次启动时点右上角的语言菜单，或点菜单栏星芒 → ⋯ → 设置 → 界面语言。小组件和快捷指令跟随 macOS 语言。" en="Use the language menu during setup, or click the menu bar star → ⋯ → Settings → Interface language. Widgets and Shortcuts follow macOS."/></p>
+          <p><b>Windows</b><T zh="首次启动时点 Language，或右键点击托盘星芒 → Language。选择语言并保存，工具和确认记录保持不变。" en="Select Language during setup, or right-click the tray star → Language. Save your choice. Your tools and approvals stay in place."/></p>
+        </div>
+        <details class="language-list">
+          <summary><T zh="查看全部 34 种界面语言" en="See all 34 language options"/></summary>
+          <ul>{pad.languages.map(({code,name})=><li><a href={`/tinymand/${code.toLowerCase()}/`}><bdi lang={code}>{name}</bdi></a></li>)}</ul>
+        </details>
+        <p class="language-note"><T zh="默认跟随系统，已有的手动选择会保留。新增翻译使用了机器辅助，部分提示会回退到英语。工具名称和脚本不会被翻译。" en="The default follows your system. Existing choices are preserved. Some translations are machine-assisted and some messages fall back to English. Your tool names and scripts stay unchanged."/></p>
+      </div>
+    </section>
+    <section id="windows" aria-labelledby="win-heading">
+      <div class="rail win-grid">
+        <div>
+          <div class="cap">Windows {windows.release} · ZIP {windows.size}</div>
+          <h2 id="win-heading"><T zh="在 Windows 上使用" en="Get started on Windows"/></h2>
+          <p class="intro"><T zh="适用于 Windows 11 x64，支持 34 种界面语言。便携版自带运行库，支持 .bat、.cmd 和 PowerShell 脚本。" en="For Windows 11 x64. The portable app includes its runtime and supports .bat, .cmd and PowerShell scripts. Choose from 34 interface languages."/></p>
+          <ol class="install-steps">
+            <li><T zh="下载 ZIP，右键选择「全部解压」，保留文件夹中的所有文件。" en="Download the ZIP and choose Extract All. Keep the files together."/></li>
+            <li><T zh="双击 Tinymand.exe，在任务栏通知区域找到星芒图标。" en="Open Tinymand.exe and find the star in the system tray."/></li>
+            <li><T zh="点击星芒或按 Ctrl + Alt + T，选择项目文件夹。首次确认只保存审核结果，再点一次才会运行。" en="Click the star or press Ctrl + Alt + T and choose a project folder. Review a tool first, then click again to run it."/></li>
+          </ol>
+          <p class="win-note"><T zh="目前免费提供 ZIP 便携版，程序未签名。Microsoft Store 版尚未上架，商店签名不适用于这里或 GitHub 下载的 ZIP。" en="The free portable ZIP contains an unsigned app. Tinymand is not yet on Microsoft Store. Store signing does not cover ZIP downloads here or on GitHub."/></p>
+          <div class="buttons">
+            <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-011-install"><T zh="免费下载 Windows 版" en="Free Windows download"/> ↓</a>
+            <a class="line" href={winRelease}><T zh="发行说明" en="Release notes"/> ↗</a>
+          </div>
+          <details class="verify"><summary><T zh="核对 Windows 压缩包 SHA-256" en="Verify the Windows ZIP checksum"/></summary>
+            <p class="win-note"><T zh="在下载目录打开 PowerShell，运行下方命令。结果应与这里的校验值一致，不一致请勿运行。" en="Open PowerShell in the download folder. Run the command below and compare the result with this hash. If they differ, do not run the app."/></p>
+            <code>Get-FileHash .\{windows.file} -Algorithm SHA256</code>
+            <code class="checksum">{windows.sha256}</code>
+          </details>
+          <details class="verify" id="windows-signing">
+            <summary><T zh="为什么会看到“未知发布者”？" en="Why might Windows show “Unknown publisher”?"/></summary>
+            <p class="win-note"><T zh="我们正在准备 Microsoft Store 版，计划使用微软提供的免费 MSIX 签名。商店审核通过后，微软会为商店分发的安装包签名。" en="We are preparing a Microsoft Store edition. If certified, the Store will sign its MSIX package at no charge."/></p>
+            <p class="win-note"><T zh="直接下载的便携版没有代码签名，SmartScreen 可能会提醒你。请先核对下载来源和上面的 SHA-256。校验值只能确认文件是否一致，不能证明安全。如果 Defender 报告威胁或隔离，请停止运行并查看“保护历史记录”，不要关闭防护或添加排除项。" en="SmartScreen may warn about the unsigned app. Verify the download source and SHA-256 above. A matching hash checks file integrity, not safety. If Defender detects or quarantines a threat, stop and check Protection History. Keep protection enabled and do not add exclusions."/></p>
+            <div class="build-links"><a href="https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options"><T zh="微软签名说明" en="Microsoft signing guide"/> ↗</a></div>
+          </details>
+          <div class="build-links"><a href={windows.repo+'/issues/new'}><T zh="反馈 Windows 版问题" en="Report a Windows issue"/> ↗</a></div>
+        </div>
+        <div class="win-shot">
+          <img src={art+'locales/windows/pad-'+(english?'en':'zh-Hans')+'.png'} width="432" height="436" loading="lazy" alt="Tinymand · Windows"/>
+          <p><T zh="Windows 版遥控器 · 示例数据" en="Windows remote · Sample data"/></p>
+        </div>
+      </div>
+    </section>
+    <section id="workflow">
+      <div class="rail">
+        <div class="cap"><T zh="Mac 1.2 真实界面 · 示例数据" en="Mac 1.2 app screens · Sample data"/></div>
+        <h2><T zh="从一次对话，到每天都用" en="From one conversation to everyday use"/></h2>
+        <div class="features">
+          <div class="pick">
+            {shots.map((s,i)=><button aria-pressed={i===0} aria-controls={'screen-'+i} data-view={i}>
+              <span class="no">0{i+1}</span><span><b><T zh={s[1]} en={s[2]}/></b><span class="explain"><T zh={s[3]} en={s[4]}/></span></span>
+            </button>)}
+          </div>
+          <div class="glass">
+            {shots.map((s,i)=><figure id={'screen-'+i} hidden={i!==0}>
+              {['zh-Hans','en'].map(lang=><a class="shot" data-story-locale={lang==='en'?'en':'zh'} href={art+s[0]+'-'+lang+(s[0]==='import'?'.webp':'.png')} target="_blank" rel="noopener">
+                <img src={art+s[0]+'-'+lang+(s[0]==='import'?'.webp':'.png')} loading="lazy" alt={lang==='en'?s[2]:s[1]}/>
+                <span>{lang==='en'?'Open full size ↗':'查看大图 ↗'}</span>
+              </a>)}
+            </figure>)}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="install"><div class="rail install-grid">
+      <div>
+        <div class="cap"><T zh={`Mac 版 ${release} · DMG ${appleSilicon.size} · 已通过 Apple 公证`} en={`Mac ${release} · DMG ${appleSilicon.size} · Notarized by Apple`}/></div>
+        <h2><T zh="在 Mac 上安装" en="Install on Mac"/></h2>
+        <p><T zh="适用于 Apple M 系列芯片的 Mac。需要 macOS 15 或更高版本，无需 Xcode。升级前请先退出旧版。" en="For Apple M-series Macs on macOS 15 or later. No Xcode needed. Quit any older version before upgrading."/></p>
+        <ol class="install-steps">
+          <li><T zh="下载并打开 DMG 文件。" en="Download and open the DMG."/></li>
+          <li><T zh="把小令拖入「应用程序」，再弹出磁盘映像。" en="Drag Tinymand into Applications, then eject the disk image."/></li>
+          <li><T zh="从「应用程序」打开小令，点菜单栏星芒，选一个项目文件夹或直接添加文件。" en="Open Tinymand from Applications. Click the star in the menu bar, then choose a folder or add a file."/></li>
+        </ol>
+        <div class="buttons">
+          <a class="primary" href={download} data-analytics-id="tinymand-121-install"><T zh="下载 Apple 芯片版" en="Download for Apple silicon"/> ↓</a>
+          <a class="line" href={releaseURL}><T zh="查看发行说明" en="Release notes"/> ↗</a>
+        </div>
+        <div class="build-links"><T zh="使用 Intel Mac？" en="Using an Intel Mac?"/> <a href={repo+'#build'}><T zh="从源码构建" en="Build from source"/> ↗</a></div>
+        <details class="verify"><summary><T zh="核对安装包 SHA256" en="Verify the DMG checksum"/></summary>
+          <code>{appleSilicon.sha256}</code>
+        </details>
+      </div>
+      <div class="faq">
+        <h3><T zh="Mac 版常见问题" en="Mac FAQ"/></h3>
+        {questions.map(q=><details><summary><T zh={q[0]} en={q[1]}/></summary><p><T zh={q[2]} en={q[3]}/></p></details>)}
+        <div class="more"><a href={repo+'/blob/main/Docs/AGENTS.md'}><T zh="助手接入指南" en="Assistant setup"/></a><a href={repo+'/blob/main/Docs/Privacy.md'}><T zh="应用隐私说明" en="App privacy"/> ↗</a><a href={repo+'/issues/new/choose'}><T zh="反馈问题" en="Report an issue"/> ↗</a></div>
+      </div>
+    </div></section>
+  </main>
+  <Footer />
+</BaseLayout>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#demo-film')!;
+  const video = viewer.querySelector('video')!;
+  const trigger = document.querySelector<HTMLButtonElement>('.pad-copy .watch')!;
+  trigger.addEventListener('click', () => {
+    const locale = document.documentElement.lang === 'en' ? 'en' : 'zh-Hans';
+    const source = '/film/tinymand-1.2.0-' + locale + '.mp4';
+    if (typeof viewer.showModal !== 'function') {
+      window.location.assign(source);
+      return;
+    }
+    video.src = source;
+    viewer.showModal();
+    video.play().catch(() => { /* Native playback controls remain available. */ });
+  });
+  viewer.querySelector('.dismiss')!.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    trigger.focus({preventScroll:true});
+  });
+  const promo = document.querySelector<HTMLElement>('[data-launch-end]');
+  if (promo) {
+    const start = Date.parse(promo.dataset.launchStart!);
+    const end = Date.parse(promo.dataset.launchEnd!);
+    function syncCampaign() {
+      const now = Date.now();
+      promo!.hidden = !(now >= start && now < end);
+      if (now < end) window.setTimeout(syncCampaign, Math.min(end - now, 86400000));
+    }
+    syncCampaign();
+  }
+  const names = [...document.querySelectorAll<HTMLButtonElement>('button[data-view]')];
+  names.forEach((button,i)=>button.addEventListener('click',()=>names.forEach((s,j)=>{
+    s.setAttribute('aria-pressed',String(i===j));
+    document.getElementById('screen-'+j)!.hidden = i!==j;
+  })));
+</script>
+<style>
+  .languages-link{display:inline-flex;align-items:center;gap:7px;color:var(--text-muted);font-size:14px;text-decoration:none;line-height:1.5;margin-top:14px}
+  .languages-link:hover,.languages-link svg{color:var(--accent-soft)}
+  #languages{scroll-margin-top:65px;padding:76px 5vw;background:var(--bg-alt)}
+  .language-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8%;line-height:1.75;font-size:16px;color:var(--text-muted)}
+  .language-grid b{color:var(--text);margin-bottom:8px;font-size:19px}
+  .language-list{margin:25px 0 14px;border-block:1px solid var(--border-strong);padding:16px 0}
+  .language-list summary{color:var(--text);cursor:pointer;font-size:16px;font-weight:540}
+  .language-list summary::marker{color:var(--accent)}
+  .language-list ul{list-style:none;padding:0;margin:18px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(164px,100%),1fr));gap:10px 20px;line-height:1.55;color:var(--text-muted)}
+  .language-note{font-size:14px;line-height:1.7;color:var(--text-muted)}
+  @media(max-width:720px){.language-grid{grid-template-columns:1fr;gap:15px}.language-list ul{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px;overflow-wrap:anywhere}#languages{padding:54px 6vw}.languages-link{font-size:13px}}
+  .pad-page{overflow:clip}
+  #control {background:radial-gradient(ellipse at 78% 49%,#9677441a,transparent 46%);padding:clamp(144px,20svh,206px) 5vw clamp(76px,12svh,142px)}
+  .stage,.rail{width:min(1170px,100%);margin:0 auto}
+  .stage{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center}
+  .name{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:23px;letter-spacing:-.045em;font-weight:590}
+  .name img{margin-left:-5px}
+  .name small{font:12px var(--font-mono);color:var(--text-light);letter-spacing:.02em}
+  .pad-copy{position:relative;z-index:2}
+  h1{font-family:var(--font-sans);font-size:clamp(43px,5.05vw,73px);line-height:1.13;letter-spacing:-.045em;font-weight:790;margin:32px 0 26px}
+  :global(html:lang(en)) h1{font-size:clamp(42px,4.75vw,68px);letter-spacing:-.064em;line-height:1.03;font-weight:680}
+  h1 em{font-style:normal;color:var(--accent)}
+  .phrase{white-space:nowrap}
+  .intro,#install p{color:var(--text-muted);font-size:17px;line-height:1.87;max-width:26em;text-wrap:pretty}
+  .buttons{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin:34px 0 19px}
+  .primary,.line{font-size:14px;font-weight:600;letter-spacing:.015em;text-decoration:none}
+  .primary{padding:0 21px;min-height:50px;display:inline-flex;align-items:center;gap:16px;border-radius:5px;background:var(--text);color:var(--bg)}
+  .primary:hover{background:var(--accent-soft)}
+  .line{color:var(--text);border-bottom:1px solid #ffffff38;padding:5px 0}
+  .line:hover,.more a:hover{color:var(--accent)}
+  .spec{color:var(--text-light);font-size:12px;font-family:var(--font-mono);letter-spacing:.02em}
+  .campaign{font-size:13px;color:var(--accent-soft);margin:12px 0 0;line-height:1.6}
+  .source,.build-links,.verify summary{font-size:14px;color:var(--text-muted);line-height:1.6}
+  .support{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:18px}
+  .source{display:inline-block;text-underline-offset:4px}
+  .watch,.dismiss{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;font-weight:520;color:var(--text);background:none;padding:3px 0;border:0;cursor:pointer}
+  .watch svg{color:var(--accent-soft)}
+  .watch:hover,.dismiss:hover{color:var(--accent-soft)}
+  #demo-film{width:min(94vw,1040px);max-height:92dvh;margin:auto;padding:0;overflow:auto;background:#151518;color:var(--text);border:1px solid var(--border-strong);border-radius:18px;box-shadow:0 24px 80px #000a}
+  #demo-film::backdrop{background:#030305dc}
+  #demo-film video{display:block;width:100%;max-height:68dvh;aspect-ratio:16/9;background:#0b0b0e}
+  .film-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:15px}
+  #demo-summary{margin:0;padding:14px 20px;font-size:14px;line-height:1.55;color:var(--text-muted)}
+  .build-links a,.source:hover,.verify summary:hover{color:var(--text)}
+  .verify{margin-top:14px}
+  .verify summary{cursor:pointer}
+  .verify code{display:block;overflow-wrap:anywhere;max-width:100%;font-size:13px;color:var(--text-muted);line-height:1.6;padding:10px 0;user-select:all}
+  .install-grid>div{min-width:0}
+  .install-steps{padding:0 0 0 1.4em;margin:1.4em 0;font-size:16px;color:var(--text);line-height:1.65}
+  .install-steps li{padding-left:6px;margin:10px 0}
+  .install-steps li::marker{color:var(--accent);font-family:var(--font-mono);font-size:13px}
+  .primary svg{flex:none}
+  .showroom{position:relative;display:grid;place-items:center}
+  .waves{position:absolute;width:166%;max-width:none;top:42%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+  .downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:490px;gap:14px;margin:28px 0 18px}
+  .downloads .primary{width:100%;padding:0 10px;justify-content:center;gap:9px}
+  .downloads .spec{font-family:inherit;font-size:13px;margin:10px 0 4px;line-height:1.4}
+  .downloads .line{display:inline-block;font-size:13px;color:var(--accent-soft)}
+  .downloads .line:hover{color:var(--text)}
+  #windows{padding:88px 5vw;scroll-margin-top:50px;border-top:1px solid var(--border-strong)}
+  .win-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:5%}
+  .win-grid>div{min-width:0}
+  .win-grid .intro{max-width:33em}
+  .win-grid h2{margin-bottom:18px}
+  .win-grid .buttons{margin:22px 0 16px;gap:12px 24px}
+  #windows .verify[open] .win-note{margin-top:10px}
+  .win-note{font-size:14px;line-height:1.65;color:var(--text-muted)}
+  .win-shot{text-align:center;font-size:13px;color:var(--text-muted)}
+  .win-shot img{display:block;margin:0 auto 22px;max-width:100%;height:auto;border-radius:14px;box-shadow:0 18px 50px #0006}
+  .verify{margin-bottom:16px}
+  .faq h3{margin:0 0 16px;font-size:20px}
+  @media(max-width:800px){#windows{padding:64px 6vw}.win-grid{grid-template-columns:1fr;gap:38px}.win-grid .intro{font-size:15px}}
+  @media(max-width:540px),(min-width:801px) and (max-width:1040px){.downloads{gap:12px}.downloads .primary{font-size:13px;line-height:1.28;text-align:center;gap:5px}.downloads .spec{font-size:12px}}
+  @media(max-width:540px){:global(html:lang(en)) .downloads{grid-template-columns:1fr;gap:18px}:global(html:lang(en)) .downloads .spec{display:inline-block;margin-right:10px}}
+  @media(max-width:360px){.downloads{grid-template-columns:1fr}}
+  #workflow,#install{padding:110px 5vw}
+  #workflow{background:var(--bg-alt)}
+  #install{background:var(--bg);scroll-margin-top:42px}
+  .cap{font-size:12px;letter-spacing:.15em;font-weight:600;color:var(--accent-soft);display:flex;align-items:center;gap:14px}
+  .cap::after{content:"";width:48px;height:1px;background:var(--accent);opacity:.68}
+  h2{margin:18px 0 35px;font-size:clamp(31px,3.65vw,51px);font-weight:665;line-height:1.23;letter-spacing:-.045em;text-wrap:balance}
+  .features{display:grid;grid-template-columns:.78fr 1.65fr;align-items:center;gap:6%}
+  .pick{align-self:center}
+  .pick button{display:flex;align-items:baseline;gap:20px;width:100%;border:0;background:none;border-top:1px solid var(--border-strong);text-align:left;padding:26px 0;font-family:inherit;color:var(--text-light)}
+  .pick button:last-child{border-bottom:1px solid var(--border-strong)}
+  .no{color:var(--text-light);font:13px var(--font-mono)}
+  b{display:block;font-size:23px;font-weight:590;letter-spacing:-.025em}
+  .pick button:is([aria-pressed=true],:hover) b{color:var(--text)}
+  .pick button[aria-pressed=true] .no{color:var(--accent)}
+  .explain{display:none}
+  .pick button[aria-pressed=true] .explain{margin-top:12px;display:block;font-size:15px;line-height:1.85;color:var(--text-muted)}
+  .glass{min-width:0;display:grid;place-items:center;height:clamp(380px,43vw,540px);border:1px solid var(--border-strong);border-radius:16px;background:radial-gradient(ellipse at 58% 40%,#453929,#141417 80%);padding:22px}
+  figure{width:100%;height:100%;min-height:0;position:relative}
+  .shot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-decoration:none;font-size:12px;color:var(--text-muted)}
+  .shot img{width:auto;max-height:calc(100% - 38px);height:auto;max-width:100%;border-radius:10px;box-shadow:0 22px 45px #0008;object-fit:contain}
+  .install-grid{display:grid;grid-template-columns:.93fr 1fr;gap:9%}
+  .install-grid h2{margin-bottom:20px}
+  .faq details{border-top:1px solid var(--border-strong)}
+  .faq summary{list-style:none;display:flex;justify-content:space-between;gap:15px;align-items:center;padding:20px 0;font-weight:550;cursor:pointer}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-weight:350;font-size:22px;color:var(--accent)}
+  .faq details[open] summary::after{content:"−"}
+  #install .faq p{font-size:14px;padding:0 0 22px;max-width:100%}
+  .more{display:flex;flex-wrap:wrap;gap:12px 22px;padding-top:20px;font-size:14px;border-top:1px solid var(--border-strong)}
+  .more a{color:var(--text);text-decoration:none}
+  .pad-page :is(button,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  @media(max-width:960px){.stage{gap:6%}.intro{font-size:15px}.showroom{width:100%}.features{grid-template-columns:.85fr 1.4fr;gap:4%}.pick button{gap:12px}.install-grid{gap:5%}.buttons{gap:16px}}
+  @media(max-width:800px){#control{padding:117px 6vw 54px}.stage,.features,.install-grid{grid-template-columns:1fr;gap:36px}.stage{max-width:540px}.waves{width:160%}h1,:global(html:lang(en)) h1{font-size:clamp(40px,8vw,61px);margin:19px 0}.name{font-size:21px}.name img{width:46px;height:46px}.buttons{margin:24px 0 12px}.primary{min-height:46px;padding:0 15px}.spec{font-size:11px}.glass{height:clamp(285px,65vw,435px);padding:13px}#workflow,#install{padding:70px 6vw}.pick button{padding:15px 0}b{font-size:19px}.install-grid .buttons{gap:12px}.intro,#install p{font-size:15px}.install-grid{gap:22px}}
+  @media(max-width:440px){.pad-copy .primary{gap:8px;min-width:0;padding:0 12px}.install-steps{font-size:15px}.spec{line-height:1.8}.pad-copy .buttons{row-gap:10px}.pad-copy .primary{font-size:13px}}
+  @media(max-width:380px){:global(html:lang(en)) h1{font-size:9.2vw}#control{padding-top:100px}.primary,.line{font-size:13px}.spec{font-size:10px}.name small{font-size:11px}.intro{font-size:14px}.buttons{gap:13px}}
+</style>

@@ -40,7 +40,7 @@ const showGallery = siteData.gallery.photos.some(photo => photo.caption?.toLower
       {key === 'tiljot_name' && <li><a class:list={{ active: path === '/'+pad.slug }} href={`/${pad.slug}/`}><StoryText zh={pad.nameZh} en={pad.name} /></a></li>}</>
     )}
     <li class="nav-lang-item">
-      <button class="lang-toggle" id="langToggle" title="Switch language" data-i18n-title="switch_lang">EN | 中文</button>
+      <slot name="language"><button class="lang-toggle" id="langToggle" title="Switch language" data-i18n-title="switch_lang">EN | 中文</button></slot>
     </li>
     <li class="mobile-page-controls"><a href="#" data-i18n="back_to_top">回到顶部</a></li>
   </ul>
