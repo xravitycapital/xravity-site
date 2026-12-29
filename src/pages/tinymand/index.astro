@@ -26,7 +26,7 @@ const questions=[
   ['它会读取我的 AI 对话吗？','Does it read AI chats?','默认不读取。只有你同意后，才会在本机匹配工具来历，保存短摘要。可以关闭并删除保存的来历。排错说明由你检查、复制和发送。','Off by default. With your permission, it matches local records and saves short excerpts. Turning the feature off removes those matches. You review, copy and send any support request.'],
   ['分享时会带上项目和私人数据吗？','What travels with a toolkit?','工具包保留名称、分组、按键和工作流关系，不包含原始路径绑定、对话、日志和信任。可选脚本和手写说明可能含私人信息，请先预览。外部项目、环境和依赖需要另行准备。','Names, groups, keys and workflow links travel together. Path bindings, chats, logs and trust stay local. Check optional scripts and notes for private data. Project files and dependencies are separate.'],
   ['我的 Mac 能安装吗？','Will it work on my Mac?','点左上角苹果菜单，选择「关于本机」。芯片显示 Apple M 系列，系统为 macOS 15 或更新版本，就可以下载。Intel Mac 目前可从源码构建。','Choose About This Mac from the Apple menu. The DMG is for Macs with an Apple M-series chip and macOS 15 or later. Intel users can build from source.'],
-  ['需要付费或注册吗？','Do I need an account or payment method?','1.2.0 免费下载，无需注册或绑定支付方式。推广结束不会自动扣费，已下载的版本没有使用期限。源码采用 MIT 许可。','Version 1.2.0 is free to download. No account or payment details are required. Your copy has no expiry date or automatic charges. The source is available under the MIT license.'],
+  ['需要付费或注册吗？','Do I need an account or payment method?','1.2.1 免费下载，无需注册或绑定支付方式。推广结束不会自动扣费，已下载的版本没有使用期限。源码采用 MIT 许可。','Version 1.2.1 is free to download. No account or payment details are required. Your copy has no expiry date or automatic charges. The source is available under the MIT license.'],
   ['升级会丢掉原来的按键吗？','Will upgrading keep my keys?','会保留原资料库。请先退出旧版，再把新版拖到「应用程序」并替换旧版。不要同时启动两个版本。需要回退时请先备份资料库。','Upgrades keep your library. Quit the old app, then replace it in Applications. Avoid running two versions at the same time. Back up your library before downgrading.'],
   ['下载或安装失败怎么办？','What if installation fails?','请核对芯片和系统版本，从这里重新下载。如果 macOS 报告文件损坏，请停止安装并核对下方的 SHA256 或反馈问题。请保留系统安全设置。','Check the chip and macOS version and download a fresh copy here. If macOS reports a damaged file, stop and compare the SHA256 below or report the issue. Keep system protections enabled.']
 ] as const;
@@ -42,20 +42,24 @@ const questions=[
           <p class="intro"><T zh="把脚本、应用和本地服务放进 Mac 菜单栏或 Windows 系统托盘。一键打开工作台，运行后直达报表。" en="Keep scripts, apps and local services in the Mac menu bar or Windows system tray. Open your dashboard in one tap and find the report when it’s done."/></p>
           <div class="downloads">
             <div>
-              <a class="primary" href={download} data-analytics-id="tinymand-120-hero">
+              <a class="primary" href={download} data-analytics-id="tinymand-121-hero">
                 <T zh="下载 Mac 版" en="Download for Mac"/> ↓
               </a>
               <p class="spec">macOS 15+ · Apple <T zh="芯片" en="silicon"/></p>
               <a class="line" href="#install"><T zh="Mac 安装说明" en="Mac setup"/></a>
             </div>
             <div>
-              <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-010-hero">
+              <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-011-hero">
                 <T zh="下载 Windows 版" en="Download for Windows"/> ↓
               </a>
               <p class="spec">Windows 11 x64 · <T zh="未签名" en="Unsigned"/></p>
               <a class="line" href="#windows"><T zh="Windows 安装说明" en="Windows setup"/></a>
             </div>
           </div>
+          <a class="languages-link" href="#languages">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.4"><circle cx="10" cy="10" r="8.3"/><ellipse cx="10" cy="10" rx="3.7" ry="8.3"/><path d="M2 10h16"/></svg>
+            <T zh="两端均支持 34 种语言 · 如何切换" en="34 languages on both platforms · How to switch"/> ↓
+          </a>
           <p class="campaign" data-launch-start={campaign.start} data-launch-end={campaign.end} hidden>
             <T zh="Mac 版首月免费推广至 2027 年 1 月 27 日" en="Mac launch offer until January 27, 2027"/>
           </p>
@@ -90,12 +94,27 @@ const questions=[
       <video muted playsinline controls preload="none" aria-labelledby="demo-title" aria-describedby="demo-summary"></video>
       <p id="demo-summary"><T zh="使用示例工具演示。先核对助手登记的脚本，再点「启动并打开」。生成报表后，点「在访达中显示」找到文件。" en="Sample tools. Review a script from your assistant, then use Start & Open. After a report runs, select Show in Finder to locate the file."/></p>
     </dialog>
+    <section id="languages" aria-labelledby="language-heading">
+      <div class="rail">
+        <div class="cap">Mac {release}　·　Windows {windows.release}</div>
+        <h2 id="language-heading"><T zh="用熟悉的语言打开小令" en="Use Tinymand in your language"/></h2>
+        <div class="language-grid">
+          <p><b>Mac</b><T zh="首次启动时点右上角的语言菜单，或点菜单栏星芒 → ⋯ → 设置 → 界面语言。小组件和快捷指令跟随 macOS 语言。" en="Use the language menu during setup, or click the menu bar star → ⋯ → Settings → Interface language. Widgets and Shortcuts follow macOS."/></p>
+          <p><b>Windows</b><T zh="首次启动时点 Language，或右键点击托盘星芒 → Language。选择语言并保存，工具和确认记录保持不变。" en="Select Language during setup, or right-click the tray star → Language. Save your choice. Your tools and approvals stay in place."/></p>
+        </div>
+        <details class="language-list">
+          <summary><T zh="查看全部 34 种界面语言" en="See all 34 language options"/></summary>
+          <ul>{pad.languages.map(({code,name})=><li><bdi lang={code}>{name}</bdi></li>)}</ul>
+        </details>
+        <p class="language-note"><T zh="默认跟随系统，已有的手动选择会保留。新增翻译使用了机器辅助，部分提示会回退到英语。工具名称和脚本不会被翻译。" en="The default follows your system. Existing choices are preserved. Some translations are machine-assisted and some messages fall back to English. Your tool names and scripts stay unchanged."/></p>
+      </div>
+    </section>
     <section id="windows" aria-labelledby="win-heading">
       <div class="rail win-grid">
         <div>
           <div class="cap">Windows {windows.release} · ZIP {windows.size}</div>
           <h2 id="win-heading"><T zh="在 Windows 上使用" en="Get started on Windows"/></h2>
-          <p class="intro"><T zh="适用于 Windows 11 x64，简体中文界面。便携版自带运行库，支持 .bat、.cmd 和 PowerShell 脚本。" en="For Windows 11 x64. The portable app includes its runtime and supports .bat, .cmd and PowerShell scripts. The interface is in Simplified Chinese."/></p>
+          <p class="intro"><T zh="适用于 Windows 11 x64，支持 34 种界面语言。便携版自带运行库，支持 .bat、.cmd 和 PowerShell 脚本。" en="For Windows 11 x64. The portable app includes its runtime and supports .bat, .cmd and PowerShell scripts. Choose from 34 interface languages."/></p>
           <ol class="install-steps">
             <li><T zh="下载 ZIP，右键选择「全部解压」，保留文件夹中的所有文件。" en="Download the ZIP and choose Extract All. Keep the files together."/></li>
             <li><T zh="双击 Tinymand.exe，在任务栏通知区域找到星芒图标。" en="Open Tinymand.exe and find the star in the system tray."/></li>
@@ -103,7 +122,7 @@ const questions=[
           </ol>
           <p class="win-note"><T zh="此版本未做 Windows 代码签名。请核对 ZIP 校验值，只运行可信脚本。若系统拦截，请保留安全设置。" en="This build is unsigned. Verify the ZIP checksum and run only trusted scripts. Keep Windows protections enabled if the app is blocked."/></p>
           <div class="buttons">
-            <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-010-install"><T zh="免费下载 Windows 版" en="Free Windows download"/> ↓</a>
+            <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-011-install"><T zh="免费下载 Windows 版" en="Free Windows download"/> ↓</a>
             <a class="line" href={winRelease}><T zh="发行说明" en="Release notes"/> ↗</a>
           </div>
           <details class="verify"><summary><T zh="核对 Windows 压缩包 SHA-256" en="Verify the Windows ZIP checksum"/></summary>
@@ -149,7 +168,7 @@ const questions=[
           <li><T zh="从「应用程序」打开小令，点菜单栏星芒，选一个项目文件夹或直接添加文件。" en="Open Tinymand from Applications. Click the star in the menu bar, then choose a folder or add a file."/></li>
         </ol>
         <div class="buttons">
-          <a class="primary" href={download} data-analytics-id="tinymand-120-install"><T zh="下载 Apple 芯片版" en="Download for Apple silicon"/> ↓</a>
+          <a class="primary" href={download} data-analytics-id="tinymand-121-install"><T zh="下载 Apple 芯片版" en="Download for Apple silicon"/> ↓</a>
           <a class="line" href={releaseURL}><T zh="查看发行说明" en="Release notes"/> ↗</a>
         </div>
         <div class="build-links"><T zh="使用 Intel Mac？" en="Using an Intel Mac?"/> <a href={repo+'#build'}><T zh="从源码构建" en="Build from source"/> ↗</a></div>
@@ -207,6 +226,17 @@ const questions=[
   })));
 </script>
 <style>
+  .languages-link{display:inline-flex;align-items:center;gap:7px;color:var(--text-muted);font-size:14px;text-decoration:none;line-height:1.5;margin-top:14px}
+  .languages-link:hover,.languages-link svg{color:var(--accent-soft)}
+  #languages{scroll-margin-top:65px;padding:76px 5vw;background:var(--bg-alt)}
+  .language-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8%;line-height:1.75;font-size:16px;color:var(--text-muted)}
+  .language-grid b{color:var(--text);margin-bottom:8px;font-size:19px}
+  .language-list{margin:25px 0 14px;border-block:1px solid var(--border-strong);padding:16px 0}
+  .language-list summary{color:var(--text);cursor:pointer;font-size:16px;font-weight:540}
+  .language-list summary::marker{color:var(--accent)}
+  .language-list ul{list-style:none;padding:0;margin:18px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(164px,100%),1fr));gap:10px 20px;line-height:1.55;color:var(--text-muted)}
+  .language-note{font-size:14px;line-height:1.7;color:var(--text-muted)}
+  @media(max-width:720px){.language-grid{grid-template-columns:1fr;gap:15px}.language-list ul{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px;overflow-wrap:anywhere}#languages{padding:54px 6vw}.languages-link{font-size:13px}}
   .pad-page{overflow:clip}
   #control {background:radial-gradient(ellipse at 78% 49%,#9677441a,transparent 46%);padding:clamp(144px,20svh,206px) 5vw clamp(76px,12svh,142px)}
   .stage,.rail{width:min(1170px,100%);margin:0 auto}
