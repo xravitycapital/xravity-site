@@ -58,7 +58,7 @@ const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$
         <div class="actions">
           <div><a class="button" data-analytics-id="tinymand-windows-020-hero" href={zip}><span><bdi>Windows</bdi> {t.download}</span></a>
             <a class="spec" href="#windows"><bdi>Windows 11 x64</bdi><br/>{t.free} · {t.unsigned} ↓</a></div>
-          <div><a class="button" data-analytics-id="tinymand-121-hero" href={dmg}><span><bdi>Mac</bdi> {t.download}</span></a>
+          <div><a class="button" data-analytics-id="tinymand-130-hero" href={dmg}><span><bdi>Mac</bdi> {t.download}</span></a>
             <a class="spec" href="#install"><bdi>macOS 15+</bdi><br/><bdi>Apple silicon · DMG ↓</bdi></a></div>
         </div>
       </div>
@@ -91,8 +91,9 @@ const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$
         <div class="eyebrow"><bdi>macOS 15+ · Apple silicon · DMG · {mac.size}</bdi></div>
         <h2>Mac <small>{release}</small></h2>
         <p>{t.mac}</p>
+        <p><strong>{t.discovery}</strong><br/>{t.scan}</p>
         <details><summary>SHA-256</summary><code dir="ltr">{mac.sha256}</code></details>
-        <div class="links"><a href={dmg} data-analytics-id="tinymand-121-install">{t.download} ↓</a>
+        <div class="links"><a href={dmg} data-analytics-id="tinymand-130-install">{t.download} ↓</a>
         <a href={repo}>GitHub · MIT ↗</a></div>
         <p data-offer data-start={campaign.start} data-end={campaign.end} hidden>Mac · {t.free}　→　<time datetime={campaign.end}>{deadline}</time></p>
       </div>

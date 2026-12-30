@@ -3,12 +3,12 @@ export const pad = {
   nameZh: '小令',
   fullName: '小令 Tinymand',
   slug: 'tinymand',
-  release: '1.2.1',
+  release: '1.3.0',
   repo: 'https://github.com/xravitycapital/Tinymand',
   appleSilicon: {
-    file: 'Tinymand-1.2.1-arm64.dmg',
-    sha256: '002f67fecb929b70613e5541860e62c7678673c49677ee67bc896293acd83c72',
-    size: '5.4 MB',
+    file: 'Tinymand-1.3.0-arm64.dmg',
+    sha256: '2df0e97de1b999d3d6554b683ee94e4031755bd030249a6eec252ed2ddbc5b82',
+    size: '5.7 MB',
   },
   windows: {
     release: '0.2.0',

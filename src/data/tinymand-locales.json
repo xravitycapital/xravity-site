@@ -9,7 +9,9 @@
     "review": "選取專案資料夾，檢查指令碼後替按鍵命名。確認不會執行指令碼，內容變更後須再次檢查。",
     "language": "介面預設跟隨系統，也可以自行切換。部分翻譯由機器輔助，少數提示可能以英文顯示。",
     "guide": "完整指南",
-    "free": "免費"
+    "free": "免費",
+    "discovery": "探索 AI 工具",
+    "scan": "只掃描一次 · 持續監看所選檔案夾"
   },
   "ja": {
     "headline": "いつものツールを、ワンクリックで。",
@@ -21,7 +23,9 @@
     "review": "プロジェクトのフォルダーを選び、スクリプトを確認してボタンに名前を付けます。確認だけでは実行されません。変更後は再確認が必要です。",
     "language": "既定ではシステムの言語に従います。手動で変更できます。翻訳の一部に機械翻訳を使っており、英語で表示される項目もあります。",
     "guide": "詳しいガイド",
-    "free": "無料"
+    "free": "無料",
+    "discovery": "AI ツールを探す",
+    "scan": "1 回だけスキャン · 選択したフォルダを監視"
   },
   "ko": {
     "headline": "자주 쓰는 도구를 클릭 한 번으로",
@@ -33,7 +37,9 @@
     "review": "프로젝트 폴더를 선택하고 스크립트를 검토한 뒤 버튼 이름을 정하세요. 확인만으로 실행되지 않으며 파일이 바뀌면 다시 검토해야 합니다.",
     "language": "기본적으로 시스템 언어를 따르며 직접 변경할 수 있습니다. 일부 번역은 기계 번역의 도움을 받았으며 일부 메시지는 영어로 표시될 수 있습니다.",
     "guide": "전체 안내",
-    "free": "무료"
+    "free": "무료",
+    "discovery": "AI 도구 찾기",
+    "scan": "한 번만 스캔 · 선택한 폴더 모니터링"
   },
   "de": {
     "headline": "Ein Klick für deine Werkzeuge",
@@ -45,7 +51,9 @@
     "review": "Wähle den Projektordner, prüfe das Skript und benenne die Schaltfläche. Die Bestätigung startet nichts. Änderungen erfordern eine erneute Prüfung.",
     "language": "Die Sprache folgt dem System und lässt sich ändern. Einige Texte wurden maschinell übersetzt, einzelne Hinweise erscheinen auf Englisch.",
     "guide": "Ausführliche Anleitung",
-    "free": "Kostenlos"
+    "free": "Kostenlos",
+    "discovery": "KI-Tools finden",
+    "scan": "Einmal suchen · Ausgewählte Ordner überwachen"
   },
   "fr": {
     "headline": "Vos outils en un clic",
@@ -57,7 +65,9 @@
     "review": "Choisissez le dossier du projet, vérifiez le script et nommez le bouton. La confirmation ne lance rien. Toute modification exige une nouvelle vérification.",
     "language": "La langue suit celle du système et reste modifiable. Certaines traductions sont assistées par ordinateur et certains messages restent en anglais.",
     "guide": "Guide complet",
-    "free": "Gratuit"
+    "free": "Gratuit",
+    "discovery": "Trouver des outils IA",
+    "scan": "Analyser une fois · Surveiller les dossiers sélectionnés"
   },
   "es": {
     "headline": "Tus herramientas a un clic",
@@ -69,7 +79,9 @@
     "review": "Elige la carpeta del proyecto, revisa el script y ponle nombre al botón. La confirmación no ejecuta nada. Si cambia el script, revísalo de nuevo.",
     "language": "Puedes cambiar el idioma que se toma del sistema. Parte de la traducción es automática y algunos mensajes pueden aparecer en inglés.",
     "guide": "Guía completa",
-    "free": "Gratis"
+    "free": "Gratis",
+    "discovery": "Buscar herramientas de IA",
+    "scan": "Buscar una vez · Supervisar las carpetas seleccionadas"
   },
   "pt-BR": {
     "headline": "Suas ferramentas a um clique",
@@ -81,7 +93,9 @@
     "review": "Escolha a pasta do projeto, confira o script e dê um nome ao botão. A confirmação não executa nada. Se o script mudar, revise-o de novo.",
     "language": "O idioma acompanha o sistema e pode ser alterado. Parte da tradução foi feita com auxílio de máquina e alguns avisos podem aparecer em inglês.",
     "guide": "Guia completo",
-    "free": "Grátis"
+    "free": "Grátis",
+    "discovery": "Encontrar ferramentas de IA",
+    "scan": "Buscar uma vez · Monitorar pastas selecionadas"
   },
   "pt-PT": {
     "headline": "As suas ferramentas à distância de um clique",
@@ -93,7 +107,9 @@
     "review": "Escolha a pasta do projeto, verifique o script e dê um nome ao botão. A confirmação não executa o script. Se este mudar, volte a verificá-lo.",
     "language": "Pode alterar o idioma definido pelo sistema. Algumas traduções são automáticas e certas mensagens podem surgir em inglês.",
     "guide": "Guia completo",
-    "free": "Grátis"
+    "free": "Grátis",
+    "discovery": "Procurar ferramentas de IA",
+    "scan": "Procurar uma vez · Vigiar as pastas selecionadas"
   },
   "id": {
     "headline": "Satu klik untuk alat sehari-hari",
@@ -105,7 +121,9 @@
     "review": "Pilih folder proyek, periksa skrip, lalu beri nama tombolnya. Konfirmasi tidak menjalankan skrip. Periksa kembali setiap kali isinya berubah.",
     "language": "Bahasa mengikuti sistem dan dapat diubah. Sebagian terjemahan dibantu mesin dan beberapa pesan mungkin muncul dalam bahasa Inggris.",
     "guide": "Panduan lengkap",
-    "free": "Gratis"
+    "free": "Gratis",
+    "discovery": "Cari alat AI",
+    "scan": "Pindai sekali · Pantau folder yang dipilih"
   },
   "vi": {
     "headline": "Mở công cụ chỉ với một cú nhấp",
@@ -117,7 +135,9 @@
     "review": "Chọn thư mục dự án, kiểm tra tập lệnh và đặt tên cho nút. Xác nhận không chạy tập lệnh. Nếu nội dung thay đổi, bạn cần kiểm tra lại.",
     "language": "Ngôn ngữ mặc định theo hệ thống và có thể thay đổi. Một số nội dung được dịch bằng máy và vài thông báo có thể hiển thị bằng tiếng Anh.",
     "guide": "Hướng dẫn đầy đủ",
-    "free": "Miễn phí"
+    "free": "Miễn phí",
+    "discovery": "Tìm công cụ AI",
+    "scan": "Quét một lần · Theo dõi thư mục đã chọn"
   },
   "hi": {
     "headline": "एक क्लिक में अपने टूल खोलें",
@@ -129,7 +149,9 @@
     "review": "प्रोजेक्ट फ़ोल्डर चुनें, स्क्रिप्ट जाँचें और बटन को नाम दें। पुष्टि करने से स्क्रिप्ट नहीं चलती। बदलाव होने पर फिर से जाँचें।",
     "language": "शुरू में सिस्टम की भाषा चुनी जाती है। आप इसे बदल सकते हैं। कुछ अनुवाद मशीन की मदद से किए गए हैं और कुछ संदेश अंग्रेज़ी में दिख सकते हैं।",
     "guide": "पूरी गाइड",
-    "free": "मुफ़्त"
+    "free": "मुफ़्त",
+    "discovery": "AI टूल खोजें",
+    "scan": "एक बार स्कैन करें · चुने गए फ़ोल्डरों पर नज़र रखें"
   },
   "ar": {
     "headline": "أدواتك بنقرة واحدة",
@@ -141,7 +163,9 @@
     "review": "اختر مجلد المشروع وراجع البرنامج النصي وسمِّ الزر. التأكيد وحده لا يشغّل البرنامج النصي. راجعه من جديد إذا تغيّر.",
     "language": "تتبع اللغة إعدادات النظام ويمكنك تغييرها. استُخدمت الترجمة الآلية لبعض النصوص وقد تظهر بعض الرسائل بالإنجليزية.",
     "guide": "الدليل الكامل",
-    "free": "مجاني"
+    "free": "مجاني",
+    "discovery": "العثور على أدوات الذكاء الاصطناعي",
+    "scan": "فحص مرة واحدة · مراقبة المجلدات المحددة"
   },
   "he": {
     "headline": "הכלים שלך בלחיצה אחת",
@@ -153,7 +177,9 @@
     "review": "בוחרים תיקיית פרויקט, בודקים את הסקריפט ונותנים שם לכפתור. האישור לא מפעיל את הסקריפט. אחרי שינוי צריך לבדוק אותו שוב.",
     "language": "שפת המערכת נבחרת כברירת מחדל ואפשר לשנות אותה. חלק מהתרגום נעשה בעזרת מכונה והודעות מסוימות עשויות להופיע באנגלית.",
     "guide": "המדריך המלא",
-    "free": "חינם"
+    "free": "חינם",
+    "discovery": "איתור כלי AI",
+    "scan": "סריקה חד־פעמית · מעקב אחר התיקיות שנבחרו"
   },
   "it": {
     "headline": "I tuoi strumenti a portata di clic",
@@ -165,7 +191,9 @@
     "review": "Scegli la cartella del progetto, controlla lo script e dai un nome al pulsante. La conferma non lo esegue. Dopo una modifica va ricontrollato.",
     "language": "La lingua segue il sistema e puoi cambiarla. Alcune traduzioni sono automatiche e alcuni messaggi possono apparire in inglese.",
     "guide": "Guida completa",
-    "free": "Gratis"
+    "free": "Gratis",
+    "discovery": "Trova strumenti IA",
+    "scan": "Scansiona una volta · Monitora le cartelle selezionate"
   },
   "nl": {
     "headline": "Je tools binnen één klik",
@@ -177,7 +205,9 @@
     "review": "Kies de projectmap, controleer het script en geef de knop een naam. Bevestigen start het script niet. Na wijzigingen is een nieuwe controle nodig.",
     "language": "De taal volgt het systeem en kan worden gewijzigd. Sommige teksten zijn automatisch vertaald en enkele meldingen kunnen in het Engels staan.",
     "guide": "Volledige handleiding",
-    "free": "Gratis"
+    "free": "Gratis",
+    "discovery": "AI-tools zoeken",
+    "scan": "Eenmalig scannen · Geselecteerde mappen volgen"
   },
   "pl": {
     "headline": "Twoje narzędzia za jednym kliknięciem",
@@ -189,7 +219,9 @@
     "review": "Wybierz folder projektu, sprawdź skrypt i nazwij przycisk. Zatwierdzenie nie uruchamia skryptu. Po zmianie sprawdź go ponownie.",
     "language": "Możesz zmienić domyślny język systemu w aplikacji. Część tekstów przetłumaczono maszynowo, a niektóre komunikaty mogą być po angielsku.",
     "guide": "Pełny przewodnik",
-    "free": "Bezpłatnie"
+    "free": "Bezpłatnie",
+    "discovery": "Znajdź narzędzia AI",
+    "scan": "Skanuj raz · Monitoruj wybrane foldery"
   },
   "tr": {
     "headline": "Araçlarınız tek tık uzağınızda",
@@ -201,7 +233,9 @@
     "review": "Proje klasörünü seçin, betiği inceleyin ve düğmeye ad verin. Onay vermek betiği çalıştırmaz. Değişiklikten sonra tekrar inceleyin.",
     "language": "Varsayılan olarak sistem dili kullanılır. Dili değiştirebilirsiniz. Bazı çeviriler makine desteklidir ve bazı iletiler İngilizce görünebilir.",
     "guide": "Tam kılavuz",
-    "free": "Ücretsiz"
+    "free": "Ücretsiz",
+    "discovery": "Yapay zekâ araçlarını bul",
+    "scan": "Bir kez tara · Seçili klasörleri izle"
   },
   "ru": {
     "headline": "Ваши инструменты в один клик",
@@ -213,7 +247,9 @@
     "review": "Выберите папку проекта, проверьте скрипт и назовите кнопку. Подтверждение не запускает скрипт. После изменений нужна повторная проверка.",
     "language": "По умолчанию используется язык системы. Его можно изменить. Часть текстов переведена автоматически, некоторые сообщения могут быть на английском.",
     "guide": "Полное руководство",
-    "free": "Бесплатно"
+    "free": "Бесплатно",
+    "discovery": "Найти инструменты ИИ",
+    "scan": "Искать один раз · Следить за выбранными папками"
   },
   "uk": {
     "headline": "Ваші інструменти в один клік",
@@ -225,7 +261,9 @@
     "review": "Виберіть папку проєкту, перевірте скрипт і назвіть кнопку. Підтвердження не запускає скрипт. Після змін перевірте його знову.",
     "language": "Типово використовується мова системи. Її можна змінити. Частину текстів перекладено машинно, деякі повідомлення можуть бути англійською.",
     "guide": "Повний посібник",
-    "free": "Безкоштовно"
+    "free": "Безкоштовно",
+    "discovery": "Знайти інструменти ШІ",
+    "scan": "Сканувати один раз · Стежити за вибраними папками"
   },
   "cs": {
     "headline": "Vaše nástroje na jedno kliknutí",
@@ -237,7 +275,9 @@
     "review": "Vyberte složku projektu, zkontrolujte skript a pojmenujte tlačítko. Potvrzení skript nespustí. Po změně je nutná nová kontrola.",
     "language": "Jazyk se řídí systémem a lze jej změnit. Část překladů vznikla strojově a některé zprávy mohou být anglicky.",
     "guide": "Úplný návod",
-    "free": "Zdarma"
+    "free": "Zdarma",
+    "discovery": "Najít nástroje AI",
+    "scan": "Prohledat jednou · Sledovat vybrané složky"
   },
   "sk": {
     "headline": "Vaše nástroje na jedno kliknutie",
@@ -249,7 +289,9 @@
     "review": "Vyberte priečinok projektu, skontrolujte skript a pomenujte tlačidlo. Potvrdením skript nespustíte. Po zmene ho znova skontrolujte.",
     "language": "Jazyk sa riadi systémom a dá sa zmeniť. Časť textov je preložená strojovo a niektoré hlásenia môžu byť v angličtine.",
     "guide": "Úplný návod",
-    "free": "Zadarmo"
+    "free": "Zadarmo",
+    "discovery": "Nájsť nástroje AI",
+    "scan": "Prehľadať raz · Sledovať vybrané priečinky"
   },
   "sv": {
     "headline": "Dina verktyg med ett klick",
@@ -261,7 +303,9 @@
     "review": "Välj projektmapp, granska skriptet och ge knappen ett namn. Bekräftelsen kör inte skriptet. Granska det igen efter ändringar.",
     "language": "Språket följer systemet och kan ändras. Vissa texter är maskinöversatta och en del meddelanden kan visas på engelska.",
     "guide": "Fullständig guide",
-    "free": "Gratis"
+    "free": "Gratis",
+    "discovery": "Hitta AI-verktyg",
+    "scan": "Sök en gång · Bevaka valda mappar"
   },
   "nb": {
     "headline": "Verktøyene dine med ett klikk",
@@ -273,7 +317,9 @@
     "review": "Velg prosjektmappe, se gjennom skriptet og gi knappen et navn. Bekreftelsen kjører ikke skriptet. Sjekk det på nytt etter endringer.",
     "language": "Språket følger systemet og kan endres. Noen tekster er maskinoversatt, og enkelte meldinger kan være på engelsk.",
     "guide": "Full veiledning",
-    "free": "Gratis"
+    "free": "Gratis",
+    "discovery": "Finn KI-verktøy",
+    "scan": "Søk én gang · Følg med på valgte mapper"
   },
   "da": {
     "headline": "Dine værktøjer med ét klik",
@@ -285,7 +331,9 @@
     "review": "Vælg projektmappen, gennemgå scriptet, og giv knappen et navn. Bekræftelse kører ikke scriptet. Tjek det igen efter ændringer.",
     "language": "Sproget følger systemet og kan ændres. Nogle tekster er maskinoversat, og enkelte beskeder kan være på engelsk.",
     "guide": "Fuld vejledning",
-    "free": "Gratis"
+    "free": "Gratis",
+    "discovery": "Find AI-værktøjer",
+    "scan": "Scan én gang · Overvåg valgte mapper"
   },
   "fi": {
     "headline": "Työkalusi yhdellä napsautuksella",
@@ -297,7 +345,9 @@
     "review": "Valitse projektikansio, tarkista komentosarja ja nimeä painike. Vahvistus ei käynnistä komentosarjaa. Tarkista se uudelleen muutosten jälkeen.",
     "language": "Kieli määräytyy järjestelmän mukaan ja sen voi vaihtaa. Osa teksteistä on konekäännetty ja jotkin ilmoitukset voivat olla englanniksi.",
     "guide": "Koko opas",
-    "free": "Maksuton"
+    "free": "Maksuton",
+    "discovery": "Etsi tekoälytyökaluja",
+    "scan": "Etsi kerran · Seuraa valittuja kansioita"
   },
   "bg": {
     "headline": "Инструментите ви на един клик",
@@ -309,7 +359,9 @@
     "review": "Изберете папка на проект, прегледайте скрипта и дайте име на бутона. Потвърждението не стартира скрипта. При промяна го проверете отново.",
     "language": "Езикът следва системния и може да се промени. Някои текстове са преведени машинно и отделни съобщения може да са на английски.",
     "guide": "Пълно ръководство",
-    "free": "Безплатно"
+    "free": "Безплатно",
+    "discovery": "Откриване на ИИ инструменти",
+    "scan": "Сканиране веднъж · Следене на избраните папки"
   },
   "ca": {
     "headline": "Les teves eines a un clic",
@@ -321,7 +373,9 @@
     "review": "Tria la carpeta del projecte, revisa l’script i posa nom al botó. La confirmació no executa l’script. Si canvia, torna’l a revisar.",
     "language": "Pots canviar l’idioma que es pren del sistema. Una part de la traducció és automàtica i alguns missatges poden aparèixer en anglès.",
     "guide": "Guia completa",
-    "free": "Gratuït"
+    "free": "Gratuït",
+    "discovery": "Cerca eines d’IA",
+    "scan": "Explora una vegada · Vigila les carpetes seleccionades"
   },
   "el": {
     "headline": "Τα εργαλεία σας με ένα κλικ",
@@ -333,7 +387,9 @@
     "review": "Επιλέξτε φάκελο έργου, ελέγξτε το σενάριο και ονομάστε το κουμπί. Η επιβεβαίωση δεν εκτελεί το σενάριο. Ελέγξτε το ξανά μετά από αλλαγές.",
     "language": "Η γλώσσα ακολουθεί το σύστημα και μπορεί να αλλάξει. Ορισμένα κείμενα μεταφράστηκαν αυτόματα και κάποια μηνύματα ίσως εμφανίζονται στα αγγλικά.",
     "guide": "Πλήρης οδηγός",
-    "free": "Δωρεάν"
+    "free": "Δωρεάν",
+    "discovery": "Εύρεση εργαλείων AI",
+    "scan": "Σάρωση μία φορά · Παρακολούθηση επιλεγμένων φακέλων"
   },
   "hu": {
     "headline": "Eszközeid egy kattintásra",
@@ -345,7 +401,9 @@
     "review": "Válaszd ki a projektmappát, ellenőrizd a szkriptet, és nevezd el a gombot. A jóváhagyás nem futtatja a szkriptet. Módosítás után ellenőrizd újra.",
     "language": "A nyelv a rendszer beállítását követi, de módosítható. Egyes szövegek gépi fordítással készültek, és néhány üzenet angolul jelenhet meg.",
     "guide": "Teljes útmutató",
-    "free": "Ingyenes"
+    "free": "Ingyenes",
+    "discovery": "AI-eszközök keresése",
+    "scan": "Egyszeri keresés · Kijelölt mappák figyelése"
   },
   "ms": {
     "headline": "Alat anda dengan satu klik",
@@ -357,7 +415,9 @@
     "review": "Pilih folder projek, semak skrip dan namakan butang. Pengesahan tidak menjalankan skrip. Semak semula selepas perubahan.",
     "language": "Bahasa mengikut sistem dan boleh diubah. Sesetengah teks diterjemahkan dengan bantuan mesin dan beberapa mesej mungkin dipaparkan dalam bahasa Inggeris.",
     "guide": "Panduan lengkap",
-    "free": "Percuma"
+    "free": "Percuma",
+    "discovery": "Cari alat AI",
+    "scan": "Imbas sekali · Pantau folder yang dipilih"
   },
   "ro": {
     "headline": "Instrumentele tale la un clic",
@@ -369,7 +429,9 @@
     "review": "Alege folderul proiectului, verifică scriptul și denumește butonul. Confirmarea nu rulează scriptul. Verifică-l din nou după modificări.",
     "language": "Limba implicită este cea a sistemului și poate fi schimbată. Unele traduceri sunt automate, iar anumite mesaje pot apărea în engleză.",
     "guide": "Ghid complet",
-    "free": "Gratuit"
+    "free": "Gratuit",
+    "discovery": "Găsește instrumente AI",
+    "scan": "Scanează o dată · Monitorizează dosarele selectate"
   },
   "th": {
     "headline": "เปิดเครื่องมือโปรดในคลิกเดียว",
@@ -381,6 +443,8 @@
     "review": "เลือกโฟลเดอร์โปรเจกต์ ตรวจสอบสคริปต์ แล้วตั้งชื่อปุ่ม การยืนยันจะไม่เรียกใช้สคริปต์ หากมีการแก้ไขต้องตรวจสอบอีกครั้ง",
     "language": "ภาษาเริ่มต้นจะตรงกับระบบและเปลี่ยนได้ บางข้อความใช้เครื่องมือช่วยแปล และบางข้อความอาจแสดงเป็นภาษาอังกฤษ",
     "guide": "คู่มือฉบับเต็ม",
-    "free": "ฟรี"
+    "free": "ฟรี",
+    "discovery": "ค้นหาเครื่องมือ AI",
+    "scan": "สแกนครั้งเดียว · ติดตามโฟลเดอร์ที่เลือก"
   }
 }
