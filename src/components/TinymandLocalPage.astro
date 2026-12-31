@@ -11,7 +11,7 @@ import {join} from 'node:path';
 interface Props {code:string; name:string}
 const {code,name}=Astro.props;
 const t=dictionary[code as keyof typeof dictionary];
-if(!t || Object.values(t).some(text=>!text.trim())) throw Error('Missing Tinymand copy for '+code);
+if(!t || Object.values(t).flat().some(text=>!text.trim())) throw Error('Missing Tinymand copy for '+code);
 const {release,repo,windows,appleSilicon:mac,campaign}=pad;
 const zip=windows.repo+'/releases/download/v'+windows.release+'/'+windows.file;
 const dmg=repo+'/releases/download/v'+release+'/'+mac.file;
@@ -57,9 +57,9 @@ const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$
         <h1>{t.headline}</h1>
         <p>{t.summary}</p>
         <div class="actions">
-          <div><a class="button" data-analytics-id="tinymand-windows-030-hero" href={zip}><span><bdi>Windows</bdi> {t.download}</span></a>
+          <div><a class="button" data-analytics-id="tinymand-windows-040-hero" href={zip}><span><bdi>Windows</bdi> {t.download}</span></a>
             <a class="spec" href="#windows"><bdi>Windows 11 x64</bdi><br/>{t.free} · {t.unsigned} ↓</a></div>
-          <div><a class="button" data-analytics-id="tinymand-140-hero" href={dmg}><span><bdi>Mac</bdi> {t.download}</span></a>
+          <div><a class="button" data-analytics-id="tinymand-150-hero" href={dmg}><span><bdi>Mac</bdi> {t.download}</span></a>
             <a class="spec" href="#install"><bdi>macOS 15+</bdi><br/><bdi>Apple silicon · DMG ↓</bdi></a></div>
         </div>
         <Community>{t.community}</Community>
@@ -73,17 +73,24 @@ const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$
       </figure>
     </section>
     <section id="workflow">
-      <div class="tray"><span dir="ltr">.bat　.cmd　.ps1</span><bdi>Windows · Ctrl + Alt + T</bdi></div>
-      <p>{t.runs}</p>
-      <p>{t.review}</p>
+
+      <div class="steps">
+        <h2>{t.make}</h2>
+        <ol>{t.steps.map((line,i)=><li>{line}{i===1 && <bdi> · Codex / Claude</bdi>}</li>)}</ol>
+        <p>{t.hint}</p>
+        <a href={repo+'/blob/v'+release+'/Docs/Make.md#english'}>{t.guide} ↗</a>
+      </div>
+      <figure><a href={path+'Make-'+code+'.png'}><img src={path+'Make-'+code+'.png'} width="582" height="570" alt={t.make} loading="lazy"/></a></figure>
+      <p>{t.runs}</p><p>{t.review}</p>
     </section>
     <section id="windows" class="grid">
       <div>
         <div class="eyebrow"><bdi>Windows 11 x64 · ZIP · {windows.size}</bdi></div>
         <h2>Windows <small>{windows.release}</small></h2>
+        <div class="tray"><span dir="ltr">.bat　.cmd　.ps1</span><bdi>Windows · Ctrl + Alt + T</bdi></div>
         <p id="windows-signing"><strong>{t.unsigned}</strong><br/> {winSteps}</p>
         <details><summary>SHA-256</summary><code dir="ltr">Get-FileHash .\{windows.file} -Algorithm SHA256</code><code dir="ltr">{windows.sha256}</code></details>
-        <div class="links"><a href={zip} data-analytics-id="tinymand-windows-030-install">{t.download} ↓</a>
+        <div class="links"><a href={zip} data-analytics-id="tinymand-windows-040-install">{t.download} ↓</a>
         <a href={windows.repo+'/releases/tag/v'+windows.release}>GitHub ↗</a></div>
       </div>
       <figure><a href={winImage}><img src={winImage} alt={'Tinymand · Windows · '+(hasWindows?name:'English')} loading="lazy"/></a>
@@ -96,7 +103,7 @@ const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$
         <p>{t.mac}</p>
         <p><strong>{t.discovery}</strong><br/>{t.scan}</p>
         <details><summary>SHA-256</summary><code dir="ltr">{mac.sha256}</code></details>
-        <div class="links"><a href={dmg} data-analytics-id="tinymand-140-install">{t.download} ↓</a>
+        <div class="links"><a href={dmg} data-analytics-id="tinymand-150-install">{t.download} ↓</a>
         <a href={repo}>GitHub · MIT ↗</a></div>
         <p data-offer data-start={campaign.start} data-end={campaign.end} hidden>Mac · {t.free}　→　<time datetime={campaign.end}>{deadline}</time></p>
       </div>
@@ -148,7 +155,9 @@ const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$
   figure img{border-radius:18px;outline:1px solid #ffffff21;box-shadow:0 22px 55px #0006;width:min(100%,360px)}
   .grid figure img{width:min(100%,300px)}
   figcaption,.eyebrow,.paths,[data-offer]{font-size:14px;color:#b5b3bc;margin-top:16px}
-  #workflow{padding-block:36px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .steps ol{padding-inline-start:1.4em;line-height:2;color:#e6e5e1}
+  .steps a{color:#e9bf7c;text-decoration:underline;text-underline-offset:5px}
+  #workflow{padding-block:58px;row-gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
   .tray{gap:12px;font:15px ui-monospace,monospace;color:#dec697}
   .tray bdi{background:#202024;border:1px solid #ffffff28;border-radius:7px;padding:9px 12px;box-shadow:0 3px #383638}
   strong,.eyebrow{color:#edcc92}

@@ -18,6 +18,8 @@ const winRelease = windows.repo + '/releases/tag/v' + windows.release;
 const winDownload = windows.repo + '/releases/download/v' + windows.release + '/' + windows.file;
 const art='/images/control-pad/';
 const shots = [
+  ['maker','用自己的话说需求','Describe a task','点「做别的工具」，只填第一项就能生成提示词。自己核对后，复制给 Codex 或 Claude。','Choose Make a tool. Describe one task, check the generated prompt and copy it to Codex or Claude.'],
+  ['community-preview','先试用，再分享','Test before sharing','拖回做好的脚本或文件夹，审核后用样例试运行。预览公开内容，默认只分享做法，不带源码。','Drag in the finished script or folder, review it and test on sample data. Preview the public post. Including source is optional.'],
   ['start','选好第一个按键','Set up your first key','点「发现 AI 工具」，勾选项目后扫描一次或监控新脚本。','Choose Find AI tools, select projects and scan once or watch for new scripts.'],
   ['assistant','核对助手做好的工具','Review a tool from your assistant','Codex 或 Claude 可以建议网页、结果位置和工作空间。先核对，再放上按键。确认不会运行脚本。','Codex or Claude can suggest a local page, output folder and workspace. Review the script and settings before you run anything.'],
   ['ready','一键进入本地网页','Start and open a local page','服务就绪后再打开网页。再次点按就能回来，关闭服务需要单独确认。工作流也能等服务就绪。','Wait for the service to be ready, then open its page. Tap again to return. Stopping is separate and requires confirmation. Workflows can wait for readiness too.'],
@@ -28,12 +30,13 @@ const shots = [
 const questions=[
   ['不懂终端也能用吗？','Do I need to know Terminal?','已有工具可以直接放到按键上。适合后台运行的脚本会给出建议。只问一次名称的部分脚本可以改用输入框，需要对话或密码的仍留在终端。','Add your existing tools as keys. Get suggestions for running quietly or using a simple name field. Keep Terminal for interactive commands and passwords.'],
   ['它会自动运行找到的文件吗？','Will it run files it finds?','不会。查找、导入和首次确认都不会执行脚本。请只运行了解来源的工具。脚本拥有你的账户权限，内容更改后需要再确认。','No. Discovery, import and approval do not execute scripts. Only run tools you trust. Scripts have your account permissions and changes require another review.'],
-  ['怎样接入 Codex 或 Claude？','How do I connect Codex or Claude?','在小令的设置中复制助手规则，贴到项目说明里。助手登记完成后，你可以在遥控器上核对文件。无需登录小令。','Copy the assistant instructions in Settings into your project instructions. Review each registered tool on the pad. No Tinymand account is required.'],
+  ['小令会把我的内容发给 AI 吗？','Does Tinymand send my ideas to AI?','提示词在本机生成。先检查，再自己粘贴给 Codex 或 Claude。助手做好后，把单个脚本或文件夹拖回来，先审查再运行。','Prompts are created locally. Review and paste into Codex or Claude yourself. Drag the finished script or folder back and review it before testing.'],
+  ['如何分享到社区？','How do I share with the community?','先用副本试运行并核对结果，填写公开说明和虚构例子。可在 GitHub 网页确认发帖，或连接已登录的 GitHub CLI，核对账号后直接发布。源码需要单独勾选。','Test with copies, verify the result and write a public description with a fictional example. Publish in your browser or connect a signed-in GitHub CLI for direct posting. Source is optional.'],
   ['脚本成功，报表就一定是新的吗？','Does success guarantee a new report?','脚本正常结束时会显示「成功」。文件状态单独核对。设置结果位置后，可区分本次生成、本次更新和文件未更新。小令不保存报表副本。','Success means the script exited normally. Configure its output to check whether a file was created, updated or unchanged. Tinymand keeps no copies of your reports.'],
   ['它会读取我的 AI 对话吗？','Does it read AI chats?','默认不读取。开启并再次确认后才在本机匹配工具路径。自动结果只保留在内存中，关闭选项或退出后清除。排错说明由你检查、复制和发送。','Off by default. After confirmation, local records are matched by path. Automatic results stay in memory until you disable matching or quit. You review, copy and send any support request.'],
   ['分享时会带上项目和私人数据吗？','What travels with a toolkit?','工具包保留名称、分组、按键和工作流关系，不包含原始路径绑定、对话、日志和信任。可选脚本和手写说明可能含私人信息，请先预览。外部项目、环境和依赖需要另行准备。','Names, groups, keys and workflow links travel together. Path bindings, chats, logs and trust stay local. Check optional scripts and notes for private data. Project files and dependencies are separate.'],
   ['我的 Mac 能安装吗？','Will it work on my Mac?','点左上角苹果菜单，选择「关于本机」。芯片显示 Apple M 系列，系统为 macOS 15 或更新版本，就可以下载。Intel Mac 目前可从源码构建。','Choose About This Mac from the Apple menu. The DMG is for Macs with an Apple M-series chip and macOS 15 or later. Intel users can build from source.'],
-  ['需要付费或注册吗？','Do I need an account or payment method?','1.4.0 免费下载，无需注册或绑定支付方式。推广结束不会自动扣费，已下载的版本没有使用期限。Mac 源码采用 MIT 许可。','Version 1.4.0 is free to download. No account or payment details are required. Your copy has no expiry date or automatic charges. Mac source is available under the MIT license.'],
+  ['需要付费或注册吗？','Do I need an account or payment method?','1.5.0 免费下载，本机使用无需注册或绑定支付方式。社区发帖需要 GitHub 账号。推广结束不会自动扣费，已下载的版本没有使用期限。Mac 源码采用 MIT 许可。','Version 1.5.0 is free to download. Local use needs no account or payment details. Posting requires a GitHub account. Your copy has no expiry date or automatic charges. Mac source is available under the MIT license.'],
   ['升级会丢掉原来的按键吗？','Will upgrading keep my keys?','会保留原资料库。请先退出旧版，再把新版拖到「应用程序」并替换旧版。不要同时启动两个版本。需要回退时请先备份资料库。','Upgrades keep your library. Quit the old app, then replace it in Applications. Avoid running two versions at the same time. Back up your library before downgrading.'],
   ['下载或安装失败怎么办？','What if installation fails?','请核对芯片和系统版本，从这里重新下载。如果 macOS 报告文件损坏，请停止安装并核对下方的 SHA256 或反馈问题。请保留系统安全设置。','Check the chip and macOS version and download a fresh copy here. If macOS reports a damaged file, stop and compare the SHA256 below or report the issue. Keep system protections enabled.']
 ] as const;
@@ -74,17 +77,17 @@ const questions=[
         <div class="pad-copy">
           <div class="name"><img src={art+'icon.png'} width="54" height="54" alt="" />{pad.fullName}</div>
           <h1><T zh="常用工具，" en="Tinymand. "/><br/><em><span data-story-locale="zh" lang="zh-CN">一键启动。</span><span data-story-locale="en" lang="en">Tiny commands, <span class="phrase">one tap.</span></span></em></h1>
-          <p class="intro"><T zh="把脚本、应用和本地服务放进 Mac 菜单栏或 Windows 系统托盘。一眼看清上次何时运行、是否成功、报表有没有更新。" en="Run tools from the Mac menu bar or Windows tray. See when they last ran, whether they succeeded and whether the report changed."/></p>
+          <p class="intro"><T zh="说说想省哪一步，把提示词交给 Codex 或 Claude。做好的工具拖回小令，试过再分享。" en="Describe a task. Copy your prompt into Codex or Claude, bring the tool back to the Mac menu bar or Windows tray, then test and share it."/></p>
           <div class="downloads">
             <div>
-              <a class="primary" href={download} data-analytics-id="tinymand-140-hero">
+              <a class="primary" href={download} data-analytics-id="tinymand-150-hero">
                 <T zh="下载 Mac 版" en="Download for Mac"/> ↓
               </a>
               <p class="spec">macOS 15+ · Apple <T zh="芯片" en="silicon"/></p>
               <a class="line" href="#install"><T zh="Mac 安装说明" en="Mac setup"/></a>
             </div>
             <div>
-              <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-030-hero">
+              <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-040-hero">
                 <T zh="下载 Windows 版" en="Download for Windows"/> ↓
               </a>
               <p class="spec">Windows 11 x64 · <T zh="未签名 ZIP" en="Unsigned ZIP"/></p>
@@ -100,6 +103,7 @@ const questions=[
             <T zh="Mac 版首月免费推广至 2027 年 1 月 27 日" en="Mac launch offer until January 27, 2027"/>
           </p>
           <div class="support">
+            <a class="source" href="#workflow"><T zh="看制作步骤" en="Make a tool"/> ↓</a>
             <button class="watch" type="button" aria-haspopup="dialog" aria-controls="demo-film">
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M8 6.5 13.5 10 8 13.5Z" fill="currentColor" stroke="none"/></svg>
               <T zh="看 30 秒 Mac 演示" en="Watch the 30s Mac demo"/>
@@ -158,7 +162,7 @@ const questions=[
           </ol>
           <p class="win-note"><T zh="目前免费提供 ZIP 便携版，程序未签名。Microsoft Store 版尚未上架，商店签名不适用于这里或 GitHub 下载的 ZIP。" en="The free portable ZIP contains an unsigned app. Tinymand is not yet on Microsoft Store. Store signing does not cover ZIP downloads here or on GitHub."/></p>
           <div class="buttons">
-            <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-030-install"><T zh="免费下载 Windows 版" en="Free Windows download"/> ↓</a>
+            <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-040-install"><T zh="免费下载 Windows 版" en="Free Windows download"/> ↓</a>
             <a class="line" href={winRelease}><T zh="发行说明" en="Release notes"/> ↗</a>
           </div>
           <details class="verify" id="windows-discovery">
@@ -193,6 +197,11 @@ const questions=[
       <div class="rail">
         <div class="cap"><T zh="Mac 真实界面 · 示例数据" en="Mac app screens · Sample data"/></div>
         <h2><T zh="从一次对话，到每天都用" en="From one conversation to everyday use"/></h2>
+        <div class="more">
+          <a href={repo+'/blob/v'+release+'/Docs/Make.md'}><T zh="三步上手" en="Three-step guide"/> ↗</a>
+          <a href={repo+'/discussions/3'}><T zh="试试下载文件分类" en="Try the file sorter"/> ↗</a>
+          <a href={art+'maker-windows-'+(english?'en':'zh-Hans')+'.png'}><T zh="查看 Windows 界面" en="See the Windows version"/> ↗</a>
+        </div>
         <div class="features">
           <div class="pick">
             {shots.map((s,i)=><button aria-pressed={i===0} aria-controls={'screen-'+i} data-view={i}>
@@ -222,7 +231,7 @@ const questions=[
           <li><T zh="从「应用程序」打开小令，右键点菜单栏星芒，选「发现 AI 工具」或切换语言。" en="Open Tinymand from Applications. Right-click the menu bar star to find AI tools or change languages."/></li>
         </ol>
         <div class="buttons">
-          <a class="primary" href={download} data-analytics-id="tinymand-140-install"><T zh="下载 Apple 芯片版" en="Download for Apple silicon"/> ↓</a>
+          <a class="primary" href={download} data-analytics-id="tinymand-150-install"><T zh="下载 Apple 芯片版" en="Download for Apple silicon"/> ↓</a>
           <a class="line" href={releaseURL}><T zh="查看发行说明" en="Release notes"/> ↗</a>
         </div>
         <div class="build-links"><T zh="使用 Intel Mac？" en="Using an Intel Mac?"/> <a href={repo+'#build'}><T zh="从源码构建" en="Build from source"/> ↗</a></div>
