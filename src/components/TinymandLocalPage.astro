@@ -57,9 +57,9 @@ const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$
         <h1>{t.headline}</h1>
         <p>{t.summary}</p>
         <div class="actions">
-          <div><a class="button" data-analytics-id="tinymand-windows-020-hero" href={zip}><span><bdi>Windows</bdi> {t.download}</span></a>
+          <div><a class="button" data-analytics-id="tinymand-windows-030-hero" href={zip}><span><bdi>Windows</bdi> {t.download}</span></a>
             <a class="spec" href="#windows"><bdi>Windows 11 x64</bdi><br/>{t.free} · {t.unsigned} ↓</a></div>
-          <div><a class="button" data-analytics-id="tinymand-130-hero" href={dmg}><span><bdi>Mac</bdi> {t.download}</span></a>
+          <div><a class="button" data-analytics-id="tinymand-140-hero" href={dmg}><span><bdi>Mac</bdi> {t.download}</span></a>
             <a class="spec" href="#install"><bdi>macOS 15+</bdi><br/><bdi>Apple silicon · DMG ↓</bdi></a></div>
         </div>
         <Community>{t.community}</Community>
@@ -74,6 +74,7 @@ const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$
     </section>
     <section id="workflow">
       <div class="tray"><span dir="ltr">.bat　.cmd　.ps1</span><bdi>Windows · Ctrl + Alt + T</bdi></div>
+      <p>{t.runs}</p>
       <p>{t.review}</p>
     </section>
     <section id="windows" class="grid">
@@ -82,7 +83,7 @@ const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$
         <h2>Windows <small>{windows.release}</small></h2>
         <p id="windows-signing"><strong>{t.unsigned}</strong><br/> {winSteps}</p>
         <details><summary>SHA-256</summary><code dir="ltr">Get-FileHash .\{windows.file} -Algorithm SHA256</code><code dir="ltr">{windows.sha256}</code></details>
-        <div class="links"><a href={zip} data-analytics-id="tinymand-windows-020-install">{t.download} ↓</a>
+        <div class="links"><a href={zip} data-analytics-id="tinymand-windows-030-install">{t.download} ↓</a>
         <a href={windows.repo+'/releases/tag/v'+windows.release}>GitHub ↗</a></div>
       </div>
       <figure><a href={winImage}><img src={winImage} alt={'Tinymand · Windows · '+(hasWindows?name:'English')} loading="lazy"/></a>
@@ -95,7 +96,7 @@ const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$
         <p>{t.mac}</p>
         <p><strong>{t.discovery}</strong><br/>{t.scan}</p>
         <details><summary>SHA-256</summary><code dir="ltr">{mac.sha256}</code></details>
-        <div class="links"><a href={dmg} data-analytics-id="tinymand-130-install">{t.download} ↓</a>
+        <div class="links"><a href={dmg} data-analytics-id="tinymand-140-install">{t.download} ↓</a>
         <a href={repo}>GitHub · MIT ↗</a></div>
         <p data-offer data-start={campaign.start} data-end={campaign.end} hidden>Mac · {t.free}　→　<time datetime={campaign.end}>{deadline}</time></p>
       </div>

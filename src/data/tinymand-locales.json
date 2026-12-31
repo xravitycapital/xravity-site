@@ -12,7 +12,8 @@
     "free": "免費",
     "discovery": "探索 AI 工具",
     "scan": "只掃描一次 · 持續監看所選檔案夾",
-    "community": "GitHub 社群 · 分享工具或提問"
+    "community": "GitHub 社群 · 分享工具或提問",
+    "runs": "按鍵會顯示上次執行時間、成功或失敗，以及這次有沒有更新結果檔案。"
   },
   "ja": {
     "headline": "いつものツールを、ワンクリックで。",
@@ -27,7 +28,8 @@
     "free": "無料",
     "discovery": "AI ツールを探す",
     "scan": "1 回だけスキャン · 選択したフォルダを監視",
-    "community": "GitHub コミュニティでツールを紹介・質問する"
+    "community": "GitHub コミュニティでツールを紹介・質問する",
+    "runs": "各ボタンで、前回の実行時刻と成否、出力ファイルが更新されたかどうかを確認できます。"
   },
   "ko": {
     "headline": "자주 쓰는 도구를 클릭 한 번으로",
@@ -42,7 +44,8 @@
     "free": "무료",
     "discovery": "AI 도구 찾기",
     "scan": "한 번만 스캔 · 선택한 폴더 모니터링",
-    "community": "GitHub 커뮤니티에서 도구를 공유하거나 질문하세요"
+    "community": "GitHub 커뮤니티에서 도구를 공유하거나 질문하세요",
+    "runs": "각 버튼에서 마지막 실행 시각과 성공 여부, 결과 파일이 갱신됐는지 확인할 수 있습니다."
   },
   "de": {
     "headline": "Ein Klick für deine Werkzeuge",
@@ -57,7 +60,8 @@
     "free": "Kostenlos",
     "discovery": "KI-Tools finden",
     "scan": "Einmal suchen · Ausgewählte Ordner überwachen",
-    "community": "GitHub-Community · Tools teilen oder Fragen stellen"
+    "community": "GitHub-Community · Tools teilen oder Fragen stellen",
+    "runs": "Jede Taste zeigt, wann das Werkzeug zuletzt lief, ob der Lauf erfolgreich war und ob die Ausgabedatei aktualisiert wurde."
   },
   "fr": {
     "headline": "Vos outils en un clic",
@@ -72,7 +76,8 @@
     "free": "Gratuit",
     "discovery": "Trouver des outils IA",
     "scan": "Analyser une fois · Surveiller les dossiers sélectionnés",
-    "community": "Communauté GitHub · Partager un outil ou poser une question"
+    "community": "Communauté GitHub · Partager un outil ou poser une question",
+    "runs": "Chaque bouton indique l’heure de la dernière exécution, sa réussite ou son échec et si le fichier de sortie a été mis à jour."
   },
   "es": {
     "headline": "Tus herramientas a un clic",
@@ -87,7 +92,8 @@
     "free": "Gratis",
     "discovery": "Buscar herramientas de IA",
     "scan": "Buscar una vez · Supervisar las carpetas seleccionadas",
-    "community": "Comunidad de GitHub · Comparte una herramienta o haz una pregunta"
+    "community": "Comunidad de GitHub · Comparte una herramienta o haz una pregunta",
+    "runs": "Cada botón muestra cuándo se ejecutó la herramienta por última vez, si tuvo éxito y si se actualizó el archivo de salida."
   },
   "pt-BR": {
     "headline": "Suas ferramentas a um clique",
@@ -102,7 +108,8 @@
     "free": "Grátis",
     "discovery": "Encontrar ferramentas de IA",
     "scan": "Buscar uma vez · Monitorar pastas selecionadas",
-    "community": "Comunidade no GitHub · Compartilhe uma ferramenta ou tire dúvidas"
+    "community": "Comunidade no GitHub · Compartilhe uma ferramenta ou tire dúvidas",
+    "runs": "Cada botão mostra o horário da última execução, se ela deu certo e se o arquivo de saída foi atualizado."
   },
   "pt-PT": {
     "headline": "As suas ferramentas à distância de um clique",
@@ -117,7 +124,8 @@
     "free": "Grátis",
     "discovery": "Procurar ferramentas de IA",
     "scan": "Procurar uma vez · Vigiar as pastas selecionadas",
-    "community": "Comunidade no GitHub · Partilhe uma ferramenta ou coloque uma questão"
+    "community": "Comunidade no GitHub · Partilhe uma ferramenta ou coloque uma questão",
+    "runs": "Cada botão mostra a hora da última execução, se foi bem-sucedida e se o ficheiro de saída foi atualizado."
   },
   "id": {
     "headline": "Satu klik untuk alat sehari-hari",
@@ -132,7 +140,8 @@
     "free": "Gratis",
     "discovery": "Cari alat AI",
     "scan": "Pindai sekali · Pantau folder yang dipilih",
-    "community": "Komunitas GitHub · Bagikan alat atau ajukan pertanyaan"
+    "community": "Komunitas GitHub · Bagikan alat atau ajukan pertanyaan",
+    "runs": "Setiap tombol menampilkan waktu terakhir alat dijalankan, apakah berhasil, dan apakah file hasil diperbarui."
   },
   "vi": {
     "headline": "Mở công cụ chỉ với một cú nhấp",
@@ -147,7 +156,8 @@
     "free": "Miễn phí",
     "discovery": "Tìm công cụ AI",
     "scan": "Quét một lần · Theo dõi thư mục đã chọn",
-    "community": "Cộng đồng GitHub · Chia sẻ công cụ hoặc đặt câu hỏi"
+    "community": "Cộng đồng GitHub · Chia sẻ công cụ hoặc đặt câu hỏi",
+    "runs": "Mỗi nút hiển thị thời gian chạy gần nhất, lần chạy đó có thành công không và tệp kết quả có được cập nhật không."
   },
   "hi": {
     "headline": "एक क्लिक में अपने टूल खोलें",
@@ -162,7 +172,8 @@
     "free": "मुफ़्त",
     "discovery": "AI टूल खोजें",
     "scan": "एक बार स्कैन करें · चुने गए फ़ोल्डरों पर नज़र रखें",
-    "community": "GitHub समुदाय में अपने टूल साझा करें या सवाल पूछें"
+    "community": "GitHub समुदाय में अपने टूल साझा करें या सवाल पूछें",
+    "runs": "हर बटन पर देखें कि टूल पिछली बार कब चला, सफल हुआ या नहीं और आउटपुट फ़ाइल अपडेट हुई या नहीं।"
   },
   "ar": {
     "headline": "أدواتك بنقرة واحدة",
@@ -177,7 +188,8 @@
     "free": "مجاني",
     "discovery": "العثور على أدوات الذكاء الاصطناعي",
     "scan": "فحص مرة واحدة · مراقبة المجلدات المحددة",
-    "community": "شارك أدواتك أو اطرح سؤالًا في مجتمع GitHub"
+    "community": "شارك أدواتك أو اطرح سؤالًا في مجتمع GitHub",
+    "runs": "يعرض كل زر وقت آخر تشغيل ونجاحه أو فشله، وما إذا كان ملف النتيجة قد تغيّر في ذلك التشغيل."
   },
   "he": {
     "headline": "הכלים שלך בלחיצה אחת",
@@ -192,7 +204,8 @@
     "free": "חינם",
     "discovery": "איתור כלי AI",
     "scan": "סריקה חד־פעמית · מעקב אחר התיקיות שנבחרו",
-    "community": "שתפו כלים או שאלו שאלה בקהילת GitHub"
+    "community": "שתפו כלים או שאלו שאלה בקהילת GitHub",
+    "runs": "כל לחצן מציג מתי הכלי הופעל לאחרונה, אם ההפעלה הצליחה ואם קובץ הפלט עודכן."
   },
   "it": {
     "headline": "I tuoi strumenti a portata di clic",
@@ -207,7 +220,8 @@
     "free": "Gratis",
     "discovery": "Trova strumenti IA",
     "scan": "Scansiona una volta · Monitora le cartelle selezionate",
-    "community": "Community su GitHub · Condividi uno strumento o fai una domanda"
+    "community": "Community su GitHub · Condividi uno strumento o fai una domanda",
+    "runs": "Ogni pulsante mostra l’ora dell’ultima esecuzione, l’esito e se il file di output è stato aggiornato."
   },
   "nl": {
     "headline": "Je tools binnen één klik",
@@ -222,7 +236,8 @@
     "free": "Gratis",
     "discovery": "AI-tools zoeken",
     "scan": "Eenmalig scannen · Geselecteerde mappen volgen",
-    "community": "GitHub-community · Deel een tool of stel een vraag"
+    "community": "GitHub-community · Deel een tool of stel een vraag",
+    "runs": "Elke knop toont wanneer het hulpmiddel voor het laatst is uitgevoerd, of dat lukte en of het uitvoerbestand is bijgewerkt."
   },
   "pl": {
     "headline": "Twoje narzędzia za jednym kliknięciem",
@@ -237,7 +252,8 @@
     "free": "Bezpłatnie",
     "discovery": "Znajdź narzędzia AI",
     "scan": "Skanuj raz · Monitoruj wybrane foldery",
-    "community": "Społeczność GitHub · Podziel się narzędziem lub zadaj pytanie"
+    "community": "Społeczność GitHub · Podziel się narzędziem lub zadaj pytanie",
+    "runs": "Na przycisku sprawdzisz czas i wynik ostatniego uruchomienia oraz to, czy plik wynikowy się zmienił."
   },
   "tr": {
     "headline": "Araçlarınız tek tık uzağınızda",
@@ -252,7 +268,8 @@
     "free": "Ücretsiz",
     "discovery": "Yapay zekâ araçlarını bul",
     "scan": "Bir kez tara · Seçili klasörleri izle",
-    "community": "GitHub topluluğu · Araç paylaşın veya soru sorun"
+    "community": "GitHub topluluğu · Araç paylaşın veya soru sorun",
+    "runs": "Her düğme son çalıştırma zamanını, işlemin başarılı olup olmadığını ve çıktı dosyasının güncellenip güncellenmediğini gösterir."
   },
   "ru": {
     "headline": "Ваши инструменты в один клик",
@@ -267,7 +284,8 @@
     "free": "Бесплатно",
     "discovery": "Найти инструменты ИИ",
     "scan": "Искать один раз · Следить за выбранными папками",
-    "community": "Сообщество на GitHub · Поделитесь инструментом или задайте вопрос"
+    "community": "Сообщество на GitHub · Поделитесь инструментом или задайте вопрос",
+    "runs": "На каждой кнопке видно время последнего запуска, успешно ли он завершился и обновился ли файл с результатом."
   },
   "uk": {
     "headline": "Ваші інструменти в один клік",
@@ -282,7 +300,8 @@
     "free": "Безкоштовно",
     "discovery": "Знайти інструменти ШІ",
     "scan": "Сканувати один раз · Стежити за вибраними папками",
-    "community": "Спільнота на GitHub · Поділіться інструментом або поставте запитання"
+    "community": "Спільнота на GitHub · Поділіться інструментом або поставте запитання",
+    "runs": "На кожній кнопці видно час останнього запуску, чи був він успішним і чи оновився файл результату."
   },
   "cs": {
     "headline": "Vaše nástroje na jedno kliknutí",
@@ -297,7 +316,8 @@
     "free": "Zdarma",
     "discovery": "Najít nástroje AI",
     "scan": "Prohledat jednou · Sledovat vybrané složky",
-    "community": "Komunita na GitHubu · Sdílejte nástroj nebo se zeptejte"
+    "community": "Komunita na GitHubu · Sdílejte nástroj nebo se zeptejte",
+    "runs": "Na tlačítku vidíte čas posledního spuštění, jeho výsledek a případnou změnu výstupního souboru."
   },
   "sk": {
     "headline": "Vaše nástroje na jedno kliknutie",
@@ -312,7 +332,8 @@
     "free": "Zadarmo",
     "discovery": "Nájsť nástroje AI",
     "scan": "Prehľadať raz · Sledovať vybrané priečinky",
-    "community": "Komunita na GitHube · Zdieľajte nástroj alebo sa opýtajte"
+    "community": "Komunita na GitHube · Zdieľajte nástroj alebo sa opýtajte",
+    "runs": "Na tlačidle vidíte čas posledného spustenia, či bolo úspešné a či sa výstupný súbor aktualizoval."
   },
   "sv": {
     "headline": "Dina verktyg med ett klick",
@@ -327,7 +348,8 @@
     "free": "Gratis",
     "discovery": "Hitta AI-verktyg",
     "scan": "Sök en gång · Bevaka valda mappar",
-    "community": "GitHub-communityn · Dela ett verktyg eller ställ en fråga"
+    "community": "GitHub-communityn · Dela ett verktyg eller ställ en fråga",
+    "runs": "Varje knapp visar när verktyget senast kördes, om det lyckades och om resultatfilen uppdaterades."
   },
   "nb": {
     "headline": "Verktøyene dine med ett klikk",
@@ -342,7 +364,8 @@
     "free": "Gratis",
     "discovery": "Finn KI-verktøy",
     "scan": "Søk én gang · Følg med på valgte mapper",
-    "community": "GitHub-fellesskapet · Del et verktøy eller still et spørsmål"
+    "community": "GitHub-fellesskapet · Del et verktøy eller still et spørsmål",
+    "runs": "Hver knapp viser når verktøyet sist ble kjørt, om det lyktes, og om resultatfilen ble oppdatert."
   },
   "da": {
     "headline": "Dine værktøjer med ét klik",
@@ -357,7 +380,8 @@
     "free": "Gratis",
     "discovery": "Find AI-værktøjer",
     "scan": "Scan én gang · Overvåg valgte mapper",
-    "community": "GitHub-fællesskabet · Del et værktøj eller stil et spørgsmål"
+    "community": "GitHub-fællesskabet · Del et værktøj eller stil et spørgsmål",
+    "runs": "Hver knap viser tidspunktet for sidste kørsel, om den lykkedes, og om resultatfilen blev opdateret."
   },
   "fi": {
     "headline": "Työkalusi yhdellä napsautuksella",
@@ -372,7 +396,8 @@
     "free": "Maksuton",
     "discovery": "Etsi tekoälytyökaluja",
     "scan": "Etsi kerran · Seuraa valittuja kansioita",
-    "community": "GitHub-yhteisö · Jaa työkalu tai esitä kysymys"
+    "community": "GitHub-yhteisö · Jaa työkalu tai esitä kysymys",
+    "runs": "Painikkeesta näet viime ajon ajan, onnistuiko se ja päivittyikö tulostiedosto."
   },
   "bg": {
     "headline": "Инструментите ви на един клик",
@@ -387,7 +412,8 @@
     "free": "Безплатно",
     "discovery": "Откриване на ИИ инструменти",
     "scan": "Сканиране веднъж · Следене на избраните папки",
-    "community": "Общност в GitHub · Споделете инструмент или задайте въпрос"
+    "community": "Общност в GitHub · Споделете инструмент или задайте въпрос",
+    "runs": "Всеки бутон показва кога инструментът е стартиран последно, дали е успял и дали резултатният файл е обновен."
   },
   "ca": {
     "headline": "Les teves eines a un clic",
@@ -402,7 +428,8 @@
     "free": "Gratuït",
     "discovery": "Cerca eines d’IA",
     "scan": "Explora una vegada · Vigila les carpetes seleccionades",
-    "community": "Comunitat de GitHub · Comparteix una eina o fes una pregunta"
+    "community": "Comunitat de GitHub · Comparteix una eina o fes una pregunta",
+    "runs": "Cada botó mostra quan s’ha executat l’eina per última vegada, si ha funcionat i si s’ha actualitzat el fitxer de sortida."
   },
   "el": {
     "headline": "Τα εργαλεία σας με ένα κλικ",
@@ -417,7 +444,8 @@
     "free": "Δωρεάν",
     "discovery": "Εύρεση εργαλείων AI",
     "scan": "Σάρωση μία φορά · Παρακολούθηση επιλεγμένων φακέλων",
-    "community": "Κοινότητα στο GitHub · Μοιραστείτε ένα εργαλείο ή κάντε μια ερώτηση"
+    "community": "Κοινότητα στο GitHub · Μοιραστείτε ένα εργαλείο ή κάντε μια ερώτηση",
+    "runs": "Κάθε κουμπί δείχνει πότε εκτελέστηκε το εργαλείο τελευταία φορά, αν πέτυχε και αν ενημερώθηκε το αρχείο αποτελεσμάτων."
   },
   "hu": {
     "headline": "Eszközeid egy kattintásra",
@@ -432,7 +460,8 @@
     "free": "Ingyenes",
     "discovery": "AI-eszközök keresése",
     "scan": "Egyszeri keresés · Kijelölt mappák figyelése",
-    "community": "GitHub-közösség · Ossz meg egy eszközt vagy kérdezz"
+    "community": "GitHub-közösség · Ossz meg egy eszközt vagy kérdezz",
+    "runs": "A gombon látható az utolsó futás ideje, hogy sikeres volt-e, és frissült-e a kimeneti fájl."
   },
   "ms": {
     "headline": "Alat anda dengan satu klik",
@@ -447,7 +476,8 @@
     "free": "Percuma",
     "discovery": "Cari alat AI",
     "scan": "Imbas sekali · Pantau folder yang dipilih",
-    "community": "Komuniti GitHub · Kongsi alat atau ajukan soalan"
+    "community": "Komuniti GitHub · Kongsi alat atau ajukan soalan",
+    "runs": "Setiap butang menunjukkan masa alat terakhir dijalankan, sama ada berjaya dan sama ada fail hasil dikemas kini."
   },
   "ro": {
     "headline": "Instrumentele tale la un clic",
@@ -462,7 +492,8 @@
     "free": "Gratuit",
     "discovery": "Găsește instrumente AI",
     "scan": "Scanează o dată · Monitorizează dosarele selectate",
-    "community": "Comunitatea GitHub · Distribuie un instrument sau pune o întrebare"
+    "community": "Comunitatea GitHub · Distribuie un instrument sau pune o întrebare",
+    "runs": "Fiecare buton arată ora ultimei rulări, dacă aceasta a reușit și dacă fișierul rezultat a fost actualizat."
   },
   "th": {
     "headline": "เปิดเครื่องมือโปรดในคลิกเดียว",
@@ -477,6 +508,7 @@
     "free": "ฟรี",
     "discovery": "ค้นหาเครื่องมือ AI",
     "scan": "สแกนครั้งเดียว · ติดตามโฟลเดอร์ที่เลือก",
-    "community": "แชร์เครื่องมือหรือถามคำถามในชุมชน GitHub"
+    "community": "แชร์เครื่องมือหรือถามคำถามในชุมชน GitHub",
+    "runs": "แต่ละปุ่มแสดงเวลาที่เรียกใช้ล่าสุด ผลสำเร็จหรือล้มเหลว และไฟล์ผลลัพธ์ได้รับการอัปเดตหรือไม่"
   }
 }

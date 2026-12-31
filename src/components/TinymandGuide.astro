@@ -21,7 +21,7 @@ const shots = [
   ['start','选好第一个按键','Set up your first key','点「发现 AI 工具」，勾选项目后扫描一次或监控新脚本。','Choose Find AI tools, select projects and scan once or watch for new scripts.'],
   ['assistant','核对助手做好的工具','Review a tool from your assistant','Codex 或 Claude 可以建议网页、结果位置和工作空间。先核对，再放上按键。确认不会运行脚本。','Codex or Claude can suggest a local page, output folder and workspace. Review the script and settings before you run anything.'],
   ['ready','一键进入本地网页','Start and open a local page','服务就绪后再打开网页。再次点按就能回来，关闭服务需要单独确认。工作流也能等服务就绪。','Wait for the service to be ready, then open its page. Tap again to return. Stopping is separate and requires confirmation. Workflows can wait for readiness too.'],
-  ['report','找到这次的报表','Find this run’s report','结果提示直接带你去访达。文件名每天都变也没关系，工具可报告本次文件名，由小令核对。','Go straight to Finder. Even if the file name changes daily, a tool can report it and Tinymand will check for a new or updated file.'],
+  ['report','认出这次的报表','Check the latest report','按键显示时间和成败。文件被覆盖后，旧记录标为「文件已变」。可在历史里核对编号和文件时间。','The key shows the last run and its outcome. History marks replaced files and shows each run ID and file time.'],
   ['maintenance','备份与修复','Back up and repair','在本机保存按键和空间。项目搬家后，先核对路径再批量修复，原来的按键和历史都会保留。','Save your keys and workspaces locally. After moving a project, preview path matches and repair multiple keys without losing their history.'],
   ['import','分享工具包','Share a toolkit','把一套按键和步骤交给同事。默认只分享按键。脚本要单独勾选，接收人可以选择自己的文件，重复导入时可直接打开已有空间。','Share a set of keys and workflows. Script source is opt-in. Recipients can choose their own files, and new tools require review before use.'],
 ] as const;
@@ -29,10 +29,11 @@ const questions=[
   ['不懂终端也能用吗？','Do I need to know Terminal?','已有工具可以直接放到按键上。适合后台运行的脚本会给出建议。只问一次名称的部分脚本可以改用输入框，需要对话或密码的仍留在终端。','Add your existing tools as keys. Get suggestions for running quietly or using a simple name field. Keep Terminal for interactive commands and passwords.'],
   ['它会自动运行找到的文件吗？','Will it run files it finds?','不会。查找、导入和首次确认都不会执行脚本。请只运行了解来源的工具。脚本拥有你的账户权限，内容更改后需要再确认。','No. Discovery, import and approval do not execute scripts. Only run tools you trust. Scripts have your account permissions and changes require another review.'],
   ['怎样接入 Codex 或 Claude？','How do I connect Codex or Claude?','在小令的设置中复制助手规则，贴到项目说明里。助手登记完成后，你可以在遥控器上核对文件。无需登录小令。','Copy the assistant instructions in Settings into your project instructions. Review each registered tool on the pad. No Tinymand account is required.'],
+  ['脚本成功，报表就一定是新的吗？','Does success guarantee a new report?','脚本正常结束时会显示「成功」。文件状态单独核对。设置结果位置后，可区分本次生成、本次更新和文件未更新。小令不保存报表副本。','Success means the script exited normally. Configure its output to check whether a file was created, updated or unchanged. Tinymand keeps no copies of your reports.'],
   ['它会读取我的 AI 对话吗？','Does it read AI chats?','默认不读取。开启并再次确认后才在本机匹配工具路径。自动结果只保留在内存中，关闭选项或退出后清除。排错说明由你检查、复制和发送。','Off by default. After confirmation, local records are matched by path. Automatic results stay in memory until you disable matching or quit. You review, copy and send any support request.'],
   ['分享时会带上项目和私人数据吗？','What travels with a toolkit?','工具包保留名称、分组、按键和工作流关系，不包含原始路径绑定、对话、日志和信任。可选脚本和手写说明可能含私人信息，请先预览。外部项目、环境和依赖需要另行准备。','Names, groups, keys and workflow links travel together. Path bindings, chats, logs and trust stay local. Check optional scripts and notes for private data. Project files and dependencies are separate.'],
   ['我的 Mac 能安装吗？','Will it work on my Mac?','点左上角苹果菜单，选择「关于本机」。芯片显示 Apple M 系列，系统为 macOS 15 或更新版本，就可以下载。Intel Mac 目前可从源码构建。','Choose About This Mac from the Apple menu. The DMG is for Macs with an Apple M-series chip and macOS 15 or later. Intel users can build from source.'],
-  ['需要付费或注册吗？','Do I need an account or payment method?','1.3.0 免费下载，无需注册或绑定支付方式。推广结束不会自动扣费，已下载的版本没有使用期限。源码采用 MIT 许可。','Version 1.3.0 is free to download. No account or payment details are required. Your copy has no expiry date or automatic charges. The source is available under the MIT license.'],
+  ['需要付费或注册吗？','Do I need an account or payment method?','1.4.0 免费下载，无需注册或绑定支付方式。推广结束不会自动扣费，已下载的版本没有使用期限。Mac 源码采用 MIT 许可。','Version 1.4.0 is free to download. No account or payment details are required. Your copy has no expiry date or automatic charges. Mac source is available under the MIT license.'],
   ['升级会丢掉原来的按键吗？','Will upgrading keep my keys?','会保留原资料库。请先退出旧版，再把新版拖到「应用程序」并替换旧版。不要同时启动两个版本。需要回退时请先备份资料库。','Upgrades keep your library. Quit the old app, then replace it in Applications. Avoid running two versions at the same time. Back up your library before downgrading.'],
   ['下载或安装失败怎么办？','What if installation fails?','请核对芯片和系统版本，从这里重新下载。如果 macOS 报告文件损坏，请停止安装并核对下方的 SHA256 或反馈问题。请保留系统安全设置。','Check the chip and macOS version and download a fresh copy here. If macOS reports a damaged file, stop and compare the SHA256 below or report the issue. Keep system protections enabled.']
 ] as const;
@@ -73,17 +74,17 @@ const questions=[
         <div class="pad-copy">
           <div class="name"><img src={art+'icon.png'} width="54" height="54" alt="" />{pad.fullName}</div>
           <h1><T zh="常用工具，" en="Tinymand. "/><br/><em><span data-story-locale="zh" lang="zh-CN">一键启动。</span><span data-story-locale="en" lang="en">Tiny commands, <span class="phrase">one tap.</span></span></em></h1>
-          <p class="intro"><T zh="把脚本、应用和本地服务放进 Mac 菜单栏或 Windows 系统托盘。一键打开工作台，运行后直达报表。" en="Keep scripts, apps and local services in the Mac menu bar or Windows system tray. Open your dashboard in one tap and find the report when it’s done."/></p>
+          <p class="intro"><T zh="把脚本、应用和本地服务放进 Mac 菜单栏或 Windows 系统托盘。一眼看清上次何时运行、是否成功、报表有没有更新。" en="Run tools from the Mac menu bar or Windows tray. See when they last ran, whether they succeeded and whether the report changed."/></p>
           <div class="downloads">
             <div>
-              <a class="primary" href={download} data-analytics-id="tinymand-130-hero">
+              <a class="primary" href={download} data-analytics-id="tinymand-140-hero">
                 <T zh="下载 Mac 版" en="Download for Mac"/> ↓
               </a>
               <p class="spec">macOS 15+ · Apple <T zh="芯片" en="silicon"/></p>
               <a class="line" href="#install"><T zh="Mac 安装说明" en="Mac setup"/></a>
             </div>
             <div>
-              <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-020-hero">
+              <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-030-hero">
                 <T zh="下载 Windows 版" en="Download for Windows"/> ↓
               </a>
               <p class="spec">Windows 11 x64 · <T zh="未签名 ZIP" en="Unsigned ZIP"/></p>
@@ -157,7 +158,7 @@ const questions=[
           </ol>
           <p class="win-note"><T zh="目前免费提供 ZIP 便携版，程序未签名。Microsoft Store 版尚未上架，商店签名不适用于这里或 GitHub 下载的 ZIP。" en="The free portable ZIP contains an unsigned app. Tinymand is not yet on Microsoft Store. Store signing does not cover ZIP downloads here or on GitHub."/></p>
           <div class="buttons">
-            <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-020-install"><T zh="免费下载 Windows 版" en="Free Windows download"/> ↓</a>
+            <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-030-install"><T zh="免费下载 Windows 版" en="Free Windows download"/> ↓</a>
             <a class="line" href={winRelease}><T zh="发行说明" en="Release notes"/> ↗</a>
           </div>
           <details class="verify" id="windows-discovery">
@@ -183,7 +184,7 @@ const questions=[
           <div class="build-links"><a href={windows.repo+'/issues/new'}><T zh="反馈 Windows 版问题" en="Report a Windows issue"/> ↗</a></div>
         </div>
         <div class="win-shot">
-          <img src={art+'locales/windows/pad-'+(english?'en':'zh-Hans')+'.png'} width="432" height="436" loading="lazy" alt="Tinymand · Windows"/>
+          <img src={art+'locales/windows/pad-'+(english?'en':'zh-Hans')+'.png'} width={english?442:360} height={english?460:442} loading="lazy" alt="Tinymand · Windows"/>
           <p><T zh="Windows 版遥控器 · 示例数据" en="Windows remote · Sample data"/></p>
         </div>
       </div>
@@ -214,14 +215,14 @@ const questions=[
         <div class="cap"><T zh={`Mac 版 ${release} · DMG ${appleSilicon.size} · 已通过 Apple 公证`} en={`Mac ${release} · DMG ${appleSilicon.size} · Notarized by Apple`}/></div>
         <h2><T zh="在 Mac 上安装" en="Install on Mac"/></h2>
         <p><T zh="适用于 Apple M 系列芯片的 Mac。需要 macOS 15 或更高版本，无需 Xcode。升级前请先退出旧版。" en="For Apple M-series Macs on macOS 15 or later. No Xcode needed. Quit any older version before upgrading."/></p>
-        <p><T zh="1.3 新增「发现 AI 工具」。选择 Codex、Claude Code、DeepSeek Harness、Cursor 或 OpenCode 项目，扫描一次或监控新脚本。默认查找 .command，可另选 .sh、.zsh 和 .bash。对话匹配默认关闭。" en="New in 1.3 · Find AI tools in Codex, Claude Code, DeepSeek Harness, Cursor and OpenCode projects. Scan once or watch for .command files, optionally including .sh, .zsh and .bash. Chat matching is off by default."/></p>
+        <p><T zh="在「发现 AI 工具」中选择 Codex、Claude Code、DeepSeek Harness、Cursor 或 OpenCode 项目，扫描一次或监控新脚本。默认查找 .command，可另选 .sh、.zsh 和 .bash。对话匹配默认关闭。" en="Find AI tools in Codex, Claude Code, DeepSeek Harness, Cursor and OpenCode projects. Scan once or watch for .command files, optionally including .sh, .zsh and .bash. Chat matching is off by default."/></p>
         <ol class="install-steps">
           <li><T zh="下载并打开 DMG 文件。" en="Download and open the DMG."/></li>
           <li><T zh="把小令拖入「应用程序」，再弹出磁盘映像。" en="Drag Tinymand into Applications, then eject the disk image."/></li>
           <li><T zh="从「应用程序」打开小令，右键点菜单栏星芒，选「发现 AI 工具」或切换语言。" en="Open Tinymand from Applications. Right-click the menu bar star to find AI tools or change languages."/></li>
         </ol>
         <div class="buttons">
-          <a class="primary" href={download} data-analytics-id="tinymand-130-install"><T zh="下载 Apple 芯片版" en="Download for Apple silicon"/> ↓</a>
+          <a class="primary" href={download} data-analytics-id="tinymand-140-install"><T zh="下载 Apple 芯片版" en="Download for Apple silicon"/> ↓</a>
           <a class="line" href={releaseURL}><T zh="查看发行说明" en="Release notes"/> ↗</a>
         </div>
         <div class="build-links"><T zh="使用 Intel Mac？" en="Using an Intel Mac?"/> <a href={repo+'#build'}><T zh="从源码构建" en="Build from source"/> ↗</a></div>
