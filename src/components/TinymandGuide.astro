@@ -1,5 +1,6 @@
 ---
 import Languages from './TinymandLanguages.astro';
+import Community from './TinymandCommunity.astro';
 import Alternates from './TinymandAlternates.astro';
 interface Props {lang?: string}
 const {lang} = Astro.props;
@@ -93,6 +94,7 @@ const questions=[
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.4"><circle cx="10" cy="10" r="8.3"/><ellipse cx="10" cy="10" rx="3.7" ry="8.3"/><path d="M2 10h16"/></svg>
             <T zh="两端均支持 34 种语言 · 如何切换" en="34 languages on both platforms · How to switch"/> ↓
           </a>
+          <Community><T zh="GitHub 社区 · 分享工具或提问" en="GitHub community · Share a tool or ask a question"/></Community>
           <p class="campaign" data-launch-start={campaign.start} data-launch-end={campaign.end} hidden>
             <T zh="Mac 版首月免费推广至 2027 年 1 月 27 日" en="Mac launch offer until January 27, 2027"/>
           </p>

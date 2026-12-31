@@ -11,7 +11,8 @@
     "guide": "完整指南",
     "free": "免費",
     "discovery": "探索 AI 工具",
-    "scan": "只掃描一次 · 持續監看所選檔案夾"
+    "scan": "只掃描一次 · 持續監看所選檔案夾",
+    "community": "GitHub 社群 · 分享工具或提問"
   },
   "ja": {
     "headline": "いつものツールを、ワンクリックで。",
@@ -25,7 +26,8 @@
     "guide": "詳しいガイド",
     "free": "無料",
     "discovery": "AI ツールを探す",
-    "scan": "1 回だけスキャン · 選択したフォルダを監視"
+    "scan": "1 回だけスキャン · 選択したフォルダを監視",
+    "community": "GitHub コミュニティでツールを紹介・質問する"
   },
   "ko": {
     "headline": "자주 쓰는 도구를 클릭 한 번으로",
@@ -39,7 +41,8 @@
     "guide": "전체 안내",
     "free": "무료",
     "discovery": "AI 도구 찾기",
-    "scan": "한 번만 스캔 · 선택한 폴더 모니터링"
+    "scan": "한 번만 스캔 · 선택한 폴더 모니터링",
+    "community": "GitHub 커뮤니티에서 도구를 공유하거나 질문하세요"
   },
   "de": {
     "headline": "Ein Klick für deine Werkzeuge",
@@ -53,7 +56,8 @@
     "guide": "Ausführliche Anleitung",
     "free": "Kostenlos",
     "discovery": "KI-Tools finden",
-    "scan": "Einmal suchen · Ausgewählte Ordner überwachen"
+    "scan": "Einmal suchen · Ausgewählte Ordner überwachen",
+    "community": "GitHub-Community · Tools teilen oder Fragen stellen"
   },
   "fr": {
     "headline": "Vos outils en un clic",
@@ -67,7 +71,8 @@
     "guide": "Guide complet",
     "free": "Gratuit",
     "discovery": "Trouver des outils IA",
-    "scan": "Analyser une fois · Surveiller les dossiers sélectionnés"
+    "scan": "Analyser une fois · Surveiller les dossiers sélectionnés",
+    "community": "Communauté GitHub · Partager un outil ou poser une question"
   },
   "es": {
     "headline": "Tus herramientas a un clic",
@@ -81,7 +86,8 @@
     "guide": "Guía completa",
     "free": "Gratis",
     "discovery": "Buscar herramientas de IA",
-    "scan": "Buscar una vez · Supervisar las carpetas seleccionadas"
+    "scan": "Buscar una vez · Supervisar las carpetas seleccionadas",
+    "community": "Comunidad de GitHub · Comparte una herramienta o haz una pregunta"
   },
   "pt-BR": {
     "headline": "Suas ferramentas a um clique",
@@ -95,7 +101,8 @@
     "guide": "Guia completo",
     "free": "Grátis",
     "discovery": "Encontrar ferramentas de IA",
-    "scan": "Buscar uma vez · Monitorar pastas selecionadas"
+    "scan": "Buscar uma vez · Monitorar pastas selecionadas",
+    "community": "Comunidade no GitHub · Compartilhe uma ferramenta ou tire dúvidas"
   },
   "pt-PT": {
     "headline": "As suas ferramentas à distância de um clique",
@@ -109,7 +116,8 @@
     "guide": "Guia completo",
     "free": "Grátis",
     "discovery": "Procurar ferramentas de IA",
-    "scan": "Procurar uma vez · Vigiar as pastas selecionadas"
+    "scan": "Procurar uma vez · Vigiar as pastas selecionadas",
+    "community": "Comunidade no GitHub · Partilhe uma ferramenta ou coloque uma questão"
   },
   "id": {
     "headline": "Satu klik untuk alat sehari-hari",
@@ -123,7 +131,8 @@
     "guide": "Panduan lengkap",
     "free": "Gratis",
     "discovery": "Cari alat AI",
-    "scan": "Pindai sekali · Pantau folder yang dipilih"
+    "scan": "Pindai sekali · Pantau folder yang dipilih",
+    "community": "Komunitas GitHub · Bagikan alat atau ajukan pertanyaan"
   },
   "vi": {
     "headline": "Mở công cụ chỉ với một cú nhấp",
@@ -137,7 +146,8 @@
     "guide": "Hướng dẫn đầy đủ",
     "free": "Miễn phí",
     "discovery": "Tìm công cụ AI",
-    "scan": "Quét một lần · Theo dõi thư mục đã chọn"
+    "scan": "Quét một lần · Theo dõi thư mục đã chọn",
+    "community": "Cộng đồng GitHub · Chia sẻ công cụ hoặc đặt câu hỏi"
   },
   "hi": {
     "headline": "एक क्लिक में अपने टूल खोलें",
@@ -151,7 +161,8 @@
     "guide": "पूरी गाइड",
     "free": "मुफ़्त",
     "discovery": "AI टूल खोजें",
-    "scan": "एक बार स्कैन करें · चुने गए फ़ोल्डरों पर नज़र रखें"
+    "scan": "एक बार स्कैन करें · चुने गए फ़ोल्डरों पर नज़र रखें",
+    "community": "GitHub समुदाय में अपने टूल साझा करें या सवाल पूछें"
   },
   "ar": {
     "headline": "أدواتك بنقرة واحدة",
@@ -165,7 +176,8 @@
     "guide": "الدليل الكامل",
     "free": "مجاني",
     "discovery": "العثور على أدوات الذكاء الاصطناعي",
-    "scan": "فحص مرة واحدة · مراقبة المجلدات المحددة"
+    "scan": "فحص مرة واحدة · مراقبة المجلدات المحددة",
+    "community": "شارك أدواتك أو اطرح سؤالًا في مجتمع GitHub"
   },
   "he": {
     "headline": "הכלים שלך בלחיצה אחת",
@@ -179,7 +191,8 @@
     "guide": "המדריך המלא",
     "free": "חינם",
     "discovery": "איתור כלי AI",
-    "scan": "סריקה חד־פעמית · מעקב אחר התיקיות שנבחרו"
+    "scan": "סריקה חד־פעמית · מעקב אחר התיקיות שנבחרו",
+    "community": "שתפו כלים או שאלו שאלה בקהילת GitHub"
   },
   "it": {
     "headline": "I tuoi strumenti a portata di clic",
@@ -193,7 +206,8 @@
     "guide": "Guida completa",
     "free": "Gratis",
     "discovery": "Trova strumenti IA",
-    "scan": "Scansiona una volta · Monitora le cartelle selezionate"
+    "scan": "Scansiona una volta · Monitora le cartelle selezionate",
+    "community": "Community su GitHub · Condividi uno strumento o fai una domanda"
   },
   "nl": {
     "headline": "Je tools binnen één klik",
@@ -207,7 +221,8 @@
     "guide": "Volledige handleiding",
     "free": "Gratis",
     "discovery": "AI-tools zoeken",
-    "scan": "Eenmalig scannen · Geselecteerde mappen volgen"
+    "scan": "Eenmalig scannen · Geselecteerde mappen volgen",
+    "community": "GitHub-community · Deel een tool of stel een vraag"
   },
   "pl": {
     "headline": "Twoje narzędzia za jednym kliknięciem",
@@ -221,7 +236,8 @@
     "guide": "Pełny przewodnik",
     "free": "Bezpłatnie",
     "discovery": "Znajdź narzędzia AI",
-    "scan": "Skanuj raz · Monitoruj wybrane foldery"
+    "scan": "Skanuj raz · Monitoruj wybrane foldery",
+    "community": "Społeczność GitHub · Podziel się narzędziem lub zadaj pytanie"
   },
   "tr": {
     "headline": "Araçlarınız tek tık uzağınızda",
@@ -235,7 +251,8 @@
     "guide": "Tam kılavuz",
     "free": "Ücretsiz",
     "discovery": "Yapay zekâ araçlarını bul",
-    "scan": "Bir kez tara · Seçili klasörleri izle"
+    "scan": "Bir kez tara · Seçili klasörleri izle",
+    "community": "GitHub topluluğu · Araç paylaşın veya soru sorun"
   },
   "ru": {
     "headline": "Ваши инструменты в один клик",
@@ -249,7 +266,8 @@
     "guide": "Полное руководство",
     "free": "Бесплатно",
     "discovery": "Найти инструменты ИИ",
-    "scan": "Искать один раз · Следить за выбранными папками"
+    "scan": "Искать один раз · Следить за выбранными папками",
+    "community": "Сообщество на GitHub · Поделитесь инструментом или задайте вопрос"
   },
   "uk": {
     "headline": "Ваші інструменти в один клік",
@@ -263,7 +281,8 @@
     "guide": "Повний посібник",
     "free": "Безкоштовно",
     "discovery": "Знайти інструменти ШІ",
-    "scan": "Сканувати один раз · Стежити за вибраними папками"
+    "scan": "Сканувати один раз · Стежити за вибраними папками",
+    "community": "Спільнота на GitHub · Поділіться інструментом або поставте запитання"
   },
   "cs": {
     "headline": "Vaše nástroje na jedno kliknutí",
@@ -277,7 +296,8 @@
     "guide": "Úplný návod",
     "free": "Zdarma",
     "discovery": "Najít nástroje AI",
-    "scan": "Prohledat jednou · Sledovat vybrané složky"
+    "scan": "Prohledat jednou · Sledovat vybrané složky",
+    "community": "Komunita na GitHubu · Sdílejte nástroj nebo se zeptejte"
   },
   "sk": {
     "headline": "Vaše nástroje na jedno kliknutie",
@@ -291,7 +311,8 @@
     "guide": "Úplný návod",
     "free": "Zadarmo",
     "discovery": "Nájsť nástroje AI",
-    "scan": "Prehľadať raz · Sledovať vybrané priečinky"
+    "scan": "Prehľadať raz · Sledovať vybrané priečinky",
+    "community": "Komunita na GitHube · Zdieľajte nástroj alebo sa opýtajte"
   },
   "sv": {
     "headline": "Dina verktyg med ett klick",
@@ -305,7 +326,8 @@
     "guide": "Fullständig guide",
     "free": "Gratis",
     "discovery": "Hitta AI-verktyg",
-    "scan": "Sök en gång · Bevaka valda mappar"
+    "scan": "Sök en gång · Bevaka valda mappar",
+    "community": "GitHub-communityn · Dela ett verktyg eller ställ en fråga"
   },
   "nb": {
     "headline": "Verktøyene dine med ett klikk",
@@ -319,7 +341,8 @@
     "guide": "Full veiledning",
     "free": "Gratis",
     "discovery": "Finn KI-verktøy",
-    "scan": "Søk én gang · Følg med på valgte mapper"
+    "scan": "Søk én gang · Følg med på valgte mapper",
+    "community": "GitHub-fellesskapet · Del et verktøy eller still et spørsmål"
   },
   "da": {
     "headline": "Dine værktøjer med ét klik",
@@ -333,7 +356,8 @@
     "guide": "Fuld vejledning",
     "free": "Gratis",
     "discovery": "Find AI-værktøjer",
-    "scan": "Scan én gang · Overvåg valgte mapper"
+    "scan": "Scan én gang · Overvåg valgte mapper",
+    "community": "GitHub-fællesskabet · Del et værktøj eller stil et spørgsmål"
   },
   "fi": {
     "headline": "Työkalusi yhdellä napsautuksella",
@@ -347,7 +371,8 @@
     "guide": "Koko opas",
     "free": "Maksuton",
     "discovery": "Etsi tekoälytyökaluja",
-    "scan": "Etsi kerran · Seuraa valittuja kansioita"
+    "scan": "Etsi kerran · Seuraa valittuja kansioita",
+    "community": "GitHub-yhteisö · Jaa työkalu tai esitä kysymys"
   },
   "bg": {
     "headline": "Инструментите ви на един клик",
@@ -361,7 +386,8 @@
     "guide": "Пълно ръководство",
     "free": "Безплатно",
     "discovery": "Откриване на ИИ инструменти",
-    "scan": "Сканиране веднъж · Следене на избраните папки"
+    "scan": "Сканиране веднъж · Следене на избраните папки",
+    "community": "Общност в GitHub · Споделете инструмент или задайте въпрос"
   },
   "ca": {
     "headline": "Les teves eines a un clic",
@@ -375,7 +401,8 @@
     "guide": "Guia completa",
     "free": "Gratuït",
     "discovery": "Cerca eines d’IA",
-    "scan": "Explora una vegada · Vigila les carpetes seleccionades"
+    "scan": "Explora una vegada · Vigila les carpetes seleccionades",
+    "community": "Comunitat de GitHub · Comparteix una eina o fes una pregunta"
   },
   "el": {
     "headline": "Τα εργαλεία σας με ένα κλικ",
@@ -389,7 +416,8 @@
     "guide": "Πλήρης οδηγός",
     "free": "Δωρεάν",
     "discovery": "Εύρεση εργαλείων AI",
-    "scan": "Σάρωση μία φορά · Παρακολούθηση επιλεγμένων φακέλων"
+    "scan": "Σάρωση μία φορά · Παρακολούθηση επιλεγμένων φακέλων",
+    "community": "Κοινότητα στο GitHub · Μοιραστείτε ένα εργαλείο ή κάντε μια ερώτηση"
   },
   "hu": {
     "headline": "Eszközeid egy kattintásra",
@@ -403,7 +431,8 @@
     "guide": "Teljes útmutató",
     "free": "Ingyenes",
     "discovery": "AI-eszközök keresése",
-    "scan": "Egyszeri keresés · Kijelölt mappák figyelése"
+    "scan": "Egyszeri keresés · Kijelölt mappák figyelése",
+    "community": "GitHub-közösség · Ossz meg egy eszközt vagy kérdezz"
   },
   "ms": {
     "headline": "Alat anda dengan satu klik",
@@ -417,7 +446,8 @@
     "guide": "Panduan lengkap",
     "free": "Percuma",
     "discovery": "Cari alat AI",
-    "scan": "Imbas sekali · Pantau folder yang dipilih"
+    "scan": "Imbas sekali · Pantau folder yang dipilih",
+    "community": "Komuniti GitHub · Kongsi alat atau ajukan soalan"
   },
   "ro": {
     "headline": "Instrumentele tale la un clic",
@@ -431,7 +461,8 @@
     "guide": "Ghid complet",
     "free": "Gratuit",
     "discovery": "Găsește instrumente AI",
-    "scan": "Scanează o dată · Monitorizează dosarele selectate"
+    "scan": "Scanează o dată · Monitorizează dosarele selectate",
+    "community": "Comunitatea GitHub · Distribuie un instrument sau pune o întrebare"
   },
   "th": {
     "headline": "เปิดเครื่องมือโปรดในคลิกเดียว",
@@ -445,6 +476,7 @@
     "guide": "คู่มือฉบับเต็ม",
     "free": "ฟรี",
     "discovery": "ค้นหาเครื่องมือ AI",
-    "scan": "สแกนครั้งเดียว · ติดตามโฟลเดอร์ที่เลือก"
+    "scan": "สแกนครั้งเดียว · ติดตามโฟลเดอร์ที่เลือก",
+    "community": "แชร์เครื่องมือหรือถามคำถามในชุมชน GitHub"
   }
 }

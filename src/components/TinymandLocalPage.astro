@@ -3,6 +3,7 @@ import {pad} from '../data/control-pad';
 import dictionary from '../data/tinymand-locales.json';
 import Analytics from './Analytics.astro';
 import Languages from './TinymandLanguages.astro';
+import Community from './TinymandCommunity.astro';
 import Alternates from './TinymandAlternates.astro';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
@@ -61,6 +62,7 @@ const winSteps=t.windows.replace(/(Tinymand\.exe|SHA-256|Windows|ZIP)/g,'\u2066$
           <div><a class="button" data-analytics-id="tinymand-130-hero" href={dmg}><span><bdi>Mac</bdi> {t.download}</span></a>
             <a class="spec" href="#install"><bdi>macOS 15+</bdi><br/><bdi>Apple silicon · DMG ↓</bdi></a></div>
         </div>
+        <Community>{t.community}</Community>
       </div>
       <figure class="art">
         <svg viewBox="0 0 820 370" aria-hidden="true">
