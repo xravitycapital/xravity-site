@@ -18,10 +18,12 @@ const winRelease = windows.repo + '/releases/tag/v' + windows.release;
 const winDownload = windows.repo + '/releases/download/v' + windows.release + '/' + windows.file;
 const art='/images/control-pad/';
 const shots = [
-  ['maker','用自己的话说需求','Describe a task','点「做别的工具」，只填第一项就能生成提示词。自己核对后，复制给 Codex 或 Claude。','Choose Make a tool. Describe one task, check the generated prompt and copy it to Codex or Claude.'],
-  ['community-preview','先试用，再分享','Test before sharing','拖回做好的脚本或文件夹，审核后用样例试运行。预览公开内容，默认只分享做法，不带源码。','Drag in the finished script or folder, review it and test on sample data. Preview the public post. Including source is optional.'],
-  ['start','选好第一个按键','Set up your first key','点「发现 AI 工具」，勾选项目后扫描一次或监控新脚本。','Choose Find AI tools, select projects and scan once or watch for new scripts.'],
-  ['assistant','核对助手做好的工具','Review a tool from your assistant','Codex 或 Claude 可以建议网页、结果位置和工作空间。先核对，再放上按键。确认不会运行脚本。','Codex or Claude can suggest a local page, output folder and workspace. Review the script and settings before you run anything.'],
+  ['start','三次点击，试一个例子','Try a sample in three clicks','无需账号。选「试用示例」，看过脚本后确认，再点「试运行」。打开结果文件，看看是不是 3。','No account needed. Choose the sample, approve the script after reviewing it, then run it. Open the result and check that it says 3.'],
+  ['maker','说说你想做什么','Describe one task','比如「按类型整理下载的文件，保留原件」。只填一句话即可。也可以在本机生成提示词，复制给你常用的助手。','Try “Sort my downloads by type and keep the originals.” Start with a single sentence, or copy a locally generated prompt to your usual assistant.'],
+  ['connect','连接你常用的 AI','Choose your AI','可用已登录的 Codex CLI 或 Claude Code，也可以选在线 API、Ollama、LM Studio 或自定义接口。','Choose Codex CLI, Claude Code, a hosted API, Ollama, LM Studio or a compatible endpoint. Check the destination before sending.'],
+  ['answer','点选回答，确认制作','Answer and create','点选建议回答或自己输入。核对和修改提示词，再确认制作。导入的脚本需要审核，试运行需单独点击。','Select a suggested answer or write your own. Check the prompt and confirm creation. Review the imported script before running it.'],
+  ['community-preview','先试用，再分享','Test before sharing','用示例数据核对结果。分享时单独写公开说明，默认不带源码、日志或私人对话。','Verify the result with fictional examples. Preview your public post. Source, logs and private chats are excluded by default.'],
+  ['cleanup','一次整理多个工具','Organize several tools','管理中心点「多选」。可批量调整常用按键、仅移除登记并撤销，也能核对路径后将选中的脚本移到系统废纸篓或回收站。','Choose Select in the library. Update your pinned keys, remove entries with undo, or review the files before moving scripts to the system bin.'],
   ['ready','一键进入本地网页','Start and open a local page','服务就绪后再打开网页。再次点按就能回来，关闭服务需要单独确认。工作流也能等服务就绪。','Wait for the service to be ready, then open its page. Tap again to return. Stopping is separate and requires confirmation. Workflows can wait for readiness too.'],
   ['report','认出这次的报表','Check the latest report','按键显示时间和成败。文件被覆盖后，旧记录标为「文件已变」。可在历史里核对编号和文件时间。','The key shows the last run and its outcome. History marks replaced files and shows each run ID and file time.'],
   ['maintenance','备份与修复','Back up and repair','在本机保存按键和空间。项目搬家后，先核对路径再批量修复，原来的按键和历史都会保留。','Save your keys and workspaces locally. After moving a project, preview path matches and repair multiple keys without losing their history.'],
@@ -30,13 +32,15 @@ const shots = [
 const questions=[
   ['不懂终端也能用吗？','Do I need to know Terminal?','已有工具可以直接放到按键上。适合后台运行的脚本会给出建议。只问一次名称的部分脚本可以改用输入框，需要对话或密码的仍留在终端。','Add your existing tools as keys. Get suggestions for running quietly or using a simple name field. Keep Terminal for interactive commands and passwords.'],
   ['它会自动运行找到的文件吗？','Will it run files it finds?','不会。查找、导入和首次确认都不会执行脚本。请只运行了解来源的工具。脚本拥有你的账户权限，内容更改后需要再确认。','No. Discovery, import and approval do not execute scripts. Only run tools you trust. Scripts have your account permissions and changes require another review.'],
-  ['小令会把我的内容发给 AI 吗？','Does Tinymand send my ideas to AI?','提示词在本机生成。先检查，再自己粘贴给 Codex 或 Claude。助手做好后，把单个脚本或文件夹拖回来，先审查再运行。','Prompts are created locally. Review and paste into Codex or Claude yourself. Drag the finished script or folder back and review it before testing.'],
+  ['小令会把我的内容发给 AI 吗？','Does Tinymand send my ideas to AI?','手动生成提示词和内置示例无需联系 AI。直接问答会在每次发送前显示目标和可查看的文字。在线服务可能计费，本机模型服务也可能转发请求。请勿把密钥、私人数据或真实路径写进需求。','The built-in sample and local prompt template work without AI. Direct requests show the destination and let you review the text before sending. Providers may charge, and local servers may forward requests. Leave out secrets and private data.'],
+  ['用哪些 AI 做工具？','Which assistants can I connect?','可选择 Codex CLI、Claude Code、OpenAI、Claude API、Gemini、DeepSeek、OpenRouter、Qwen、Ollama、LM Studio 或自定义 API。模型和权限取决于所选服务。','Choose Codex CLI, Claude Code, OpenAI, Claude API, Gemini, DeepSeek, OpenRouter, Qwen, Ollama, LM Studio or a compatible API. Available models depend on the provider.'],
+  ['移除按键会删除脚本吗？','Will removing a key delete the script?','移出常用只改变当前空间。「仅从小令移除」会保留原文件，可以立即撤销。明确选「移到废纸篓」或「移到回收站」才会移动预览中的实际脚本。','Unpin affects only your current workspace. Remove from Tinymand keeps files and offers immediate undo. Moving files to Trash or the Recycle Bin affects the actual scripts you reviewed.'],
   ['如何分享到社区？','How do I share with the community?','先用副本试运行并核对结果，填写公开说明和虚构例子。可在 GitHub 网页确认发帖，或连接已登录的 GitHub CLI，核对账号后直接发布。源码需要单独勾选。','Test with copies, verify the result and write a public description with a fictional example. Publish in your browser or connect a signed-in GitHub CLI for direct posting. Source is optional.'],
   ['脚本成功，报表就一定是新的吗？','Does success guarantee a new report?','脚本正常结束时会显示「成功」。文件状态单独核对。设置结果位置后，可区分本次生成、本次更新和文件未更新。小令不保存报表副本。','Success means the script exited normally. Configure its output to check whether a file was created, updated or unchanged. Tinymand keeps no copies of your reports.'],
   ['它会读取我的 AI 对话吗？','Does it read AI chats?','默认不读取。开启并再次确认后才在本机匹配工具路径。自动结果只保留在内存中，关闭选项或退出后清除。排错说明由你检查、复制和发送。','Off by default. After confirmation, local records are matched by path. Automatic results stay in memory until you disable matching or quit. You review, copy and send any support request.'],
   ['分享时会带上项目和私人数据吗？','What travels with a toolkit?','工具包保留名称、分组、按键和工作流关系，不包含原始路径绑定、对话、日志和信任。可选脚本和手写说明可能含私人信息，请先预览。外部项目、环境和依赖需要另行准备。','Names, groups, keys and workflow links travel together. Path bindings, chats, logs and trust stay local. Check optional scripts and notes for private data. Project files and dependencies are separate.'],
   ['我的 Mac 能安装吗？','Will it work on my Mac?','点左上角苹果菜单，选择「关于本机」。芯片显示 Apple M 系列，系统为 macOS 15 或更新版本，就可以下载。Intel Mac 目前可从源码构建。','Choose About This Mac from the Apple menu. The DMG is for Macs with an Apple M-series chip and macOS 15 or later. Intel users can build from source.'],
-  ['需要付费或注册吗？','Do I need an account or payment method?','1.5.0 免费下载，本机使用无需注册或绑定支付方式。社区发帖需要 GitHub 账号。推广结束不会自动扣费，已下载的版本没有使用期限。Mac 源码采用 MIT 许可。','Version 1.5.0 is free to download. Local use needs no account or payment details. Posting requires a GitHub account. Your copy has no expiry date or automatic charges. Mac source is available under the MIT license.'],
+  ['需要付费或注册吗？','Do I need an account or payment method?','两端均可免费下载，本机工具无需注册小令账号。AI 服务可能单独收费。社区发帖需要 GitHub 账号。推广结束不会自动扣费，当前下载的版本没有使用期限。Mac 源码采用 MIT 许可。','Both apps are free to download and local tools need no Tinymand account. AI providers may bill separately. Posting requires GitHub. This version has no expiry or automatic charge. The Mac source is MIT licensed.'],
   ['升级会丢掉原来的按键吗？','Will upgrading keep my keys?','会保留原资料库。请先退出旧版，再把新版拖到「应用程序」并替换旧版。不要同时启动两个版本。需要回退时请先备份资料库。','Upgrades keep your library. Quit the old app, then replace it in Applications. Avoid running two versions at the same time. Back up your library before downgrading.'],
   ['下载或安装失败怎么办？','What if installation fails?','请核对芯片和系统版本，从这里重新下载。如果 macOS 报告文件损坏，请停止安装并核对下方的 SHA256 或反馈问题。请保留系统安全设置。','Check the chip and macOS version and download a fresh copy here. If macOS reports a damaged file, stop and compare the SHA256 below or report the issue. Keep system protections enabled.']
 ] as const;
@@ -77,17 +81,17 @@ const questions=[
         <div class="pad-copy">
           <div class="name"><img src={art+'icon.png'} width="54" height="54" alt="" />{pad.fullName}</div>
           <h1><T zh="常用工具，" en="Tinymand. "/><br/><em><span data-story-locale="zh" lang="zh-CN">一键启动。</span><span data-story-locale="en" lang="en">Tiny commands, <span class="phrase">one tap.</span></span></em></h1>
-          <p class="intro"><T zh="说说想省哪一步，把提示词交给 Codex 或 Claude。做好的工具拖回小令，试过再分享。" en="Describe a task. Copy your prompt into Codex or Claude, bring the tool back to the Mac menu bar or Windows tray, then test and share it."/></p>
+          <p class="intro"><T zh="在 Mac 菜单栏或 Windows 托盘里，一键运行常用工具。想做个新的？说一句需求，选好 AI，核对后再试用。" en="Run your tools from the Mac menu bar or Windows tray. To make a new one, describe a task, choose your AI and review the result before you run it."/></p>
           <div class="downloads">
             <div>
-              <a class="primary" href={download} data-analytics-id="tinymand-150-hero">
+              <a class="primary" href={download} data-analytics-id="tinymand-160-hero">
                 <T zh="下载 Mac 版" en="Download for Mac"/> ↓
               </a>
               <p class="spec">macOS 15+ · Apple <T zh="芯片" en="silicon"/></p>
               <a class="line" href="#install"><T zh="Mac 安装说明" en="Mac setup"/></a>
             </div>
             <div>
-              <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-040-hero">
+              <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-050-hero">
                 <T zh="下载 Windows 版" en="Download for Windows"/> ↓
               </a>
               <p class="spec">Windows 11 x64 · <T zh="未签名 ZIP" en="Unsigned ZIP"/></p>
@@ -157,17 +161,17 @@ const questions=[
           <p class="intro"><T zh="适用于 Windows 11 x64，支持 34 种界面语言。便携版自带运行库，支持 .bat、.cmd 和 PowerShell 脚本。" en="For Windows 11 x64. The portable app includes its runtime and supports .bat, .cmd and PowerShell scripts. Choose from 34 interface languages."/></p>
           <ol class="install-steps">
             <li><T zh="升级前请备份配置和脚本，从托盘退出旧版。右键点击 ZIP，选择「全部解压」到新文件夹。" en="Back up your settings and scripts and quit the old version from the tray. Right-click the ZIP and choose Extract All to unpack it into a new folder."/></li>
-            <li><T zh="双击 Tinymand.exe，选择项目文件夹，或点「发现 AI 工具」查找本机项目里的脚本。" en="Open Tinymand.exe. Choose a project folder or select Find AI tools to scan local projects for scripts."/></li>
+            <li><T zh="双击 Tinymand.exe。点「试用示例（无需 AI）」体验一次，或直接导入已有工具。" en="Open Tinymand.exe. Try the offline example or import a tool you already have."/></li>
             <li><T zh="点击托盘星芒或按 Ctrl + Alt + T 打开遥控器。先核对脚本，确认后再点一次才会运行。" en="Click the tray star or press Ctrl + Alt + T. Review and approve a script, then click again to run it."/></li>
           </ol>
           <p class="win-note"><T zh="目前免费提供 ZIP 便携版，程序未签名。Microsoft Store 版尚未上架，商店签名不适用于这里或 GitHub 下载的 ZIP。" en="The free portable ZIP contains an unsigned app. Tinymand is not yet on Microsoft Store. Store signing does not cover ZIP downloads here or on GitHub."/></p>
           <div class="buttons">
-            <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-040-install"><T zh="免费下载 Windows 版" en="Free Windows download"/> ↓</a>
+            <a class="primary" href={winDownload} data-analytics-id="tinymand-windows-050-install"><T zh="免费下载 Windows 版" en="Free Windows download"/> ↓</a>
             <a class="line" href={winRelease}><T zh="发行说明" en="Release notes"/> ↗</a>
           </div>
           <details class="verify" id="windows-discovery">
             <summary><T zh="如何查找 Codex 等 AI 工具生成的脚本？" en="How do I find scripts from Codex and other AI tools?"/></summary>
-            <p class="win-note"><T zh="在引导页或管理中心点「发现 AI 工具」，勾选 Codex、Claude Code、DeepSeek Harness、Cursor 或 OpenCode 的项目目录。可扫描一次，也可监控新脚本。新发现的脚本不会自动授权或运行。" en="Choose Find AI tools during setup or in the library. Select project folders for Codex, Claude Code, DeepSeek Harness, Cursor or OpenCode. Scan once or watch for new scripts. Discovery never approves or runs a script."/></p>
+            <p class="win-note"><T zh="展开「查找已有工具」，或在管理中心点「发现 AI 工具」，勾选 Codex、Claude Code、DeepSeek Harness、Cursor 或 OpenCode 的项目目录。可扫描一次，也可监控新脚本。新发现的脚本不会自动授权或运行。" en="Expand Find existing tools during setup or select Find AI tools in the library. Select project folders for Codex, Claude Code, DeepSeek Harness, Cursor or OpenCode. Scan once or watch for new scripts. Discovery never approves or runs a script."/></p>
             <p class="win-note"><T zh="对话来源匹配默认关闭。开启并再次确认后，小令才会在本机读取支持的对话记录，按文件路径匹配。关闭后会清除自动匹配结果，保留手动关联。" en="Local chat matching is off by default. Only after you opt in and confirm does Tinymand read supported records locally to match file paths. Turning it off clears automatic matches and keeps manual links."/></p>
           </details>
           <details class="verify" id="windows-tray">
@@ -199,13 +203,15 @@ const questions=[
         <h2><T zh="从一次对话，到每天都用" en="From one conversation to everyday use"/></h2>
         <div class="more">
           <a href={repo+'/blob/v'+release+'/Docs/Make.md'}><T zh="三步上手" en="Three-step guide"/> ↗</a>
+          <a href={repo+'/blob/v'+release+'/Docs/Connect.md'}><T zh="设置 AI" en="Set up AI"/> ↗</a>
+          <a href={repo+'/blob/v'+release+'/Docs/Cleanup.md'}><T zh="批量整理" en="Batch cleanup"/> ↗</a>
           <a href={repo+'/discussions/3'}><T zh="试试下载文件分类" en="Try the file sorter"/> ↗</a>
           <a href={art+'maker-windows-'+(english?'en':'zh-Hans')+'.png'}><T zh="查看 Windows 界面" en="See the Windows version"/> ↗</a>
         </div>
         <div class="features">
           <div class="pick">
             {shots.map((s,i)=><button aria-pressed={i===0} aria-controls={'screen-'+i} data-view={i}>
-              <span class="no">0{i+1}</span><span><b><T zh={s[1]} en={s[2]}/></b><span class="explain"><T zh={s[3]} en={s[4]}/></span></span>
+              <span class="no">{String(i+1).padStart(2,"0")}</span><span><b><T zh={s[1]} en={s[2]}/></b><span class="explain"><T zh={s[3]} en={s[4]}/></span></span>
             </button>)}
           </div>
           <div class="glass">
@@ -228,10 +234,10 @@ const questions=[
         <ol class="install-steps">
           <li><T zh="下载并打开 DMG 文件。" en="Download and open the DMG."/></li>
           <li><T zh="把小令拖入「应用程序」，再弹出磁盘映像。" en="Drag Tinymand into Applications, then eject the disk image."/></li>
-          <li><T zh="从「应用程序」打开小令，右键点菜单栏星芒，选「发现 AI 工具」或切换语言。" en="Open Tinymand from Applications. Right-click the menu bar star to find AI tools or change languages."/></li>
+          <li><T zh="从「应用程序」打开小令。点菜单栏星芒，试用示例或导入工具，右键可切换语言。" en="Open Tinymand from Applications. Click the menu bar star to try a sample or import a tool. Right-click to switch languages."/></li>
         </ol>
         <div class="buttons">
-          <a class="primary" href={download} data-analytics-id="tinymand-150-install"><T zh="下载 Apple 芯片版" en="Download for Apple silicon"/> ↓</a>
+          <a class="primary" href={download} data-analytics-id="tinymand-160-install"><T zh="下载 Apple 芯片版" en="Download for Apple silicon"/> ↓</a>
           <a class="line" href={releaseURL}><T zh="查看发行说明" en="Release notes"/> ↗</a>
         </div>
         <div class="build-links"><T zh="使用 Intel Mac？" en="Using an Intel Mac?"/> <a href={repo+'#build'}><T zh="从源码构建" en="Build from source"/> ↗</a></div>
@@ -372,7 +378,7 @@ const questions=[
   h2{margin:18px 0 35px;font-size:clamp(31px,3.65vw,51px);font-weight:665;line-height:1.23;letter-spacing:-.045em;text-wrap:balance}
   .features{display:grid;grid-template-columns:.78fr 1.65fr;align-items:center;gap:6%}
   .pick{align-self:center}
-  .pick button{display:flex;align-items:baseline;gap:20px;width:100%;border:0;background:none;border-top:1px solid var(--border-strong);text-align:left;padding:26px 0;font-family:inherit;color:var(--text-light)}
+  .pick button{display:flex;align-items:baseline;gap:20px;width:100%;border:0;background:none;border-top:1px solid var(--border-strong);text-align:left;padding:16px 0;font-family:inherit;color:var(--text-light)}
   .pick button:last-child{border-bottom:1px solid var(--border-strong)}
   .no{color:var(--text-light);font:13px var(--font-mono)}
   b{display:block;font-size:23px;font-weight:590;letter-spacing:-.025em}

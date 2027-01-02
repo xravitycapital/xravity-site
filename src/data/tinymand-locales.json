@@ -14,14 +14,18 @@
     "scan": "只掃描一次 · 持續監看所選檔案夾",
     "community": "GitHub 社群 · 分享工具或提問",
     "runs": "按鍵會顯示上次執行時間、成功或失敗，以及這次有沒有更新結果檔案。",
-    "make": "做別的工具",
+    "make": "製作工具",
     "steps": [
       "說需求",
-      "複製提示詞",
+      "設定 AI",
+      "傳送並製作工具",
       "匯入試用",
       "預覽貼文"
     ],
-    "hint": "只用虛構範例。提示詞不會自動傳送。"
+    "hint": "只傳送下方可查看的文字。服務可能連網或收費，請勿填入個資或金鑰。",
+    "connect": "設定 AI",
+    "sample": "試用範例（免 AI）",
+    "cleanup": "多選 · 復原移除"
   },
   "ja": {
     "headline": "いつものツールを、ワンクリックで。",
@@ -41,11 +45,15 @@
     "make": "ツールを作る",
     "steps": [
       "やりたいこと",
-      "プロンプトをコピー",
+      "AI を設定",
+      "送信してツールを作成",
       "読み込みとテスト",
       "投稿をプレビュー"
     ],
-    "hint": "架空の例を使ってください。自動送信はしません。"
+    "hint": "下で確認できる文章のみを送ります。通信や料金が発生する場合があります。個人情報やキーは入力しないでください。",
+    "connect": "AI を設定",
+    "sample": "AI なしで例を試す",
+    "cleanup": "複数選択 · 登録解除を取り消す"
   },
   "ko": {
     "headline": "자주 쓰는 도구를 클릭 한 번으로",
@@ -65,11 +73,15 @@
     "make": "도구 만들기",
     "steps": [
       "목표 설명",
-      "프롬프트 복사",
+      "AI 설정",
+      "보내고 도구 만들기",
       "가져와 테스트",
       "게시물 미리 보기"
     ],
-    "hint": "가상 예시만 사용하세요. 자동 전송되지 않습니다."
+    "hint": "아래에서 확인하는 텍스트만 보냅니다. 인터넷 사용과 요금이 발생할 수 있습니다. 개인 정보와 키를 입력하지 마세요.",
+    "connect": "AI 설정",
+    "sample": "AI 없이 예제 체험",
+    "cleanup": "다중 선택 · 제거 실행 취소"
   },
   "de": {
     "headline": "Ein Klick für deine Werkzeuge",
@@ -89,11 +101,15 @@
     "make": "Tool erstellen",
     "steps": [
       "Idee",
-      "Prompt kopieren",
+      "KI einrichten",
+      "Senden und Tool erstellen",
       "Import & Test",
       "Beitrag prüfen"
     ],
-    "hint": "Erfundene Beispiele verwenden. Kein automatischer Versand."
+    "hint": "Nur der unten einsehbare Text wird gesendet. Der Dienst kann online gehen und Kosten verursachen. Keine privaten Daten oder Schlüssel eingeben.",
+    "connect": "KI einrichten",
+    "sample": "Beispiel ohne KI testen",
+    "cleanup": "Auswählen · Entfernen widerrufen"
   },
   "fr": {
     "headline": "Vos outils en un clic",
@@ -113,11 +129,15 @@
     "make": "Créer un outil",
     "steps": [
       "Décrire",
-      "Copier la consigne",
+      "Configurer l’IA",
+      "Envoyer et créer l’outil",
       "Importer et tester",
       "Aperçu de la publication"
     ],
-    "hint": "Exemples fictifs uniquement. Aucun envoi automatique."
+    "hint": "Seul le texte consultable ci-dessous sera envoyé. Le service peut utiliser Internet et être payant. Omettez données privées et clés.",
+    "connect": "Configurer l’IA",
+    "sample": "Essayer un exemple sans IA",
+    "cleanup": "Sélection · Annuler le retrait"
   },
   "es": {
     "headline": "Tus herramientas a un clic",
@@ -134,14 +154,18 @@
     "scan": "Buscar una vez · Supervisar las carpetas seleccionadas",
     "community": "Comunidad de GitHub · Comparte una herramienta o haz una pregunta",
     "runs": "Cada botón muestra cuándo se ejecutó la herramienta por última vez, si tuvo éxito y si se actualizó el archivo de salida.",
-    "make": "Crear herramienta",
+    "make": "Crear una herramienta",
     "steps": [
       "Describir",
-      "Copiar instrucciones",
+      "Configurar IA",
+      "Enviar y crear herramienta",
       "Importar y probar",
       "Vista previa"
     ],
-    "hint": "Usa ejemplos ficticios. No se envía nada automáticamente."
+    "hint": "Solo se envía el texto que puedes revisar abajo. El servicio puede conectarse a internet y cobrarte. Omite datos privados y claves.",
+    "connect": "Configurar IA",
+    "sample": "Probar un ejemplo sin IA",
+    "cleanup": "Seleccionar · Deshacer eliminación"
   },
   "pt-BR": {
     "headline": "Suas ferramentas a um clique",
@@ -161,11 +185,15 @@
     "make": "Criar ferramenta",
     "steps": [
       "Descrever",
-      "Copiar instruções",
+      "Configurar IA",
+      "Enviar e criar ferramenta",
       "Importar e testar",
       "Prévia da publicação"
     ],
-    "hint": "Use exemplos fictícios. Nada é enviado automaticamente."
+    "hint": "Só será enviado o texto que você pode revisar abaixo. O serviço pode usar a internet e cobrar. Omita dados privados e chaves.",
+    "connect": "Configurar IA",
+    "sample": "Testar exemplo sem IA",
+    "cleanup": "Selecionar · Desfazer remoção"
   },
   "pt-PT": {
     "headline": "As suas ferramentas à distância de um clique",
@@ -185,11 +213,15 @@
     "make": "Criar ferramenta",
     "steps": [
       "Descrever",
-      "Copiar instruções",
+      "Configurar IA",
+      "Enviar e criar ferramenta",
       "Importar e testar",
       "Pré-visualizar publicação"
     ],
-    "hint": "Use exemplos fictícios. Nada é enviado automaticamente."
+    "hint": "Só é enviado o texto que pode rever abaixo. O serviço pode usar a Internet e ter custos. Omita dados privados e chaves.",
+    "connect": "Configurar IA",
+    "sample": "Experimentar sem IA",
+    "cleanup": "Selecionar · Desfazer remoção"
   },
   "id": {
     "headline": "Satu klik untuk alat sehari-hari",
@@ -209,11 +241,15 @@
     "make": "Buat alat",
     "steps": [
       "Jelaskan",
-      "Salin perintah",
+      "Atur AI",
+      "Kirim dan buat alat",
       "Impor dan uji",
       "Pratinjau postingan"
     ],
-    "hint": "Gunakan contoh fiktif. Tidak ada pengiriman otomatis."
+    "hint": "Hanya teks yang dapat diperiksa di bawah yang dikirim. Layanan mungkin daring dan berbayar. Jangan masukkan data pribadi atau kunci.",
+    "connect": "Atur AI",
+    "sample": "Coba contoh tanpa AI",
+    "cleanup": "Pilih · Urungkan"
   },
   "vi": {
     "headline": "Mở công cụ chỉ với một cú nhấp",
@@ -233,11 +269,15 @@
     "make": "Tạo công cụ",
     "steps": [
       "Mô tả",
-      "Sao chép câu lệnh",
+      "Thiết lập AI",
+      "Gửi và tạo công cụ",
       "Nhập và thử",
       "Xem trước bài đăng"
     ],
-    "hint": "Dùng ví dụ giả định. Không tự động gửi."
+    "hint": "Chỉ gửi văn bản có thể xem bên dưới. Dịch vụ có thể dùng mạng và tính phí. Không nhập thông tin riêng hoặc khóa.",
+    "connect": "Thiết lập AI",
+    "sample": "Thử ví dụ không cần AI",
+    "cleanup": "Chọn · Hoàn tác gỡ"
   },
   "hi": {
     "headline": "एक क्लिक में अपने टूल खोलें",
@@ -257,11 +297,15 @@
     "make": "टूल बनाएँ",
     "steps": [
       "विवरण",
-      "प्रॉम्प्ट कॉपी करें",
+      "AI सेट करें",
+      "भेजें और टूल बनाएँ",
       "इंपोर्ट और जाँच",
       "पोस्ट देखें"
     ],
-    "hint": "काल्पनिक उदाहरण दें। खुद से कुछ नहीं भेजा जाता।"
+    "hint": "नीचे दिखने वाला टेक्स्ट ही भेजा जाएगा। सेवा ऑनलाइन हो सकती है और शुल्क लग सकता है। निजी डेटा और कुंजियाँ न दें।",
+    "connect": "AI सेट करें",
+    "sample": "AI के बिना उदाहरण आज़माएँ",
+    "cleanup": "चुनें · हटाना रद्द करें"
   },
   "ar": {
     "headline": "أدواتك بنقرة واحدة",
@@ -278,14 +322,18 @@
     "scan": "فحص مرة واحدة · مراقبة المجلدات المحددة",
     "community": "شارك أدواتك أو اطرح سؤالًا في مجتمع GitHub",
     "runs": "يعرض كل زر وقت آخر تشغيل ونجاحه أو فشله، وما إذا كان ملف النتيجة قد تغيّر في ذلك التشغيل.",
-    "make": "إنشاء أداة",
+    "make": "أنشئ أداة",
     "steps": [
       "وصف",
-      "نسخ الطلب",
+      "إعداد الذكاء الاصطناعي",
+      "إرسال وإنشاء الأداة",
       "استيراد وتجربة",
       "معاينة المنشور"
     ],
-    "hint": "استخدم أمثلة افتراضية. لا إرسال تلقائي."
+    "hint": "يُرسل النص القابل للمراجعة فقط. قد تستخدم الخدمة الإنترنت وتفرض رسومًا. لا تُدخل معلومات خاصة أو مفاتيح.",
+    "connect": "إعداد الذكاء الاصطناعي",
+    "sample": "جرّب مثالًا دون ذكاء اصطناعي",
+    "cleanup": "تحديد · تراجع عن الإزالة"
   },
   "he": {
     "headline": "הכלים שלך בלחיצה אחת",
@@ -305,11 +353,15 @@
     "make": "יצירת כלי",
     "steps": [
       "תיאור",
-      "העתקת הנחיה",
+      "הגדרת AI",
+      "שליחה ויצירת כלי",
       "ייבוא ובדיקה",
       "תצוגה מקדימה"
     ],
-    "hint": "השתמשו בדוגמאות בדויות. אין שליחה אוטומטית."
+    "hint": "יישלח רק הטקסט שניתן לבדוק למטה. השירות עשוי להתחבר ולחייב. אין להזין מידע פרטי או מפתחות.",
+    "connect": "הגדרת AI",
+    "sample": "דוגמה ללא AI",
+    "cleanup": "בחירה · ביטול הסרה"
   },
   "it": {
     "headline": "I tuoi strumenti a portata di clic",
@@ -326,14 +378,18 @@
     "scan": "Scansiona una volta · Monitora le cartelle selezionate",
     "community": "Community su GitHub · Condividi uno strumento o fai una domanda",
     "runs": "Ogni pulsante mostra l’ora dell’ultima esecuzione, l’esito e se il file di output è stato aggiornato.",
-    "make": "Crea strumento",
+    "make": "Crea uno strumento",
     "steps": [
       "Descrivi",
-      "Copia istruzioni",
+      "Configura IA",
+      "Invia e crea lo strumento",
       "Importa e prova",
       "Anteprima del post"
     ],
-    "hint": "Usa esempi inventati. Nessun invio automatico."
+    "hint": "Si invia solo il testo verificabile qui sotto. Il servizio può usare Internet e avere un costo. Ometti dati privati e chiavi.",
+    "connect": "Configura IA",
+    "sample": "Prova un esempio senza IA",
+    "cleanup": "Seleziona · Annulla rimozione"
   },
   "nl": {
     "headline": "Je tools binnen één klik",
@@ -353,11 +409,15 @@
     "make": "Tool maken",
     "steps": [
       "Omschrijf",
-      "Prompt kopiëren",
+      "AI instellen",
+      "Versturen en tool maken",
       "Importeer en test",
       "Bericht bekijken"
     ],
-    "hint": "Gebruik fictieve voorbeelden. Niets wordt automatisch verstuurd."
+    "hint": "Alleen de onderstaande tekst wordt verstuurd. Internet en kosten zijn mogelijk. Laat privégegevens en sleutels weg.",
+    "connect": "AI instellen",
+    "sample": "Voorbeeld zonder AI",
+    "cleanup": "Selecteer · Ongedaan maken"
   },
   "pl": {
     "headline": "Twoje narzędzia za jednym kliknięciem",
@@ -377,11 +437,15 @@
     "make": "Utwórz narzędzie",
     "steps": [
       "Opisz",
-      "Kopiuj polecenie",
+      "Skonfiguruj AI",
+      "Wyślij i utwórz narzędzie",
       "Import i test",
       "Podgląd wpisu"
     ],
-    "hint": "Używaj fikcyjnych przykładów. Brak automatycznej wysyłki."
+    "hint": "Wysyłany jest tylko tekst widoczny poniżej. Usługa może łączyć się z siecią i pobierać opłaty. Pomiń prywatne dane i klucze.",
+    "connect": "Skonfiguruj AI",
+    "sample": "Wypróbuj przykład bez AI",
+    "cleanup": "Zaznacz · Cofnij usunięcie"
   },
   "tr": {
     "headline": "Araçlarınız tek tık uzağınızda",
@@ -401,11 +465,15 @@
     "make": "Araç oluştur",
     "steps": [
       "Tanımla",
-      "İstemi kopyala",
+      "Yapay zekâyı ayarla",
+      "Gönder ve aracı oluştur",
       "İçe aktar ve dene",
       "Gönderiyi önizle"
     ],
-    "hint": "Kurgusal örnekler kullan. Otomatik gönderim yok."
+    "hint": "Yalnızca aşağıda görülen metin gönderilir. Hizmet çevrimiçi ve ücretli olabilir. Özel veri ve anahtar eklemeyin.",
+    "connect": "Yapay zekâyı ayarla",
+    "sample": "Örneği yapay zekâsız dene",
+    "cleanup": "Seç · Kaldırmayı geri al"
   },
   "ru": {
     "headline": "Ваши инструменты в один клик",
@@ -425,11 +493,15 @@
     "make": "Создать инструмент",
     "steps": [
       "Описать",
-      "Скопировать запрос",
+      "Настроить ИИ",
+      "Отправить и создать",
       "Импорт и тест",
       "Предпросмотр"
     ],
-    "hint": "Примеры должны быть вымышленными. Автоотправки нет."
+    "hint": "Отправляется только показанный ниже текст. Сервис может выходить в сеть и взимать плату. Не вводите личные данные и ключи.",
+    "connect": "Настроить ИИ",
+    "sample": "Попробовать пример без ИИ",
+    "cleanup": "Выбрать · Отменить удаление"
   },
   "uk": {
     "headline": "Ваші інструменти в один клік",
@@ -449,11 +521,15 @@
     "make": "Створити інструмент",
     "steps": [
       "Опис",
-      "Скопіювати запит",
+      "Налаштувати ШІ",
+      "Надіслати й створити",
       "Імпорт і тест",
       "Переглянути допис"
     ],
-    "hint": "Лише вигадані приклади. Автовідправлення немає."
+    "hint": "Надсилається лише видимий нижче текст. Сервіс може використовувати мережу й брати плату. Без особистих даних і ключів.",
+    "connect": "Налаштувати ШІ",
+    "sample": "Спробувати приклад без ШІ",
+    "cleanup": "Вибрати · Скасувати видалення"
   },
   "cs": {
     "headline": "Vaše nástroje na jedno kliknutí",
@@ -473,11 +549,15 @@
     "make": "Vytvořit nástroj",
     "steps": [
       "Popsat",
-      "Kopírovat zadání",
+      "Nastavit AI",
+      "Odeslat a vytvořit nástroj",
       "Import a test",
       "Náhled příspěvku"
     ],
-    "hint": "Použijte smyšlené příklady. Nic se samo neodesílá."
+    "hint": "Odešle se jen níže uvedený text. Služba může používat internet a být placená. Vynechte soukromá data a klíče.",
+    "connect": "Nastavit AI",
+    "sample": "Zkusit příklad bez AI",
+    "cleanup": "Vybrat · Vrátit odebrání"
   },
   "sk": {
     "headline": "Vaše nástroje na jedno kliknutie",
@@ -497,11 +577,15 @@
     "make": "Vytvoriť nástroj",
     "steps": [
       "Opis",
-      "Kopírovať zadanie",
+      "Nastaviť AI",
+      "Odoslať a vytvoriť nástroj",
       "Import a test",
       "Náhľad príspevku"
     ],
-    "hint": "Použite vymyslené príklady. Nič sa neodošle automaticky."
+    "hint": "Odošle sa iba text uvedený nižšie. Služba môže ísť online a účtovať poplatky. Vynechajte súkromné údaje a kľúče.",
+    "connect": "Nastaviť AI",
+    "sample": "Skúsiť príklad bez AI",
+    "cleanup": "Vybrať · Vrátiť odobratie"
   },
   "sv": {
     "headline": "Dina verktyg med ett klick",
@@ -518,14 +602,18 @@
     "scan": "Sök en gång · Bevaka valda mappar",
     "community": "GitHub-communityn · Dela ett verktyg eller ställ en fråga",
     "runs": "Varje knapp visar när verktyget senast kördes, om det lyckades och om resultatfilen uppdaterades.",
-    "make": "Skapa verktyg",
+    "make": "Skapa ett verktyg",
     "steps": [
       "Beskriv",
-      "Kopiera instruktion",
+      "Ställ in AI",
+      "Skicka och skapa verktyg",
       "Importera och testa",
       "Förhandsvisa inlägg"
     ],
-    "hint": "Använd påhittade exempel. Inget skickas automatiskt."
+    "hint": "Bara texten du kan granska nedan skickas. Tjänsten kan använda nätet och kosta pengar. Utelämna privata data och nycklar.",
+    "connect": "Ställ in AI",
+    "sample": "Testa exempel utan AI",
+    "cleanup": "Markera · Ångra borttagning"
   },
   "nb": {
     "headline": "Verktøyene dine med ett klikk",
@@ -545,11 +633,15 @@
     "make": "Lag et verktøy",
     "steps": [
       "Beskriv",
-      "Kopier instruksjon",
+      "Sett opp KI",
+      "Send og opprett verktøy",
       "Importer og test",
       "Forhåndsvis innlegg"
     ],
-    "hint": "Bruk oppdiktede eksempler. Ingenting sendes automatisk."
+    "hint": "Bare teksten nedenfor sendes. Tjenesten kan bruke nettet og koste penger. Utelat private data og nøkler.",
+    "connect": "Sett opp KI",
+    "sample": "Prøv eksempel uten KI",
+    "cleanup": "Velg · Angre fjerning"
   },
   "da": {
     "headline": "Dine værktøjer med ét klik",
@@ -566,14 +658,18 @@
     "scan": "Scan én gang · Overvåg valgte mapper",
     "community": "GitHub-fællesskabet · Del et værktøj eller stil et spørgsmål",
     "runs": "Hver knap viser tidspunktet for sidste kørsel, om den lykkedes, og om resultatfilen blev opdateret.",
-    "make": "Lav et værktøj",
+    "make": "Opret et værktøj",
     "steps": [
       "Beskriv",
-      "Kopiér prompt",
+      "Indstil AI",
+      "Send og opret værktøj",
       "Importér og test",
       "Vis opslag"
     ],
-    "hint": "Brug opdigtede eksempler. Intet sendes automatisk."
+    "hint": "Kun teksten nedenfor sendes. Tjenesten kan bruge internet og koste penge. Udelad private data og nøgler.",
+    "connect": "Indstil AI",
+    "sample": "Prøv et eksempel uden AI",
+    "cleanup": "Vælg · Fortryd fjernelse"
   },
   "fi": {
     "headline": "Työkalusi yhdellä napsautuksella",
@@ -593,11 +689,15 @@
     "make": "Luo työkalu",
     "steps": [
       "Kuvaile",
-      "Kopioi kehote",
+      "Tekoälyasetukset",
+      "Lähetä ja luo työkalu",
       "Tuo ja testaa",
       "Esikatsele julkaisua"
     ],
-    "hint": "Käytä kuvitteellisia esimerkkejä. Ei automaattista lähetystä."
+    "hint": "Vain alla näkyvä teksti lähetetään. Palvelu voi käyttää verkkoa ja maksaa. Jätä tiedot ja avaimet pois.",
+    "connect": "Tekoälyasetukset",
+    "sample": "Kokeile ilman tekoälyä",
+    "cleanup": "Valitse · Kumoa poisto"
   },
   "bg": {
     "headline": "Инструментите ви на един клик",
@@ -617,11 +717,15 @@
     "make": "Създай инструмент",
     "steps": [
       "Описание",
-      "Копирай заявката",
+      "Настрой ИИ",
+      "Изпрати и създай инструмент",
       "Внос и тест",
       "Преглед на публикацията"
     ],
-    "hint": "Само измислени примери. Няма автоматично изпращане."
+    "hint": "Изпраща се само показаният текст. Възможни са интернет връзка и такси. Без лични данни или ключове.",
+    "connect": "Настрой ИИ",
+    "sample": "Пробвай пример без ИИ",
+    "cleanup": "Избери · Отмени премахването"
   },
   "ca": {
     "headline": "Les teves eines a un clic",
@@ -641,11 +745,15 @@
     "make": "Crea una eina",
     "steps": [
       "Descriu",
-      "Copia les instruccions",
+      "Configura la IA",
+      "Envia i crea l’eina",
       "Importa i prova",
       "Previsualitza"
     ],
-    "hint": "Usa exemples ficticis. No s’envia res automàticament."
+    "hint": "Només s’envia el text que pots revisar. El servei pot usar internet i tenir cost. Omet dades privades i claus.",
+    "connect": "Configura la IA",
+    "sample": "Prova un exemple sense IA",
+    "cleanup": "Selecciona · Desfés l’eliminació"
   },
   "el": {
     "headline": "Τα εργαλεία σας με ένα κλικ",
@@ -665,11 +773,15 @@
     "make": "Δημιουργία εργαλείου",
     "steps": [
       "Περιγραφή",
-      "Αντιγραφή οδηγίας",
+      "Ρύθμιση AI",
+      "Αποστολή και δημιουργία",
       "Εισαγωγή και δοκιμή",
       "Προεπισκόπηση ανάρτησης"
     ],
-    "hint": "Χρησιμοποιήστε υποθετικά παραδείγματα. Δεν γίνεται αυτόματη αποστολή."
+    "hint": "Στέλνεται μόνο το κείμενο που βλέπετε. Ενδέχεται να υπάρχει σύνδεση και χρέωση. Χωρίς προσωπικά στοιχεία ή κλειδιά.",
+    "connect": "Ρύθμιση AI",
+    "sample": "Παράδειγμα χωρίς AI",
+    "cleanup": "Επιλογή · Αναίρεση αφαίρεσης"
   },
   "hu": {
     "headline": "Eszközeid egy kattintásra",
@@ -689,11 +801,15 @@
     "make": "Eszköz készítése",
     "steps": [
       "Leírás",
-      "Utasítás másolása",
+      "MI beállítása",
+      "Küldés és létrehozás",
       "Import és teszt",
       "Bejegyzés előnézete"
     ],
-    "hint": "Használj kitalált példákat. Nincs automatikus küldés."
+    "hint": "Csak az alább ellenőrizhető szöveg megy el. A szolgáltatás online és fizetős lehet. Ne adj meg magánadatot vagy kulcsot.",
+    "connect": "MI beállítása",
+    "sample": "Példa MI nélkül",
+    "cleanup": "Kijelölés · Visszavonás"
   },
   "ms": {
     "headline": "Alat anda dengan satu klik",
@@ -713,11 +829,15 @@
     "make": "Cipta alat",
     "steps": [
       "Terangkan",
-      "Salin arahan",
+      "Sediakan AI",
+      "Hantar dan cipta alat",
       "Import dan uji",
       "Pratonton hantaran"
     ],
-    "hint": "Gunakan contoh rekaan. Tiada penghantaran automatik."
+    "hint": "Hanya teks yang boleh disemak di bawah akan dihantar. Internet dan caj mungkin terlibat. Jangan sertakan data peribadi atau kunci.",
+    "connect": "Sediakan AI",
+    "sample": "Cuba contoh tanpa AI",
+    "cleanup": "Pilih · Buat asal"
   },
   "ro": {
     "headline": "Instrumentele tale la un clic",
@@ -734,14 +854,18 @@
     "scan": "Scanează o dată · Monitorizează dosarele selectate",
     "community": "Comunitatea GitHub · Distribuie un instrument sau pune o întrebare",
     "runs": "Fiecare buton arată ora ultimei rulări, dacă aceasta a reușit și dacă fișierul rezultat a fost actualizat.",
-    "make": "Creează instrument",
+    "make": "Creează un instrument",
     "steps": [
       "Descrie",
-      "Copiază instrucțiunile",
+      "Configurează AI",
+      "Trimite și creează unealta",
       "Importă și testează",
       "Previzualizare"
     ],
-    "hint": "Folosește exemple fictive. Nimic nu se trimite automat."
+    "hint": "Se trimite doar textul afișat mai jos. Serviciul poate folosi internet și poate costa. Omite datele private și cheile.",
+    "connect": "Configurează AI",
+    "sample": "Încearcă un exemplu fără AI",
+    "cleanup": "Selectează · Anulează eliminarea"
   },
   "th": {
     "headline": "เปิดเครื่องมือโปรดในคลิกเดียว",
@@ -761,10 +885,14 @@
     "make": "สร้างเครื่องมือ",
     "steps": [
       "อธิบาย",
-      "คัดลอกพรอมต์",
+      "ตั้งค่า AI",
+      "ส่งและสร้างเครื่องมือ",
       "นำเข้าและทดสอบ",
       "ดูตัวอย่างโพสต์"
     ],
-    "hint": "ใช้ตัวอย่างสมมติเท่านั้น ไม่มีการส่งอัตโนมัติ"
+    "hint": "ส่งเฉพาะข้อความที่ตรวจได้ด้านล่าง บริการอาจใช้อินเทอร์เน็ตและมีค่าใช้จ่าย ห้ามใส่ข้อมูลส่วนตัวหรือคีย์",
+    "connect": "ตั้งค่า AI",
+    "sample": "ลองตัวอย่างโดยไม่ใช้ AI",
+    "cleanup": "เลือก · เลิกทำการนำออก"
   }
 }
